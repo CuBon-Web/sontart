@@ -1,0 +1,103 @@
+/* ==========================================================
+   event.css: giao diện riêng của trang Sự kiện
+   Ảnh thật cho ô xám: thêm style="--img:url('images/xxx.jpg')" vào phần tử .ph
+   Ảnh slider: --ev1-img ... --ev5-img trong :root, ví dụ
+   --ev1-img: url("../images/event-1.jpg");
+   (cần base.css cho .grid-4 và .ph)
+   ========================================================== */
+
+:root {
+  /* --ev1-img: url("../images/event-1.jpg"); */
+}
+
+/* ---- Phần đen: tiêu đề, slider, tin tức mới ---- */
+.ev-top { background: #000; color: #fff; }
+.ev-hero { padding: clamp(2rem, 7.7vw, 7.5rem) var(--gutter) clamp(1.5rem, 4vw, 4rem); align-items: end; }
+.ev-hero-note { grid-column: 1; margin: 0 0 .5rem; max-width: 12rem; font-size: .66rem; line-height: 1.4; }
+.ev-h1 { grid-column: 2 / span 3; margin: 0; font-family: var(--font-display); font-weight: 400; line-height: 1.25; font-size: clamp(1.6rem, 3.9vw, 4.2rem); }
+
+/* Slider: slide hiện tại lệch trái, lộ một phần slide trước và sau */
+.ev-slider { overflow: hidden; }
+.ev-slider:not(.slick-initialized) .ev-slide:not(:first-child) { display: none; }
+.ev-slider .slick-list { padding-left: var(--gutter); }
+.ev-slide { width: 69.5vw; margin-right: clamp(.4rem, 1vw, 1rem); outline: 0; }
+.ev-slide-img { aspect-ratio: 332 / 185; background-size: cover; background-position: center; }
+.ev-slide-img.s1 { background-image: var(--ev1-img, none), radial-gradient(ellipse at 40% 70%, #1f6f78 0, transparent 35%), radial-gradient(ellipse at 70% 30%, #6a3a1c 0, transparent 40%), linear-gradient(160deg, #0d1410, #3a2a14 55%, #0a0f0c); }
+.ev-slide-img.s2 { background-image: var(--ev2-img, none), radial-gradient(ellipse at 30% 30%, #e0b040 0, transparent 40%), linear-gradient(140deg, #6a4a12, #d9a429 55%, #3a2a0c); }
+.ev-slide-img.s3 { background-image: var(--ev3-img, none), radial-gradient(ellipse at 60% 40%, #b8421e 0, transparent 45%), linear-gradient(200deg, #3a1410, #7a3a1c 55%, #1e0a08); }
+.ev-slide-img.s4 { background-image: var(--ev4-img, none), radial-gradient(ellipse at 50% 60%, #2a8a8a 0, transparent 45%), linear-gradient(120deg, #0c1a1c, #1f4a4a 55%, #0a1214); }
+.ev-slide-img.s5 { background-image: var(--ev5-img, none), radial-gradient(ellipse at 50% 50%, #a09a5a 0, transparent 55%), linear-gradient(160deg, #3a3818, #8a8546 55%, #24220e); }
+
+.ev-news { position: relative; padding: clamp(1.5rem, 4vw, 3.5rem) var(--gutter) clamp(2rem, 6vw, 5.5rem); }
+.ev-news-title { grid-column: 1; margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.3rem, 2.5vw, 2.7rem); }
+.ev-news-text { grid-column: 2 / span 3; padding-right: clamp(2.5rem, 7vw, 7rem); font-size: .66rem; line-height: 1.5; }
+.ev-news-text p { margin: 0 0 .9rem; }
+.ev-arrows { position: absolute; top: clamp(1.7rem, 4.2vw, 3.7rem); right: var(--gutter); display: flex; gap: .4rem; }
+.ev-arrow { width: clamp(1.2rem, 2vw, 1.8rem); height: clamp(1.2rem, 2vw, 1.8rem); display: inline-flex; align-items: center; justify-content: center; padding: 0; background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.7); transition: background .3s; }
+.ev-arrow:hover { background: rgba(255,255,255,.18); }
+.ev-arrow:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* ---- Khối nội dung trắng ---- */
+.ev-block { padding: clamp(3rem, 10vw, 9.5rem) var(--gutter) 0; }
+.ev-block-last { padding-bottom: clamp(3rem, 8vw, 7.5rem); }
+.ev-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: clamp(.9rem, 1.6vw, 1.6rem); }
+.ev-head h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.3rem, 2.4vw, 2.6rem); }
+.ev-head a { font-size: .72rem; }
+
+.ev-date { margin: .55rem 0 .3rem; font-size: .58rem; }
+.ev-ct { margin: 0 0 .25rem; font-size: .78rem; font-weight: 500; }
+.ev-text { margin: 0; font-size: .66rem; line-height: 1.4; }
+
+/* Triển lãm */
+.ev-expo { align-items: end; }
+.ev-expo-card { grid-column: 1 / span 2; padding-right: 1rem; }
+.ev-expo-card .ev-date { margin-top: 0; }
+.ev-expo-media { grid-column: 3 / span 2; margin: 0; }
+.ev-expo-img { display: block; aspect-ratio: 197 / 119; }
+.ev-expo-media figcaption { width: calc(50% - var(--col-gap) / 2); margin: .6rem 0 0 auto; }
+
+/* Thẻ bài viết / câu chuyện: cao thấp so le */
+.ev-cards { align-items: start; }
+.ev-card-img { display: block; }
+.ev-card .ev-date { margin-top: .5rem; }
+.ar-tall { aspect-ratio: 95 / 120; } .ar-tall2 { aspect-ratio: 95 / 119; }
+.ar-short { aspect-ratio: 95 / 70; } .ar-mid { aspect-ratio: 95 / 96; } .ar-sq { aspect-ratio: 1; }
+.off-a { margin-top: 5.2vw; } .off-b { margin-top: 2.5vw; }
+
+/* Các khóa học */
+.ev-course { align-items: center; padding: clamp(.7rem, 1.8vw, 1.6rem) 0; }
+.ev-course:first-child { padding-top: 0; }
+.ev-course + .ev-course { border-top: 1px solid var(--line); }
+.ev-level { grid-column: 1; margin: 0; font-family: var(--font-display); font-size: clamp(.95rem, 1.5vw, 1.45rem); }
+.ev-course-body { grid-column: 2 / span 2; padding-right: 1rem; }
+.ev-course-body .ev-date { margin-top: 0; }
+.ev-course-img { grid-column: 4; display: block; aspect-ratio: 95 / 50; }
+
+/* Ghi chú */
+.ev-notes { align-items: stretch; }
+.ev-notes-fig { grid-column: 1; min-height: 12rem; }
+.ev-notes-body { grid-column: 2 / span 3; }
+.ev-notes-title { margin: 0 0 clamp(.6rem, 1.2vw, 1.2rem); font-family: var(--font-display); font-weight: 400; font-size: clamp(1.3rem, 2.4vw, 2.6rem); }
+.ev-note-list { list-style: none; margin: 0; padding: 0; }
+.ev-note { padding: clamp(.5rem, 1.1vw, 1rem) 0; }
+.ev-note + .ev-note { border-top: 1px solid var(--line); }
+.ev-note .ev-date { margin-top: 0; }
+
+@media (max-width: 767.98px) {
+  .grid-4.ev-hero, .grid-4.ev-news { grid-template-columns: 1fr; row-gap: 1rem; }
+  .ev-hero-note, .ev-h1, .ev-news-title, .ev-news-text { grid-column: 1; }
+  .ev-news-text { padding-right: 0; }
+  .ev-arrows { position: static; margin-top: 1rem; }
+  .ev-slide { width: 84vw; }
+  .ev-expo, .ev-cards { grid-template-columns: repeat(2, 1fr); row-gap: 1.5rem; }
+  .ev-expo-card { grid-column: 1 / -1; }
+  .ev-expo-media { grid-column: 1 / -1; }
+  .ev-expo-media figcaption { width: auto; margin-left: 0; }
+  .off-a, .off-b { margin-top: 0; }
+  .ev-course { grid-template-columns: 1fr 1fr; row-gap: .6rem; }
+  .ev-level, .ev-course-body { grid-column: 1 / -1; }
+  .ev-course-img { grid-column: 1 / -1; max-width: 12rem; }
+  .ev-notes { grid-template-columns: 1fr; row-gap: 1.25rem; }
+  .ev-notes-fig, .ev-notes-body { grid-column: 1; }
+  .ev-notes-fig { min-height: 14rem; }
+}

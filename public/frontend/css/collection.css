@@ -1,0 +1,143 @@
+/* ==========================================================
+   collection.css: giao diện riêng của trang Bộ sưu tập
+   Ảnh thật cho ô xám: thêm style="--img:url('images/xxx.jpg')" vào phần tử .ph
+   Ảnh phần đầu trang: --co1-img, --co2-img trong :root, ví dụ
+   --co1-img: url("../images/collection-1.jpg");
+   (cần base.css cho .grid-4 và .ph)
+   ========================================================== */
+
+:root {
+  /* --co1-img: url("../images/collection-1.jpg"); */
+  /* --co2-img: url("../images/collection-2.jpg"); */
+}
+
+/* ---- Đầu trang đen ---- */
+.co-hero { background: #000; color: #fff; padding: 0 var(--gutter) clamp(1.5rem, 4.1vw, 4rem); grid-template-rows: auto auto; }
+.co-hero-text { grid-column: 1 / span 2; grid-row: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding-top: clamp(1.25rem, 5.2vw, 5rem); }
+.co-label { margin: 0; font-size: .72rem; }
+.co-h1 { margin: 0; font-family: var(--font-display); font-weight: 400; line-height: 1.15; font-size: clamp(1.75rem, 3.6vw, 3.2rem); max-width: 11em; }
+.co-stage { grid-column: 3 / span 2; grid-row: 1; position: relative; aspect-ratio: 182 / 168; overflow: hidden; }
+.co-stage-img { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transform: scale(1.06); transition: opacity 1s ease, transform 6s var(--ease, ease-out); }
+.co-stage-img.is-active { opacity: 1; transform: scale(1); }
+.co-note { grid-column: 1 / span 2; grid-row: 2; align-self: end; margin: 0; max-width: 18rem; font-size: .78rem; line-height: 1.45; }
+.co-thumbs { grid-column: 3 / span 2; grid-row: 2; display: flex; flex-wrap: wrap; gap: var(--col-gap); margin-top: clamp(.75rem, 4.1vw, 3.75rem); }
+.co-thumb { width: clamp(3.2rem, 9.6vw, 9rem); aspect-ratio: 3 / 2; padding: 0; border: 0; background-size: cover; background-position: center; opacity: .5; transition: opacity .4s; cursor: pointer; }
+.co-thumb:hover, .co-thumb.is-active { opacity: 1; }
+.co-thumb:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.c1 { background-image: var(--co1-img, none), radial-gradient(ellipse at 40% 70%, #1f6f78 0, transparent 35%), radial-gradient(ellipse at 70% 30%, #c8962c 0, transparent 42%), linear-gradient(160deg, #1a1208, #6a4a16 55%, #0c0f0a); }
+.c2 { background-image: var(--co2-img, none), radial-gradient(ellipse at 50% 50%, #5a4a22 0, transparent 50%), linear-gradient(200deg, #12100a, #2e2a1a 55%, #0a0906); }
+
+/* ---- Khối nội dung trắng ---- */
+.co-block { padding: clamp(3rem, 9vw, 8.5rem) var(--gutter) 0; }
+.co-block-first { padding-top: clamp(2.5rem, 8.4vw, 8rem); }
+.co-block-last { padding-bottom: clamp(3rem, 9vw, 8.5rem); }
+.co-h { margin: 0; font-family: var(--font-display); font-weight: 400; line-height: 1.15; font-size: clamp(1.45rem, 2.4vw, 2.6rem); max-width: 12em; }
+.co-h-narrow { max-width: 10em; }
+.co-more { font-size: .78rem; }
+.co-text { margin: 0; font-size: clamp(.8rem, 1.05vw, .95rem); line-height: 1.55; }
+.co-c3 { grid-column: 3; } .co-c4 { grid-column: 4; }
+.co-text-span { grid-column: 3 / span 2; }
+.co-two .co-text-span { grid-column: 1 / span 2; }
+
+/* Đồ sơn Việt Nam xưa */
+.co-intro { align-items: start; }
+.co-intro-left { grid-column: 1 / span 2; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
+.co-intro-left .co-more { align-self: flex-start; }
+.co-row3 { margin-top: clamp(.5rem, 2.3vw, 2rem); align-items: stretch; }
+.co-wide { grid-column: 1 / span 2; display: block; aspect-ratio: 181 / 64; }
+.co-row3 .co-c3, .co-row3 .co-c4 { display: block; }
+
+/* Một số Nghệ sĩ Sơn mài đương đại Việt Nam */
+.co-artists { align-items: stretch; }
+.co-artists-left { grid-column: 1 / span 2; margin-top: 6vw; }
+.co-two { display: grid; grid-template-columns: 88fr 57fr; column-gap: 1.1vw; padding-right: 0; }
+.co-two-imgs { margin-top: clamp(.4rem, 1.4vw, 1.2rem); }
+.co-big { display: block; aspect-ratio: 88 / 137; }
+.co-side { display: flex; flex-direction: column; gap: 1.1vw; min-width: 0; }
+.co-small { display: block; aspect-ratio: 57 / 42; }
+.co-cap { margin: 0; font-size: .58rem; line-height: 1.35; }
+.co-cap span { display: block; }
+.co-cap-row { display: flex; justify-content: space-between; gap: 1rem; margin-top: .5rem; }
+.co-artists-copy { align-items: start; }
+.co-artists-copy .co-artists-left { margin-top: 0; grid-column: 1 / span 2; }
+.co-artists-copy .co-artists-mid { grid-column: 3 / span 2; gap: 1rem; }
+.co-artists-mid { grid-column: 3; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
+.co-artists-mid-bottom { display: flex; flex-direction: column; gap: clamp(.4rem, 2vw, 1.5rem); }
+.co-artists-mid-bottom .co-more { align-self: flex-start; }
+.co-mid-img { display: block; aspect-ratio: 88 / 90; }
+.co-artists-right { grid-column: 4; align-self: start; }
+.co-tall { display: block; aspect-ratio: 87 / 149; }
+
+/* Đồ sơn Khu vực châu Á */
+.co-intro-2 .co-h { grid-column: 1 / span 2; }
+.co-row-asia { margin-top: clamp(.5rem, 2.5vw, 2.2rem); align-items: start; }
+.co-asia-a { display: block; aspect-ratio: 88 / 120; }
+.co-asia-b { display: block; aspect-ratio: 88 / 147; }
+.co-asia-c { grid-column: 3 / span 2; display: flex; flex-direction: column; gap: clamp(.5rem, 2vw, 1.5rem); }
+.co-asia-c-img { display: block; aspect-ratio: 181 / 92; }
+.co-asia-c .co-more { align-self: flex-start; }
+
+.co-detail { padding: clamp(1.75rem, 5vw, 4.5rem) var(--gutter) clamp(2.5rem, 7vw, 6rem); color: #111; }
+.co-detail-kicker { margin: 0 0 1rem; font-size: .78rem; }
+.co-detail-kicker a { color: inherit; }
+.co-detail-h { margin: 0; max-width: 14em; font-family: var(--font-display); font-weight: 400; line-height: 1.15; font-size: clamp(1.75rem, 3.6vw, 3.2rem); }
+.co-detail-lead { max-width: 40rem; margin-top: clamp(1.25rem, 3vw, 2.25rem); }
+.co-mosaic { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--col-gap, 12px); margin-top: clamp(1.25rem, 2.4vw, 2.2rem); }
+.co-tile { display: block; aspect-ratio: 4 / 5; min-width: 0; }
+.co-mosaic .co-tile:first-child { grid-column: span 2; aspect-ratio: 16 / 10; }
+.co-mosaic[data-count="1"] { grid-template-columns: 1fr; }
+.co-mosaic[data-count="1"] .co-tile:first-child { grid-column: auto; aspect-ratio: 16 / 8; }
+.co-mosaic[data-count="2"] { grid-template-columns: 1fr 1fr; }
+.co-mosaic[data-count="2"] .co-tile,
+.co-mosaic[data-count="2"] .co-tile:first-child { grid-column: auto; aspect-ratio: 4 / 5; }
+.co-mosaic[data-count="3"] .co-tile:first-child { grid-column: span 2; }
+.co-mosaic .co-tile:last-child:nth-child(4n) { grid-column: span 2; aspect-ratio: 16 / 10; }
+.co-detail .co-mosaic { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.co-detail-more { margin-top: clamp(2rem, 5vw, 4rem); padding-top: 1.25rem; border-top: 1px solid #e6e6e6; }
+.co-detail-more h2 { margin: 0 0 1rem; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.3rem, 2vw, 2rem); }
+.co-detail-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .85rem 1.5rem; }
+.co-detail-links a { font-size: .95rem; }
+
+@media (max-width: 1199.98px) {
+  .co-mosaic:not([data-count="1"]):not([data-count="2"]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .co-mosaic .co-tile:last-child:nth-child(4n) { grid-column: auto; aspect-ratio: 4 / 5; }
+  .co-mosaic[data-count="4"] .co-tile:nth-child(4),
+  .co-mosaic[data-count="7"] .co-tile:nth-child(7) { grid-column: span 2; aspect-ratio: 16 / 10; }
+}
+
+@media (max-width: 991.98px) {
+  .grid-4.co-hero, .grid-4.co-intro, .grid-4.co-artists { grid-template-columns: 1fr; row-gap: 1.25rem; }
+  .co-hero { grid-template-rows: none; padding-bottom: 1.5rem; }
+  .co-hero-text, .co-stage, .co-note, .co-thumbs, .co-intro-left, .co-text-span,
+  .co-artists-copy .co-artists-left, .co-artists-copy .co-artists-mid, .co-intro-2 .co-h { grid-column: 1; grid-row: auto; }
+  .co-hero-text { padding-top: 1.5rem; gap: 1rem; }
+  .co-h1, .co-detail-h, .co-h { max-width: none; }
+  .co-stage { aspect-ratio: 16 / 10; }
+  .co-note { max-width: 36rem; }
+  .co-thumbs { margin-top: .75rem; }
+  .co-artists-copy .co-artists-mid { order: -1; }
+  .co-block { padding-top: clamp(2.25rem, 6vw, 4rem); }
+  .co-block-first { padding-top: 2rem; }
+}
+
+@media (max-width: 767.98px) {
+  .co-thumb { width: 4.25rem; }
+  .co-thumbs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .25rem; }
+  .co-mosaic,
+  .co-mosaic[data-count="2"],
+  .co-mosaic:not([data-count="1"]):not([data-count="2"]) { grid-template-columns: 1fr 1fr; }
+  .co-mosaic .co-tile:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+  .co-mosaic[data-count="1"] { grid-template-columns: 1fr; }
+  .co-mosaic[data-count="2"] .co-tile,
+  .co-mosaic[data-count="2"] .co-tile:first-child { grid-column: auto; aspect-ratio: 4 / 5; }
+  .co-mosaic .co-tile:last-child:nth-child(4n),
+  .co-mosaic[data-count="4"] .co-tile:nth-child(4),
+  .co-mosaic[data-count="7"] .co-tile:nth-child(7) { grid-column: auto; aspect-ratio: 4 / 5; }
+  .co-mosaic[data-count="3"] .co-tile:nth-child(3),
+  .co-mosaic[data-count="4"] .co-tile:last-child,
+  .co-mosaic[data-count="6"] .co-tile:last-child,
+  .co-mosaic[data-count="8"] .co-tile:last-child,
+  .co-mosaic[data-count="10"] .co-tile:last-child,
+  .co-mosaic[data-count="12"] .co-tile:last-child { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+  .co-detail-links { grid-template-columns: 1fr; }
+}

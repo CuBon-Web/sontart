@@ -1,0 +1,384 @@
+HƯỚNG DẪN CÀI VPS UBUNTU 20.04 VÀ DEPLOY DỰ ÁN SONTART
+=====================================================
+
+Dự án là Laravel 7.29. Chỉ chạy đúng trên PHP 7.4.
+Ubuntu 20.04 có sẵn PHP 7.4 nên dùng bản này.
+PHP 8.1 trở lên sẽ làm hỏng framework.
+
+Ubuntu 20.04 đã hết thời gian hỗ trợ cập nhật thường.
+Các lệnh bên dưới vẫn đúng cho VPS đang dùng bản đó.
+
+Máy nên có ít nhất 2 GB RAM.
+Lệnh trên VPS và lệnh trên máy local đều dùng terminal Linux.
+Trong toàn bộ file này, thay "ten-mien-cua-ban.com" bằng tên miền thật
+và thay các mật khẩu mẫu bằng mật khẩu của bạn.
+Làm lần lượt, đừng nhảy bước.
+
+
+1. ĐĂNG NHẬP VÀ CẬP NHẬT MÁY
+---------------------------
+
+Đăng nhập VPS bằng SSH với tài khoản root:
+
+    ssh root@IP-VPS
+
+Cập nhật hệ thống và mở cổng web:
+
+    apt update && apt upgrade -y
+    apt install -y ufw
+    ufw allow OpenSSH
+    ufw allow 80
+    ufw allow 443
+    ufw enable
+
+Khi hỏi xác nhận bật tường lửa, gõ y.
+
+
+2. ĐẶT TÊN MÁY (HOSTNAME)
+-------------------------
+
+Đặt tên máy thành sontart:
+
+    hostnamectl set-hostname sontart
+
+Mở file hosts:
+
+    nano /etc/hosts
+
+Giữ dòng localhost. Sửa dòng 127.0.1.1 thành đúng hai dòng sau:
+
+    127.0.0.1 localhost
+    127.0.1.1 sontart
+
+Nếu tên miền đã trỏ về VPS, thêm một dòng nữa:
+
+    IP-VPS ten-mien-cua-ban.com sontart
+
+Lưu file trong nano: Ctrl+O, Enter, rồi thoát: Ctrl+X.
+
+Kiểm tra:
+
+    hostname
+
+Kết quả phải là sontart.
+
+
+3. CÀI NGINX, MYSQL VÀ PHP 7.4
+------------------------------
+
+    apt install -y nginx mysql-server unzip git curl
+    apt install -y php7.4-fpm php7.4-cli php7.4-mysql php7.4-mbstring php7.4-xml php7.4-curl php7.4-zip php7.4-gd php7.4-bcmath php7.4-intl
+
+Kiểm tra phiên bản PHP:
+
+    php -v
+
+Dòng phiên bản phải là 7.4. Nếu hiện 8.x thì dừng lại, đừng tiếp tục.
+
+Mở cấu hình PHP:
+
+    nano /etc/php/7.4/fpm/php.ini
+
+Tìm và sửa ba dòng này (bỏ dấu chấm phẩy ở đầu dòng nếu có):
+
+    upload_max_filesize = 32M
+    post_max_size = 32M
+    memory_limit = 512M
+
+Lưu file rồi khởi động lại PHP:
+
+    systemctl restart php7.4-fpm
+
+
+4. ĐẶT MẬT KHẨU MYSQL ROOT
+--------------------------
+
+Ubuntu tạo sẵn tài khoản root của MySQL, nhưng chỉ đăng nhập được
+bằng quyền hệ thống, chưa có mật khẩu.
+
+Vào MySQL không cần mật khẩu:
+
+    sudo mysql
+
+Trong màn hình MySQL, chạy lần lượt:
+
+    ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'mat-khau-root-manh';
+    DELETE FROM mysql.user WHERE User='';
+    DROP DATABASE IF EXISTS test;
+    FLUSH PRIVILEGES;
+    EXIT;
+
+"localhost" là host của tài khoản: root chỉ đăng nhập được từ chính VPS,
+không đăng nhập được từ máy khác.
+
+Thoát ra rồi thử lại bằng mật khẩu:
+
+    mysql -u root -p
+
+Nhập mật khẩu vừa đặt. Vào được là xong. Gõ EXIT; để thoát.
+
+
+5. TẠO DATABASE VÀ TÀI KHOẢN RIÊNG CHO WEBSITE
+----------------------------------------------
+
+Đăng nhập lại bằng root:
+
+    mysql -u root -p
+
+Trong MySQL:
+
+    CREATE DATABASE sontart CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+    CREATE USER 'sontart'@'localhost' IDENTIFIED BY 'mat-khau-manh';
+    GRANT ALL PRIVILEGES ON sontart.* TO 'sontart'@'localhost';
+    FLUSH PRIVILEGES;
+    EXIT;
+
+File .env của Laravel dùng tài khoản sontart, không dùng root.
+Tài khoản sontart cũng chỉ được kết nối từ localhost.
+
+
+6. ĐƯA MÃ NGUỒN LÊN VPS
+-----------------------
+
+Đặt code tại /var/www/sontart.
+
+Cách A, nếu đã có git:
+
+    cd /var/www
+    git clone ĐƯỜNG-DẪN-REPO sontart
+
+Cách B, đẩy từ máy Linux của bạn. Mở terminal tại thư mục cha của project,
+bỏ thư mục vendor, node_modules và file .env vì các thứ này sẽ tạo lại trên server:
+
+    cd /đường-dẫn/tới/thư-mục-cha
+    tar --exclude=sontart/vendor --exclude=sontart/node_modules --exclude=sontart/.env -czf sontart.tar.gz sontart
+    scp sontart.tar.gz root@IP-VPS:/var/www/
+
+Trên VPS:
+
+    cd /var/www
+    tar -xzf sontart.tar.gz
+
+Ảnh đã upload nằm trong storage/app. Nếu gói nén không có thư mục đó,
+copy thêm từ máy local sang /var/www/sontart/storage/app.
+
+
+7. CÀI COMPOSER VÀ THƯ VIỆN PHP
+-------------------------------
+
+    curl -sS https://getcomposer.org/installer | php
+    mv composer.phar /usr/local/bin/composer
+    cd /var/www/sontart
+    composer install --no-dev --optimize-autoloader
+
+Nếu lệnh đứng lâu ở bước dump-autoload thì đợi thêm.
+Đừng chạy riêng lệnh composer dump-autoload.
+
+
+8. TẠO FILE MÔI TRƯỜNG
+----------------------
+
+    cd /var/www/sontart
+    cp .env.example .env
+    php artisan key:generate
+    nano .env
+
+Sửa các dòng sau cho đúng máy chủ:
+
+    APP_NAME=Sontart
+    APP_ENV=production
+    APP_DEBUG=false
+    APP_URL=https://ten-mien-cua-ban.com
+
+    DB_CONNECTION=mysql
+    DB_HOST=127.0.0.1
+    DB_PORT=3306
+    DB_DATABASE=sontart
+    DB_USERNAME=sontart
+    DB_PASSWORD=mat-khau-manh
+
+    MAIL_MAILER=smtp
+    MAIL_HOST=smtp.gmail.com
+    MAIL_PORT=587
+    MAIL_USERNAME=email-gui-otp
+    MAIL_PASSWORD=mat-khau-ung-dung-gmail
+    MAIL_ENCRYPTION=tls
+    MAIL_FROM_ADDRESS=email-gui-otp
+    MAIL_FROM_NAME=Sontart
+
+APP_DEBUG phải là false.
+MAIL_FROM_ADDRESS phải trùng email Gmail.
+Nếu khác, mã OTP quên mật khẩu sẽ không gửi được.
+Mật khẩu Gmail ở đây là mật khẩu ứng dụng, không phải mật khẩu đăng nhập Gmail.
+
+Lưu file rồi xóa cache cấu hình:
+
+    php artisan config:clear
+    php artisan cache:clear
+    php artisan view:clear
+
+
+9. ĐƯA DỮ LIỆU TỪ MÁY LARAGON LÊN
+---------------------------------
+
+Đừng chạy php artisan db:seed.
+Seeder sự kiện sẽ xóa toàn bộ sự kiện.
+Seeder nghệ sĩ sẽ xóa nghệ sĩ, loại và danh mục nghệ sĩ.
+
+Trên máy Linux đang chạy bản local, xuất database sontart rồi đẩy file lên VPS:
+
+    mysqldump -u root -p sontart > sontart.sql
+    scp sontart.sql root@IP-VPS:/root/
+
+Nếu MySQL local không có mật khẩu root, bỏ -p. Nếu lệnh mysqldump không có
+trong PATH, cài gói mysql-client rồi chạy lại.
+
+Trên VPS, nhập vào database vừa tạo:
+
+    mysql -u sontart -p sontart < /root/sontart.sql
+
+Sau đó chỉ chạy migrate để thêm cột còn thiếu, nếu có:
+
+    cd /var/www/sontart
+    php artisan migrate --force
+
+Không chạy lại seeder.
+
+
+10. BUILD GIAO DIỆN QUẢN TRỊ
+----------------------------
+
+Trang /crm nằm trong file JavaScript đã biên dịch.
+Laravel Mix 5 của project cần Node 16.
+Node 18 trở lên thường làm hỏng webpack.
+CSS trang công khai trong public/frontend không cần build.
+
+Cách nhẹ cho VPS 1 GB RAM: build trên máy Linux của bạn rồi đẩy file lên.
+
+Trên máy local:
+
+    cd /đường-dẫn/tới/sontart
+    npm install
+    npm run production
+
+Đẩy ba thứ này lên VPS, đè vào thư mục public:
+
+    public/js
+    public/css
+    public/mix-manifest.json
+
+Cách build ngay trên VPS (nên có từ 2 GB RAM):
+
+    curl -fsSL https://deb.nodesource.com/setup_16.x | bash -
+    apt install -y nodejs
+    cd /var/www/sontart
+    npm install
+    NODE_OPTIONS=--max-old-space-size=2048 npm run production
+
+
+11. QUYỀN THƯ MỤC
+-----------------
+
+    cd /var/www/sontart
+    php artisan storage:link
+    chown -R www-data:www-data storage bootstrap/cache
+    chmod -R ug+rwx storage bootstrap/cache
+
+Lệnh storage:link tạo đường dẫn public/storage để website đọc ảnh upload.
+
+
+12. CẤU HÌNH NGINX
+------------------
+
+Tạo file site:
+
+    nano /etc/nginx/sites-available/sontart
+
+Dán nội dung sau. Thư mục gốc phải là public, không phải thư mục project:
+
+    server {
+        listen 80;
+        server_name ten-mien-cua-ban.com www.ten-mien-cua-ban.com;
+        root /var/www/sontart/public;
+        index index.php;
+
+        client_max_body_size 32M;
+
+        location / {
+            try_files $uri $uri/ /index.php?$query_string;
+        }
+
+        location ~ \.php$ {
+            include snippets/fastcgi-php.conf;
+            fastcgi_pass unix:/run/php/php7.4-fpm.sock;
+        }
+
+        location ~ /\.(?!well-known).* {
+            deny all;
+        }
+    }
+
+Bật site, tắt site mặc định, kiểm tra rồi nạp lại Nginx:
+
+    ln -s /etc/nginx/sites-available/sontart /etc/nginx/sites-enabled/
+    rm -f /etc/nginx/sites-enabled/default
+    nginx -t
+    systemctl reload nginx
+
+nginx -t phải báo syntax is ok. Nếu báo lỗi thì sửa file, đừng reload.
+
+
+13. TRỎ TÊN MIỀN VÀ BẬT HTTPS
+-----------------------------
+
+Ở nhà cung cấp tên miền, tạo bản ghi A:
+
+    ten-mien-cua-ban.com      trỏ về IP-VPS
+    www.ten-mien-cua-ban.com  trỏ về IP-VPS
+
+Đợi DNS nhận, rồi cài chứng chỉ:
+
+    apt install -y certbot python3-certbot-nginx
+    certbot --nginx -d ten-mien-cua-ban.com -d www.ten-mien-cua-ban.com
+
+Làm theo câu hỏi trên màn hình. Chọn redirect HTTP sang HTTPS khi được hỏi.
+Certbot tự gia hạn. Có thể kiểm tra bằng:
+
+    certbot renew --dry-run
+
+
+14. KIỂM TRA
+------------
+
+Mở các địa chỉ sau:
+
+    https://ten-mien-cua-ban.com
+    https://ten-mien-cua-ban.com/dang-nhap.html
+    https://ten-mien-cua-ban.com/quen-mat-khau.html
+    https://ten-mien-cua-ban.com/crm
+
+Trang chủ phải ra giao diện Sontart.
+Trang đăng nhập phải có link Quên mật khẩu.
+Trang quản trị là /crm.
+
+Nếu trang trắng, xem log:
+
+    tail -n 80 /var/www/sontart/storage/logs/laravel.log
+
+Sau mỗi lần sửa .env, chạy lại:
+
+    cd /var/www/sontart
+    php artisan config:clear
+    php artisan cache:clear
+    php artisan view:clear
+
+
+VIỆC KHÔNG ĐƯỢC LÀM
+-------------------
+
+- Không cài PHP 8 trên VPS này.
+- Không chạy php artisan db:seed.
+- Không chạy seeder nghệ sĩ (ArtistArchiveSeeder).
+- Không ghi tài khoản root của MySQL vào file .env.
+- Không để APP_DEBUG=true trên server.
+- Không trỏ root của Nginx vào /var/www/sontart. Phải là /var/www/sontart/public.

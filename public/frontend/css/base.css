@@ -1,0 +1,41 @@
+/* ==========================================================
+   base.css: biến thiết kế, reset và chuyển động dùng chung
+   Nạp ở MỌI trang, trước components.css và file riêng của trang
+   ========================================================== */
+
+@font-face {
+  font-family: "UTM Amherst";
+  src: url("/frontend/fonts/UTM-Amherst.ttf") format("truetype");
+  font-weight: 300 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink: #111;
+  --paper: #fff;
+  --line: #e8e8e8;
+  --placeholder: #d4d4d4;
+  --gutter: clamp(1.25rem, 8.5vw, 8rem);
+  --font-display: "UTM Amherst", "Times New Roman", serif;
+  --font-body: "Montserrat", Arial, sans-serif;
+}
+html { font-size: 112.5%; }
+body { font-family: var(--font-body); color: var(--ink); background: var(--paper); font-size: .85rem; }
+a { color: inherit; text-decoration: none; }
+a:hover { opacity: .7; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Chuyển động nhẹ (WOW.js) */
+:root { --animate-duration: 1.1s; }
+@keyframes softUp { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }
+.wow.animate__animated { animation-fill-mode: backwards; } /* để hiệu ứng hover vẫn hoạt động sau khi hiện */
+.soft-up { animation-name: softUp; animation-timing-function: cubic-bezier(.22, .61, .36, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .wow { visibility: visible !important; animation: none !important; }
+}
+
+/* Lưới 4 cột dùng chung cho các trang */
+:root { --col-gap: clamp(.5rem, 1.4vw, 1.5rem); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--col-gap); }
+.ph { background-color: var(--placeholder); background-image: var(--img, none); background-size: cover; background-position: center; }
