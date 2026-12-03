@@ -27,7 +27,8 @@
         />
       </div>
       <div class="form-group">
-        <image-upload type="avatar" v-model="objData.flagIcon"></image-upload>
+        <label>Ảnh cờ</label>
+        <image-upload type="avatar" v-model="objData.flagIcon" title="co-ngon-ngu"></image-upload>
       </div>
       <div class="form-group">
         <label for="exampleInputName1">Trạng thái</label>

@@ -37,10 +37,10 @@
 
     <nav class="about-tabs" aria-label="Nội dung trang">
       <ul class="about-grid">
-        <li class="wow soft-up" data-wow-delay=".1s"><a href="#muc-1">Lorem ipsum</a></li>
-        <li class="wow soft-up" data-wow-delay=".2s"><a href="#muc-2">Consectetur</a></li>
-        <li class="wow soft-up" data-wow-delay=".3s"><a href="#muc-3">Ut labore</a></li>
-        <li class="wow soft-up" data-wow-delay=".4s"><a href="#muc-4">Incididunt <span aria-hidden="true">&gt;</span></a></li>
+        <li class="wow soft-up" data-wow-delay=".1s"><a href="#muc-1">{{ getLanguage('uiAboutGoal') }}</a></li>
+        <li class="wow soft-up" data-wow-delay=".2s"><a href="#muc-2">{{ getLanguage('uiAboutFounder') }}</a></li>
+        <li class="wow soft-up" data-wow-delay=".3s"><a href="#muc-3">{{ getLanguage('uiAboutWorks') }}</a></li>
+        <li class="wow soft-up" data-wow-delay=".4s"><a href="#muc-4">{{ getLanguage('uiAboutTeam') }} <span aria-hidden="true">&gt;</span></a></li>
       </ul>
     </nav>
   </section>

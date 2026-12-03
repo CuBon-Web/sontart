@@ -300,10 +300,10 @@ export default {
               name: "Trang giới thiệu",
               path: "/about-page",
             },
-            // {
-            //   name: "Gallery",
-            //   path: "/albumAffter",
-            // },
+            {
+              name: "Gallery",
+              path: "/albumAffter",
+            },
           ],
         },
         {

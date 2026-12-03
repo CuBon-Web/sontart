@@ -6,7 +6,7 @@
        <li class="faq-item wow soft-up" data-wow-delay="{{ 0.1 + ($loop->index * 0.1) }}s">
          <button type="button" class="faq-trigger" aria-expanded="false">
            <span class="faq-question">{{ languageName($faq->question) }}</span>
-           <span class="faq-icon" aria-hidden="true">&gt;</span>
+           <span class="faq-icon" aria-hidden="true"><svg class="chevron" viewBox="0 0 12 8" width="12" height="8"><path d="M1 1.25L6 6.25 11 1.25" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
          </button>
          <div class="faq-panel">
            <div class="faq-answer">{!! languageName($faq->answer) !!}</div>

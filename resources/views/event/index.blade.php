@@ -73,8 +73,8 @@
       </div>
       @if ($featured->count() > 1)
       <div class="ev-arrows">
-        <button type="button" class="ev-arrow" id="evPrev" aria-label="{{ getLanguage('uiPhotoPrev') }}"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button type="button" class="ev-arrow" id="evNext" aria-label="Ảnh sau"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button type="button" class="ev-arrow" id="evPrev" aria-label="{{ getLanguage('uiPhotoPrev') }}"><svg class="chevron chevron-left" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.25L6 6.25 11 1.25" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="ev-arrow" id="evNext" aria-label="Ảnh sau"><svg class="chevron chevron-right" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.25L6 6.25 11 1.25" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       @endif
     </div>

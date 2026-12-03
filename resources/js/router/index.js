@@ -360,6 +360,7 @@ let _routers = [
                 component: _import('language/language'),
                 meta: {
                     requiresAuth: true,
+                    title: 'Quản lý ngôn ngữ',
                 }
             },
             {

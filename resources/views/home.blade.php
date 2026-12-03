@@ -46,16 +46,21 @@
       $(function () {
         var el = document.querySelector('.event-swiper');
         if (el && typeof Swiper !== 'undefined' && el.querySelector('.swiper-slide')) {
+          var gapProbe = document.createElement('div');
+          gapProbe.style.cssText = 'position:absolute;visibility:hidden;width:var(--item-gap)';
+          document.body.appendChild(gapProbe);
+          var itemGap = gapProbe.getBoundingClientRect().width;
+          gapProbe.remove();
           new Swiper(el, {
             slidesPerView: 1.35,
-            spaceBetween: 16,
+            spaceBetween: itemGap,
             grabCursor: true,
             watchOverflow: true,
             roundLengths: true,
             breakpoints: {
-              576: { slidesPerView: 2, spaceBetween: 16 },
-              768: { slidesPerView: 3, spaceBetween: 16 },
-              992: { slidesPerView: 4, spaceBetween: 16 }
+              576: { slidesPerView: 2, spaceBetween: itemGap },
+              768: { slidesPerView: 3, spaceBetween: itemGap },
+              992: { slidesPerView: 4, spaceBetween: itemGap }
             }
           });
 
@@ -63,6 +68,28 @@
             $(this).addClass('tall');
           }).on('mouseleave', '.event', function () {
             $(this).removeClass('tall');
+          });
+        }
+
+        var partnerEl = document.querySelector('.partner-swiper');
+        if (partnerEl && typeof Swiper !== 'undefined' && partnerEl.querySelector('.swiper-slide')) {
+          var partnerCount = partnerEl.querySelectorAll('.swiper-slide').length;
+          if (partnerCount <= 6) {
+            partnerEl.classList.add('is-few');
+          }
+          new Swiper(partnerEl, {
+            slidesPerView: 2.2,
+            spaceBetween: 32,
+            loop: partnerCount > 4,
+            speed: partnerCount > 4 ? 4500 : 600,
+            autoplay: partnerCount > 1 ? { delay: partnerCount > 4 ? 0 : 2800, disableOnInteraction: false } : false,
+            grabCursor: true,
+            watchOverflow: true,
+            breakpoints: {
+              576: { slidesPerView: 3.2 },
+              768: { slidesPerView: 4.4 },
+              992: { slidesPerView: 6 }
+            }
           });
         }
 
@@ -155,7 +182,7 @@
            <p class="reveal" style="--d:1.05s">{{ $desc }}</p>
            @endif
            @if ($link !== '')
-           <a href="{{ $link }}" class="reveal" style="--d:1.2s">{{ getLanguage('uiLearnMore') }} &gt;</a>
+           <a href="{{ $link }}" class="reveal hero-more" style="--d:1.2s">{{ getLanguage('uiLearnMore') }} <svg class="chevron chevron-right" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.25L6 6.25 11 1.25" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
            @endif
          </div>
          @endif
@@ -166,12 +193,12 @@
    @if ($bannerTotal > 1)
    <div class="slider-ui">
      <div class="slider-count" aria-hidden="true"><span id="sliderCur">01</span><i></i><span>{{ str_pad($bannerTotal, 2, '0', STR_PAD_LEFT) }}</span></div>
-     <button type="button" class="slider-btn" id="heroPrev" aria-label="{{ getLanguage('uiSlidePrev') }}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+     <button type="button" class="slider-btn" id="heroPrev" aria-label="{{ getLanguage('uiSlidePrev') }}"><svg class="chevron chevron-left" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.25L6 6.25 11 1.25" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
      <button type="button" class="slider-btn" id="heroToggle" aria-label="{{ getLanguage('uiSlidePause') }}" aria-pressed="false">
        <svg class="i-pause" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>
        <svg class="i-play" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
      </button>
-     <button type="button" class="slider-btn" id="heroNext" aria-label="{{ getLanguage('uiSlideNext') }}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+     <button type="button" class="slider-btn" id="heroNext" aria-label="{{ getLanguage('uiSlideNext') }}"><svg class="chevron chevron-right" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.25L6 6.25 11 1.25" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
    </div>
    <div class="slider-progress" aria-hidden="true"><span id="sliderBar"></span></div>
    @endif
@@ -328,6 +355,38 @@
    <img src="" alt="">
    <button type="button" class="home-lightbox__nav next" aria-label="{{ getLanguage('uiPhotoNext') }}">›</button>
  </div>
+
+ @if (!empty($Partner) && $Partner->count())
+ <section class="partners" id="doi-tac" aria-label="{{ getLanguage('uiPartners') }}">
+   <h2 class="wow soft-up">{{ getLanguage('uiPartners') }}</h2>
+   <div class="swiper partner-swiper">
+     <div class="swiper-wrapper">
+       @foreach ($Partner as $item)
+       @php
+         $partnerName = languageName($item->name);
+         $partnerImg = $item->image ?? '';
+         if ($partnerImg !== '' && !preg_match('#^https?://#', $partnerImg)) {
+           $partnerImg = url($partnerImg);
+         }
+       @endphp
+       @if ($partnerImg !== '')
+       <div class="swiper-slide">
+         @if (!empty($item->link))
+         <a class="partner-logo" href="{{ $item->link }}" target="_blank" rel="noopener noreferrer" title="{{ $partnerName }}">
+           <img src="{{ $partnerImg }}" alt="{{ $partnerName }}">
+         </a>
+         @else
+         <div class="partner-logo" title="{{ $partnerName }}">
+           <img src="{{ $partnerImg }}" alt="{{ $partnerName }}">
+         </div>
+         @endif
+       </div>
+       @endif
+       @endforeach
+     </div>
+   </div>
+ </section>
+ @endif
 
  <!-- Bản đồ -->
  @if (!empty($setting->iframe_map))

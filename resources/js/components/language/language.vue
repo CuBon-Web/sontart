@@ -1,65 +1,46 @@
 <template>
-  <div class="main-panel">
-    <div class="content-wrapper">
-      <div class="page-header">
-        <h3 class="page-title">Quản lý ngôn ngữ</h3>
-        <nav aria-label="breadcrumb">
-          <ol class="breadcrumb">
-            <li class="breadcrumb-item">
-              <a href="#">Ngôn ngữ/</a>
-            </li>
-          </ol>
-        </nav>
-      </div>
-      <div class="row">
-        <div class="col-md-12 grid-margin stretch-card">
-          <div class="card">
-            <div class="card-body">
-              <h4 class="card-title">Ngôn ngữ</h4>
-              <p class="card-description">Thêm mới hoặc sửa ngôn ngữ</p>
-              <vs-button
-                class="nav-link"
-                type="gradient"
-                style="float:right;"
-                @click="popupActivo=true"
-              >Thêm Ngôn Ngữ</vs-button>
-              <vs-input icon="search" placeholder="Search" v-model="objData.name" @keyup="searchLanguage()" />
-              <vs-table stripe :data="list" max-items="10" pagination>
-                <template slot="thead">
-                  <vs-th>Mã ngôn ngữ</vs-th>
-                  <vs-th>Tên</vs-th>
-                  <vs-th>Thứ tự hiển thị</vs-th>
-                  <vs-th>Action</vs-th>
-                </template>
-                <template slot-scope="{data}">
-                  <vs-tr :key="indextr" v-for="(tr, indextr) in data">
-                    <vs-td>{{tr.code}}</vs-td>
-                    <vs-td>{{tr.name}}</vs-td>
-                    <vs-td>{{tr.priority}}</vs-td>
-                    <vs-td>
-                      <vs-button vs-type="gradient" size="lagre" color="success" icon="edit" @click="editLang(tr.code)" ></vs-button>
-                      <vs-button
-                        vs-type="gradient"
-                        size="lagre"
-                        color="red"
-                        icon="delete_forever"
-                        @click="confirmDestroy(tr.code)"
-                      ></vs-button>
-                    </vs-td>
-                  </vs-tr>
-                </template>
-              </vs-table>
-            </div>
+  <div class="lang-page">
+    <div class="card">
+      <div class="card-body">
+        <div class="lang-head">
+          <div>
+            <h4 class="card-title">Ngôn ngữ</h4>
+            <p class="card-description">Thêm mới hoặc sửa ngôn ngữ</p>
           </div>
+          <vs-button type="gradient" @click="popupActivo=true">Thêm ngôn ngữ</vs-button>
+        </div>
+        <vs-input class="lang-search" icon="search" placeholder="Tìm theo tên" v-model="objData.name" @keyup="searchLanguage()" />
+        <div class="lang-table">
+          <vs-table stripe :data="list" max-items="10" pagination>
+            <template slot="thead">
+              <vs-th>Mã ngôn ngữ</vs-th>
+              <vs-th>Tên</vs-th>
+              <vs-th>Thứ tự hiển thị</vs-th>
+              <vs-th>Thao tác</vs-th>
+            </template>
+            <template slot-scope="{data}">
+              <vs-tr :key="indextr" v-for="(tr, indextr) in data">
+                <vs-td>{{tr.code}}</vs-td>
+                <vs-td>{{tr.name}}</vs-td>
+                <vs-td>{{tr.priority}}</vs-td>
+                <vs-td>
+                  <div class="lang-actions">
+                    <vs-button size="small" color="success" icon="edit" @click="editLang(tr.code)"></vs-button>
+                    <vs-button size="small" color="danger" icon="delete_forever" @click="confirmDestroy(tr.code)"></vs-button>
+                  </div>
+                </vs-td>
+              </vs-tr>
+            </template>
+          </vs-table>
         </div>
       </div>
-      <vs-popup style="width:100%;" title="Thêm mới ngôn ngữ" :active.sync="popupActivo">
-        <AddLanguage @closePopup="closePop($event)" />
-      </vs-popup>
-      <vs-popup style="width:100%;" title="Thêm mới ngôn ngữ" :active.sync="popupEdit">
-        <EditLanguage @closePopupEdit="closePopEdit($event)" :item="detailLang" />
-      </vs-popup>
     </div>
+    <vs-popup class="lang-popup" title="Thêm mới ngôn ngữ" :active.sync="popupActivo">
+      <AddLanguage @closePopup="closePop($event)" />
+    </vs-popup>
+    <vs-popup class="lang-popup" title="Sửa ngôn ngữ" :active.sync="popupEdit">
+      <EditLanguage @closePopupEdit="closePopEdit($event)" :item="detailLang" />
+    </vs-popup>
   </div>
 </template>
 
@@ -158,3 +139,57 @@ export default {
   }
 };
 </script>
+
+<style scoped>
+.lang-page {
+  width: 100%;
+  max-width: 100%;
+}
+.lang-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.lang-head .card-title,
+.lang-head .card-description {
+  margin-bottom: 0;
+}
+.lang-search {
+  display: block;
+  max-width: 320px;
+  margin-bottom: 12px;
+}
+.lang-table {
+  width: 100%;
+  overflow-x: auto;
+}
+.lang-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+@media (max-width: 640px) {
+  .lang-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .lang-search {
+    max-width: none;
+  }
+}
+</style>
+
+<style>
+.lang-popup .vs-popup {
+  width: 520px;
+  max-width: calc(100vw - 32px);
+}
+.lang-popup .vs-popup--content {
+  padding: 8px 16px 16px;
+}
+.lang-popup .card-body {
+  padding: 0;
+}
+</style>

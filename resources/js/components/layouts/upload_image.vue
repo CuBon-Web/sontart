@@ -38,7 +38,10 @@
                 type: Number,
                 default: 1000
             },
-            title:""
+            title: {
+                type: String,
+                default: ''
+            }
         },
         data() {
             return {
@@ -59,8 +62,7 @@
             },
             getslugname(text){
                 var slug = "";
-                // Change to lower case
-                var titleLower = text.toLowerCase();
+                var titleLower = (text || 'image').toString().toLowerCase();
                 // Letter "e"
                 slug = titleLower.replace(/e|é|è|ẽ|ẻ|ẹ|ê|ế|ề|ễ|ể|ệ/gi, 'e');
                 // Letter "a"
@@ -127,9 +129,21 @@
                                 return;
                             }
                             json = JSON.parse(xhr.responseText);
+                            if (!json || !json.path) {
+                                this.loading = false;
+                                this.$notify.error({
+                                    message: 'Không tải được ảnh',
+                                    type: 'error'
+                                });
+                                return;
+                            }
                             this.imageUrl = URL.createObjectURL(res);
                             this.loading = false;
-                            return this.$emit('input', json.path.replace(__ENV__.link,'/'));
+                            var path = json.path;
+                            if (typeof __ENV__ !== 'undefined' && __ENV__.link && path.indexOf(__ENV__.link) === 0) {
+                                path = path.replace(__ENV__.link, '/');
+                            }
+                            return this.$emit('input', path);
                         };
                         formData = new FormData();
                         formData.append('img', res, req.file.name);
