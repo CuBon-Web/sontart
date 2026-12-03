@@ -166,7 +166,7 @@
     display: block;
     width: 1.15rem;
     height: 2px;
-    background: currentColor;
+    background: rgb(255 255 255);
     transition: transform .4s cubic-bezier(.22, .61, .36, 1), opacity .3s ease;
   }
   .site-nav.is-menu-open .desk-menu-icon span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
@@ -310,10 +310,10 @@
 }
 
 /* Biến thể menu nền trắng: thêm class "site-nav-light" vào <nav class="navbar ... site-nav"> */
-.site-nav-light { background: #fff; }
+/* .site-nav-light { background: #fff; }
 .site-nav-light .navbar-brand { color: var(--ink); }
 .site-nav-light .navbar-toggler { border-color: rgba(0, 0, 0, .35); }
 .site-nav-light .navbar-toggler-icon { filter: none; }
 @media (min-width: 992px) {
   .site-nav-light .nav-link, .site-nav-light .dropdown-toggle { color: var(--ink); }
-}
+} */

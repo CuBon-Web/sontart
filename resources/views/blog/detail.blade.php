@@ -61,14 +61,15 @@
     $postTitle = languageName($blog_detail->title);
     $categoryName = $blog_detail->cate ? languageName($blog_detail->cate->name) : '';
 @endphp
-  <section class="ln-head grid-4">
-    <h1 class="ln-h1 wow soft-up">{{ $postTitle }}</h1>
-    <p class="ln-lead wow soft-up" data-wow-delay=".15s">
-      {{ optional($blog_detail->created_at)->format('d/m/Y') }}
+<div class="ln-detail">
+  <section class="ln-head">
+    <p class="ln-lead wow soft-up">
+      <time datetime="{{ optional($blog_detail->created_at)->toDateString() }}">{{ optional($blog_detail->created_at)->format('d/m/Y') }}</time>
       @if ($categoryName !== '')
-      · <a href="{{ route('listCateBlog', ['slug' => $blog_detail->category]) }}">{{ $categoryName }}</a>
+      <span aria-hidden="true">·</span> <a href="{{ route('listCateBlog', ['slug' => $blog_detail->category]) }}">{{ $categoryName }}</a>
       @endif
     </p>
+    <h1 class="ln-h1 wow soft-up" data-wow-delay=".1s">{{ $postTitle }}</h1>
   </section>
 
   <article class="ln-article">
@@ -100,4 +101,5 @@
     </div>
   </section>
   @endif
+</div>
 @endsection

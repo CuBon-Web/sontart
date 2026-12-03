@@ -46,14 +46,32 @@
 <link href="/frontend/css/listnews.css" rel="stylesheet">
 @endsection
 @section('content')
-  <section class="ln-head grid-4">
-    <h1 class="ln-h1 wow soft-up">{{ languageName($post->title) }}</h1>
-    <p class="ln-lead wow soft-up" data-wow-delay=".15s">{{ optional($post->created_at)->format('d/m/Y') }}</p>
+@php
+    $eventTitle = languageName($post->title);
+    $categoryName = $post->cate ? languageName($post->cate->name) : '';
+    $deck = trim(preg_replace('/\s+/u', ' ', strip_tags(languageName($post->description))));
+    $contentPlain = trim(preg_replace('/\s+/u', ' ', strip_tags(languageName($post->content))));
+    if ($deck !== '' && $contentPlain !== '' && mb_strpos($contentPlain, $deck) !== false) {
+        $deck = '';
+    }
+@endphp
+<div class="ln-detail ln-wide">
+  <section class="ln-head">
+    <p class="ln-lead wow soft-up">
+      <time datetime="{{ optional($post->created_at)->toDateString() }}">{{ optional($post->created_at)->format('d/m/Y') }}</time>
+      @if ($categoryName !== '')
+      <span aria-hidden="true">·</span> <a href="{{ route('eventListCate', ['slug' => $post->category]) }}">{{ $categoryName }}</a>
+      @endif
+    </p>
+    <h1 class="ln-h1 wow soft-up" data-wow-delay=".1s">{{ $eventTitle }}</h1>
+    @if ($deck !== '')
+    <p class="ln-deck wow soft-up" data-wow-delay=".15s">{{ $deck }}</p>
+    @endif
   </section>
 
   <article class="ln-article">
     @if ($post->image)
-    <img class="ln-article-img" src="{{ url($post->image) }}" alt="{{ languageName($post->title) }}">
+    <img class="ln-article-img" src="{{ url($post->image) }}" alt="{{ $eventTitle }}">
     @endif
     <div class="ln-article-body">
       {!! languageName($post->content) !!}
@@ -61,7 +79,7 @@
   </article>
 
   @if ($related->count())
-  <section class="ln-related" aria-label="Bài viết liên quan">
+  <section class="ln-related" aria-label="{{ getLanguage('uiOtherPosts') }}">
     <h2>{{ getLanguage('uiOtherPosts') }}</h2>
     <div class="ln-list">
       @foreach ($related as $item)
@@ -75,4 +93,5 @@
     </div>
   </section>
   @endif
+</div>
 @endsection
