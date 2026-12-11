@@ -52,7 +52,7 @@ export default {
   props: {
     title: {
       type: String,
-      default: "CuBon CRM",
+      default: "SONTART CRM",
     },
     backgroundColor: {
       type: String,

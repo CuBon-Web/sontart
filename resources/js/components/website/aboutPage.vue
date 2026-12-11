@@ -9,7 +9,7 @@
       <div class="col-md-12 grid-margin stretch-card">
         <div class="card">
           <div class="card-body">
-            <h5 class="mb-3">Mục tiêu &amp; tầm nhìn</h5>
+            <h5 class="mb-3">Tầm nhìn, sứ mệnh &amp; mục tiêu</h5>
             <div class="form-group">
               <label>Câu mở đầu (mission statement)</label>
               <vs-textarea v-model="form.mission_statement[0].content" class="w-100" rows="3" />
@@ -32,48 +32,6 @@
                 <div class="form-group">
                   <label>Ảnh chip 2</label>
                   <image-upload type="avatar" v-model="form.chip2_image" :title="'about-chip-2'"></image-upload>
-                </div>
-              </div>
-            </div>
-
-            <div class="row">
-              <div class="col-md-4">
-                <div class="form-group">
-                  <label>Nhãn mục tiêu</label>
-                  <vs-input v-model="form.goal_label[0].content" class="w-100" />
-                  <button type="button" class="lang-toggle" @click="toggleLang('goal_label')">Đa ngôn ngữ</button>
-                  <div class="dropLanguage" v-if="showLang.goal_label">
-                    <div class="form-group" v-for="(item, index) in lang" :key="'gl-' + index">
-                      <label v-if="index != 0">{{ item.name }}</label>
-                      <vs-input v-if="index != 0" v-model="form.goal_label[index].content" class="w-100" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-4">
-                <div class="form-group">
-                  <label>Chữ lớn mục tiêu</label>
-                  <vs-input v-model="form.goal_big[0].content" class="w-100" />
-                  <button type="button" class="lang-toggle" @click="toggleLang('goal_big')">Đa ngôn ngữ</button>
-                  <div class="dropLanguage" v-if="showLang.goal_big">
-                    <div class="form-group" v-for="(item, index) in lang" :key="'gb-' + index">
-                      <label v-if="index != 0">{{ item.name }}</label>
-                      <vs-input v-if="index != 0" v-model="form.goal_big[index].content" class="w-100" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-4">
-                <div class="form-group">
-                  <label>Mô tả mục tiêu</label>
-                  <vs-textarea v-model="form.goal_text[0].content" class="w-100" rows="2" />
-                  <button type="button" class="lang-toggle" @click="toggleLang('goal_text')">Đa ngôn ngữ</button>
-                  <div class="dropLanguage" v-if="showLang.goal_text">
-                    <div class="form-group" v-for="(item, index) in lang" :key="'gt-' + index">
-                      <label v-if="index != 0">{{ item.name }}</label>
-                      <vs-textarea v-if="index != 0" v-model="form.goal_text[index].content" class="w-100" rows="2" />
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
@@ -114,6 +72,90 @@
                     <div class="form-group" v-for="(item, index) in lang" :key="'vt2-' + index">
                       <label v-if="index != 0">{{ item.name }}</label>
                       <vs-textarea v-if="index != 0" v-model="form.vision_text_2[index].content" class="w-100" rows="3" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label>Nhãn sứ mệnh</label>
+                  <vs-input v-model="form.purpose_label[0].content" class="w-100" />
+                  <button type="button" class="lang-toggle" @click="toggleLang('purpose_label')">Đa ngôn ngữ</button>
+                  <div class="dropLanguage" v-if="showLang.purpose_label">
+                    <div class="form-group" v-for="(item, index) in lang" :key="'pl-' + index">
+                      <label v-if="index != 0">{{ item.name }}</label>
+                      <vs-input v-if="index != 0" v-model="form.purpose_label[index].content" class="w-100" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label>Sứ mệnh (cột trái)</label>
+                  <vs-textarea v-model="form.purpose_text_1[0].content" class="w-100" rows="3" />
+                  <button type="button" class="lang-toggle" @click="toggleLang('purpose_text_1')">Đa ngôn ngữ</button>
+                  <div class="dropLanguage" v-if="showLang.purpose_text_1">
+                    <div class="form-group" v-for="(item, index) in lang" :key="'pt1-' + index">
+                      <label v-if="index != 0">{{ item.name }}</label>
+                      <vs-textarea v-if="index != 0" v-model="form.purpose_text_1[index].content" class="w-100" rows="3" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label>Sứ mệnh (cột phải)</label>
+                  <vs-textarea v-model="form.purpose_text_2[0].content" class="w-100" rows="3" />
+                  <button type="button" class="lang-toggle" @click="toggleLang('purpose_text_2')">Đa ngôn ngữ</button>
+                  <div class="dropLanguage" v-if="showLang.purpose_text_2">
+                    <div class="form-group" v-for="(item, index) in lang" :key="'pt2-' + index">
+                      <label v-if="index != 0">{{ item.name }}</label>
+                      <vs-textarea v-if="index != 0" v-model="form.purpose_text_2[index].content" class="w-100" rows="3" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label>Nhãn mục tiêu</label>
+                  <vs-input v-model="form.goal_label[0].content" class="w-100" />
+                  <button type="button" class="lang-toggle" @click="toggleLang('goal_label')">Đa ngôn ngữ</button>
+                  <div class="dropLanguage" v-if="showLang.goal_label">
+                    <div class="form-group" v-for="(item, index) in lang" :key="'gl-' + index">
+                      <label v-if="index != 0">{{ item.name }}</label>
+                      <vs-input v-if="index != 0" v-model="form.goal_label[index].content" class="w-100" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label>Chữ lớn mục tiêu</label>
+                  <vs-input v-model="form.goal_big[0].content" class="w-100" />
+                  <button type="button" class="lang-toggle" @click="toggleLang('goal_big')">Đa ngôn ngữ</button>
+                  <div class="dropLanguage" v-if="showLang.goal_big">
+                    <div class="form-group" v-for="(item, index) in lang" :key="'gb-' + index">
+                      <label v-if="index != 0">{{ item.name }}</label>
+                      <vs-input v-if="index != 0" v-model="form.goal_big[index].content" class="w-100" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label>Mô tả mục tiêu</label>
+                  <vs-textarea v-model="form.goal_text[0].content" class="w-100" rows="2" />
+                  <button type="button" class="lang-toggle" @click="toggleLang('goal_text')">Đa ngôn ngữ</button>
+                  <div class="dropLanguage" v-if="showLang.goal_text">
+                    <div class="form-group" v-for="(item, index) in lang" :key="'gt-' + index">
+                      <label v-if="index != 0">{{ item.name }}</label>
+                      <vs-textarea v-if="index != 0" v-model="form.goal_text[index].content" class="w-100" rows="2" />
                     </div>
                   </div>
                 </div>
@@ -326,6 +368,9 @@ const emptyForm = () => ({
   vision_label: [{ lang_code: "vi", content: "Tầm nhìn" }],
   vision_text_1: emptyLang(),
   vision_text_2: emptyLang(),
+  purpose_label: [{ lang_code: "vi", content: "Sứ mệnh" }],
+  purpose_text_1: emptyLang(),
+  purpose_text_2: emptyLang(),
   gallery_images: [],
   founder_image: "",
   founder_name: emptyLang(),
@@ -423,6 +468,9 @@ export default {
             vision_label: this.normalizeLangField(data.vision_label),
             vision_text_1: this.normalizeLangField(data.vision_text_1),
             vision_text_2: this.normalizeLangField(data.vision_text_2),
+            purpose_label: this.normalizeLangField(data.purpose_label),
+            purpose_text_1: this.normalizeLangField(data.purpose_text_1),
+            purpose_text_2: this.normalizeLangField(data.purpose_text_2),
             gallery_images: data.gallery_images || [],
             founder_name: this.normalizeLangField(data.founder_name),
             founder_title: this.normalizeLangField(data.founder_title),

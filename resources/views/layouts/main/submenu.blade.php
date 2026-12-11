@@ -21,6 +21,17 @@
                               <span class="submenu__item submenu__item--main">
                                   <a class="link" href="{{route('allListTypeTwo',['danhmuc'=>$item->slug,'loaidanhmuc'=>$type->slug,'loai2'=>$ttwo->slug])}}" title="{{languageName($ttwo->name)}}">{{languageName($ttwo->name)}}</a>
                               </span>
+                              @if (count($ttwo->typethree) > 0)
+                              <ul class="submenu__list">
+                                 @foreach ($ttwo->typethree as $tthree)
+                                 <li class="submenu__col">
+                                    <span class="submenu__item">
+                                       <a class="link" href="{{ route('allListTypeThree', ['danhmuc' => $item->slug, 'loaidanhmuc' => $type->slug, 'loai2' => $ttwo->slug, 'loai3' => $tthree->slug]) }}" title="{{ languageName($tthree->name) }}">{{ languageName($tthree->name) }}</a>
+                                    </span>
+                                 </li>
+                                 @endforeach
+                              </ul>
+                              @endif
                           </li>
                            @endif
                            

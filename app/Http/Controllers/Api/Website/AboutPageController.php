@@ -32,6 +32,9 @@ class AboutPageController extends Controller
         $row->vision_label = $this->encodeLang($payload['vision_label'] ?? null);
         $row->vision_text_1 = $this->encodeLang($payload['vision_text_1'] ?? null);
         $row->vision_text_2 = $this->encodeLang($payload['vision_text_2'] ?? null);
+        $row->purpose_label = $this->encodeLang($payload['purpose_label'] ?? null);
+        $row->purpose_text_1 = $this->encodeLang($payload['purpose_text_1'] ?? null);
+        $row->purpose_text_2 = $this->encodeLang($payload['purpose_text_2'] ?? null);
         $row->gallery_images = json_encode(array_values(array_filter($payload['gallery_images'] ?? [])), JSON_UNESCAPED_UNICODE);
         $row->founder_image = $payload['founder_image'] ?? '';
         $row->founder_name = $this->encodeLang($payload['founder_name'] ?? null);
@@ -121,6 +124,9 @@ class AboutPageController extends Controller
             'vision_label' => $this->toLangArray($row->vision_label),
             'vision_text_1' => $this->toLangArray($row->vision_text_1),
             'vision_text_2' => $this->toLangArray($row->vision_text_2),
+            'purpose_label' => $this->toLangArray($row->purpose_label),
+            'purpose_text_1' => $this->toLangArray($row->purpose_text_1),
+            'purpose_text_2' => $this->toLangArray($row->purpose_text_2),
             'gallery_images' => $row->gallery_images_array,
             'founder_image' => $row->founder_image,
             'founder_name' => $this->toLangArray($row->founder_name),
@@ -148,6 +154,9 @@ class AboutPageController extends Controller
             'vision_label' => [['lang_code' => 'vi', 'content' => 'Tầm nhìn']],
             'vision_text_1' => $empty,
             'vision_text_2' => $empty,
+            'purpose_label' => [['lang_code' => 'vi', 'content' => 'Sứ mệnh']],
+            'purpose_text_1' => $empty,
+            'purpose_text_2' => $empty,
             'gallery_images' => [],
             'founder_image' => '',
             'founder_name' => $empty,

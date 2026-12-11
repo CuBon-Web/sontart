@@ -482,6 +482,15 @@ let _routers = [
                 }
             },
             {
+                name: 'shippingRates',
+                path: '/shipping-rates',
+                component: _import('website/shippingRate'),
+                meta: {
+                    requiresAuth: true,
+                    title: 'Phí vận chuyển',
+                }
+            },
+            {
                 name: 'customer',
                 path: '/customer',
                 component: _import('customer/list'),
@@ -631,6 +640,33 @@ let _routers = [
                 component: _import('typetwo/edit'),
                 meta: {
                     requiresAuth: true,
+                }
+            },
+            {
+                name: 'list_type_three',
+                path: '/product/typethree',
+                component: _import('typethree/list'),
+                meta: {
+                    requiresAuth: true,
+                    title: 'Danh mục cấp 3'
+                }
+            },
+            {
+                name: 'add_type_three',
+                path: '/product/typethree/add',
+                component: _import('typethree/add'),
+                meta: {
+                    requiresAuth: true,
+                    title: 'Thêm danh mục cấp 3'
+                }
+            },
+            {
+                name: 'edit_type_three',
+                path: '/product/typethree/edit/:id',
+                component: _import('typethree/edit'),
+                meta: {
+                    requiresAuth: true,
+                    title: 'Sửa danh mục cấp 3'
                 }
             },
             {
@@ -852,6 +888,7 @@ function inferRequiredPermission(path) {
         path.startsWith('/bannerslogan') ||
         path.startsWith('/partner') ||
         path.startsWith('/setting') ||
+        path.startsWith('/shipping-rates') ||
         path.startsWith('/founder') ||
         path.startsWith('/prize') ||
         path.startsWith('/video') ||

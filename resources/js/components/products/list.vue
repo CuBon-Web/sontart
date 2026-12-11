@@ -36,9 +36,17 @@
                   </select>
                 </div>
                 <div class="col-6 col-md-2 mb-2">
-                  <select class="form-control crm-list-filter-control" v-model="filters.type_two" @change="listProducts">
+                  <select class="form-control crm-list-filter-control" v-model="filters.type_two" @change="onTypeTwoChange">
                     <option :value="0">Danh mục cấp 2</option>
                     <option v-for="item in typeTwos" :key="'type2-' + item.id" :value="item.id">
+                      {{ langLabel(item.name) }}
+                    </option>
+                  </select>
+                </div>
+                <div class="col-6 col-md-2 mb-2">
+                  <select class="form-control crm-list-filter-control" v-model="filters.type_three" @change="listProducts">
+                    <option :value="0">Danh mục cấp 3</option>
+                    <option v-for="item in typeThrees" :key="'type3-' + item.id" :value="item.id">
                       {{ langLabel(item.name) }}
                     </option>
                   </select>
@@ -175,11 +183,13 @@ export default {
       categories: [],
       typeCates: [],
       typeTwos: [],
+      typeThrees: [],
       filters: {
         keyword: "",
         category: 0,
         type_cate: 0,
         type_two: 0,
+        type_three: 0,
         price_sort: "",
         created_sort: ""
       },
@@ -203,13 +213,14 @@ export default {
   },
   watch: {},
   methods: {
-    ...mapActions(['listProduct','deleteId','duplicateId','bulkDeleteProducts','bulkUpdateProductStatus','bulkDuplicateProducts','toggleProductField','loadings','listCate','findTypeCate','findTypeCateTwo']),
+    ...mapActions(['listProduct','deleteId','duplicateId','bulkDeleteProducts','bulkUpdateProductStatus','bulkDuplicateProducts','toggleProductField','loadings','listCate','findTypeCate','findTypeCateTwo','findTypeCateThree']),
     getFilterPayload() {
       return {
         keyword: this.filters.keyword,
         category: this.filters.category,
         type_cate: this.filters.type_cate,
         type_two: this.filters.type_two,
+        type_three: this.filters.type_three,
         price_sort: this.filters.price_sort,
         created_sort: this.filters.created_sort
       };
@@ -222,7 +233,9 @@ export default {
     onCategoryChange(){
       this.filters.type_cate = 0;
       this.filters.type_two = 0;
+      this.filters.type_three = 0;
       this.typeTwos = [];
+      this.typeThrees = [];
       if(this.filters.category != 0){
         this.findTypeCate(this.filters.category).then((response) => {
           this.typeCates = response.data || [];
@@ -235,6 +248,8 @@ export default {
     },
     onTypeCateChange(){
       this.filters.type_two = 0;
+      this.filters.type_three = 0;
+      this.typeThrees = [];
       if(this.filters.type_cate != 0){
         this.findTypeCateTwo(this.filters.type_cate).then((response) => {
           this.typeTwos = response.data || [];
@@ -242,6 +257,18 @@ export default {
         });
       }else{
         this.typeTwos = [];
+        this.listProducts();
+      }
+    },
+    onTypeTwoChange(){
+      this.filters.type_three = 0;
+      if(this.filters.type_two != 0){
+        this.findTypeCateThree(this.filters.type_two).then((response) => {
+          this.typeThrees = response.data || [];
+          this.listProducts();
+        });
+      }else{
+        this.typeThrees = [];
         this.listProducts();
       }
     },
@@ -351,11 +378,13 @@ export default {
         category: 0,
         type_cate: 0,
         type_two: 0,
+        type_three: 0,
         price_sort: "",
         created_sort: ""
       };
       this.typeCates = [];
       this.typeTwos = [];
+      this.typeThrees = [];
       this.bulkStatusValue = "";
       this.selectedIds = [];
       this.listProducts();

@@ -223,12 +223,30 @@
                   v-model="objData.type_two"
                   placeholder="Loại"
                   :disabled=" type_two.length == 0"
+                  @change="findCategoryTypeThree(true)"
                 >
                   <vs-select-item
                     :value="item.id"
                     :text="JSON.parse(item.name)[0].content"
                     v-for="(item, index) in type_two"
                     :key="'v' + index"
+                  />
+                </vs-select>
+              </div>
+              <div class="form-group">
+                <label>Danh mục cấp 3</label>
+                <vs-select
+                  class="selectExample"
+                  v-model="objData.type_three"
+                  placeholder="Cấp 3"
+                  :disabled=" type_three.length == 0"
+                >
+                  <vs-select-item value="0" text="Không chọn" />
+                  <vs-select-item
+                    :value="item.id"
+                    :text="JSON.parse(item.name)[0].content"
+                    v-for="(item, index) in type_three"
+                    :key="'t3' + index"
                   />
                 </vs-select>
               </div>
@@ -413,6 +431,7 @@ export default {
         discountStatus:0,
         type_cate: 0,
         type_two:0,
+        type_three:0,
         origin: "",
         thickness: "",
         hang_muc: "",
@@ -430,6 +449,7 @@ export default {
       lang:[],
       type_cate: [],
       type_two:[],
+      type_three:[],
       
       
     };
@@ -473,7 +493,7 @@ export default {
     }
   },
   methods: {
-    ...mapActions(["editId", "saveProduct", "listCate","listLanguage", "loadings","findTypeCate","findTypeCateTwo","findTags","listVariantSku"]),
+    ...mapActions(["editId", "saveProduct", "listCate","listLanguage", "loadings","findTypeCate","findTypeCateTwo","findTypeCateThree","findTags","listVariantSku"]),
     showSettingLang(value){
       if(value == "title"){
         this.showLang.title = !this.showLang.title
@@ -575,7 +595,9 @@ export default {
             this.seoData.metaDescriptionLang = seoMeta.extra;
             this.seoData.focusKeyword = response.data.focus_keyword || "";
             this.seoData.slug = response.data.slug || this.slugify(response.data.name || "");
+            if (!this.objData.type_three) this.objData.type_three = 0;
           });
+          this.loadCategoryChain();
       }).catch(error => {
         console.log(12);
       });
@@ -623,12 +645,39 @@ export default {
         }
         
     },
+    loadCategoryChain() {
+      if (this.objData.category) {
+        this.findTypeCate(this.objData.category).then((response) => {
+          this.type_cate = response.data || [];
+        });
+      }
+      if (this.objData.type_cate) {
+        this.findTypeCateTwo(this.objData.type_cate).then((response) => {
+          this.type_two = response.data || [];
+        });
+      }
+      if (this.objData.type_two) {
+        this.findCategoryTypeThree(false);
+      }
+    },
     findCategoryTypeTwo() {
+      this.objData.type_three = 0;
+      this.type_three = [];
       this.findTypeCateTwo(this.objData.type_cate).then((response) => {
         this.type_two = response.data;
         if(this.type_two.length == 0){
-          this.objData.type_two == 0;
+          this.objData.type_two = 0;
         }
+      });
+    },
+    findCategoryTypeThree(reset) {
+      if (reset) this.objData.type_three = 0;
+      if (!this.objData.type_two) {
+        this.type_three = [];
+        return;
+      }
+      this.findTypeCateThree(this.objData.type_two).then((response) => {
+        this.type_three = response.data || [];
       });
     },
     slugify(value) {

@@ -29,7 +29,23 @@
   ready(function () {
     var root = document.getElementById('checkout-page');
     if (!root || !root.dataset.updateUrl) return;
-    var shipping = Number(root.dataset.shippingFee) || 0;
+    var countrySelect = document.getElementById('billingCountry');
+
+    function shippingFee() {
+      if (countrySelect && countrySelect.value) {
+        var selected = countrySelect.options[countrySelect.selectedIndex];
+        if (selected && selected.dataset.fee !== undefined) return Number(selected.dataset.fee) || 0;
+      }
+      return Number(root.dataset.shippingFee) || 0;
+    }
+
+    function shippingZone() {
+      if (countrySelect && countrySelect.value) {
+        var selected = countrySelect.options[countrySelect.selectedIndex];
+        if (selected && selected.dataset.zone) return selected.dataset.zone;
+      }
+      return root.dataset.shippingZone || '';
+    }
 
     function paint() {
       var subtotal = 0;
@@ -40,13 +56,20 @@
         var lineNode = item.querySelector('.js-line-total');
         if (lineNode) lineNode.textContent = money(line);
       });
-      var total = subtotal + (root.querySelector('.single-product') ? shipping : 0);
+      var ship = root.querySelector('.single-product') ? shippingFee() : 0;
+      var total = subtotal + ship;
       var sub = document.getElementById('checkout-subtotal-display');
+      var shipNode = document.getElementById('checkout-shipping-display');
+      var zoneNode = document.getElementById('checkout-ship-zone');
       var grand = document.getElementById('checkout-total-display');
       var hidden = document.getElementById('checkout-total-money');
+      var shipHidden = document.getElementById('checkout-shipping-method');
       if (sub) sub.textContent = money(subtotal);
+      if (shipNode) shipNode.textContent = money(ship);
+      if (zoneNode) zoneNode.textContent = shippingZone();
       if (grand) grand.textContent = money(total);
       if (hidden) hidden.value = total;
+      if (shipHidden) shipHidden.value = ship;
       if (!root.querySelector('.single-product')) window.location.href = root.dataset.cartUrl;
     }
 
@@ -72,6 +95,8 @@
         });
       }
     });
+
+    if (countrySelect) countrySelect.addEventListener('change', paint);
 
     root.querySelectorAll('.js-payment-choice').forEach(function (input) {
       input.addEventListener('change', function () {

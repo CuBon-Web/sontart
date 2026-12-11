@@ -95,16 +95,26 @@
       {{ $missionAfter }}
     </p>
 
+    @php
+      $purposeLabel = languageName(optional($about)->purpose_label);
+      $purposeText1 = languageName(optional($about)->purpose_text_1);
+      $purposeText2 = languageName(optional($about)->purpose_text_2);
+    @endphp
     <div class="mission-rows">
-      <div class="m-grid m-row m-row-center wow soft-up">
-        <h2 class="m-label c1">{{ languageName(optional($about)->goal_label) ?: 'Mục tiêu' }}</h2>
-        <p class="m-big c2">{{ languageName(optional($about)->goal_big) }}</p>
-        <p class="m-text c3">{{ languageName(optional($about)->goal_text) }}</p>
-      </div>
       <div class="m-grid m-row wow soft-up">
         <h2 class="m-label c1">{{ languageName(optional($about)->vision_label) ?: 'Tầm nhìn' }}</h2>
         <p class="m-text c2">{{ languageName(optional($about)->vision_text_1) }}</p>
         <p class="m-text c3">{{ languageName(optional($about)->vision_text_2) }}</p>
+      </div>
+      <div class="m-grid m-row wow soft-up">
+        <h2 class="m-label c1">{{ $purposeLabel !== '' ? $purposeLabel : 'Sứ mệnh' }}</h2>
+        <p class="m-text c2">{{ $purposeText1 }}</p>
+        <p class="m-text c3">{{ $purposeText2 }}</p>
+      </div>
+      <div class="m-grid m-row m-row-center wow soft-up">
+        <h2 class="m-label c1">{{ languageName(optional($about)->goal_label) ?: 'Mục tiêu' }}</h2>
+        <p class="m-big c2">{{ languageName(optional($about)->goal_big) }}</p>
+        <p class="m-text c3">{{ languageName(optional($about)->goal_text) }}</p>
       </div>
     </div>
 
@@ -121,12 +131,21 @@
     </div>
     @endif
   </section>
-
+  @php
+    $aboutContent = languageName(optional($gioithieu)->content);
+  @endphp
+  @if (trim(strip_tags($aboutContent)) !== '')
+  <section class="about-body">
+    <div class="about-body-inner wow soft-up">
+      {!! $aboutContent !!}
+    </div>
+  </section>
+  @endif
   <!-- Người sáng lập -->
   <section class="founder" id="muc-2">
-    <div class="about-grid">
-      <div class="founder-photo wow animate__fadeIn" role="img" aria-label="Chân dung người sáng lập"@if (!empty(optional($about)->founder_image)) style="background-image: url('{{ $about->founder_image }}');"@endif></div>
-    </div>
+    @if (!empty(optional($about)->founder_image))
+    <img class="founder-photo wow animate__fadeIn" src="{{ $about->founder_image }}" alt="Chân dung người sáng lập">
+    @endif
     <div class="about-grid f-head wow soft-up">
       <p class="f-name">{{ languageName(optional($about)->founder_name) }}</p>
       <h2 class="f-title">{{ languageName(optional($about)->founder_title) ?: 'Người sáng lập' }}</h2>

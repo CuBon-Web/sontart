@@ -151,6 +151,7 @@ Route::group(['namespace'=>'Client','middleware' => ['checkLanguage']], function
     Route::get('chi-tiet/{cate}/{type}/{id}.html','ProductController@detail_product')->name('detailProduct');
     Route::get('{danhmuc}.html','ProductController@allListCate')->name('allListProCate');
     Route::get('{danhmuc}/{loaidanhmuc}.html','ProductController@allListType')->name('allListType');
+    Route::get('{danhmuc}/{loaidanhmuc}/{loai2}/{loai3}.html','ProductController@allListTypeThree')->name('allListTypeThree');
     Route::get('{danhmuc}/{loaidanhmuc}/{loai2}.html','ProductController@allListTypeTwo')->name('allListTypeTwo');
     Route::post('san-pham/compare','ProductController@compare')->name('compareProduct');
     Route::post('san-pham/remove-compare','ProductController@removeCompare')->name('removeCompare');

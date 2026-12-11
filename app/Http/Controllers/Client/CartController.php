@@ -13,6 +13,7 @@ use App\Mail\DemoMail;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use App\models\website\Setting;
+use App\Library\ShippingQuote;
 
 class CartController extends Controller
 {
@@ -200,6 +201,9 @@ class CartController extends Controller
             $data['cart'] = session()->get('cart', []);
             $data['profile'] = Auth::guard('customer')->user();
             $data['onlinePayment'] = env('PAYOS_CLIENT_ID') && env('PAYOS_API_KEY') && env('PAYOS_CHECKSUM_KEY');
+            $data['countries'] = ShippingQuote::countries();
+            $data['shippingRates'] = ShippingQuote::rates();
+            $data['shipping'] = ShippingQuote::forCountry(old('billingCountry', ''));
             return view('cart.checkout',$data);
         
     }
@@ -224,8 +228,13 @@ class CartController extends Controller
                 $query->cus_name = $request->billingName;
                 $query->cus_phone = $request->billingPhone;
                 $query->cus_email= $request->billingEmail;
-                $query->cus_address= $request->billingAddress;
-                $query->transport_price = $request->shippingMethod ? $request->shippingMethod : 0;
+				$quote = ShippingQuote::forCountry($request->input('billingCountry'));
+                $subtotal = (int) round($this->calculateCartTotal($cart));
+                $shippingFee = (int) $quote['fee'];
+                $query->total_money = $subtotal + $shippingFee;
+				$query->cus_address= $request->billingAddress;
+                $query->cus_country = $quote['country'] !== '' ? $quote['country'] : null;
+                $query->transport_price = $shippingFee;
 				$query->save();
                 
 					

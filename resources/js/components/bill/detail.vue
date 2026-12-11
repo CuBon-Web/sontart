@@ -106,6 +106,10 @@
                   <td>{{ bill.cus_email || "-" }}</td>
                 </tr>
                 <tr>
+                  <td>Quốc gia</td>
+                  <td>{{ bill.cus_country || "-" }}</td>
+                </tr>
+                <tr>
                   <td>Địa chỉ</td>
                   <td>{{ bill.cus_address || "-" }}</td>
                 </tr>

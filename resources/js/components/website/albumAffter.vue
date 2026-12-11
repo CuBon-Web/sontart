@@ -1,6 +1,6 @@
 <template>
   <div>
-    <h3 class="page-title">Hình ảnh bàn giao</h3>
+    <h3 class="page-title">Thư viện ảnh</h3>
     <div class="row">
       <div class="col-md-12 grid-margin stretch-card">
         <div class="card">

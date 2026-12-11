@@ -10,6 +10,7 @@ use App\models\blog\Blog;
 use App\models\product\TypeProduct;
 use App\models\construction\Construction;
 use  App\models\product\TypeProductTwo;
+use App\models\product\TypeProductThree;
 use Session;
 use App\models\tag\Tags;
 use App\models\tag\TagCate;
@@ -101,6 +102,40 @@ class ProductController extends Controller
         $data['title'] = languageName($data['typetwo']->name);
         $data['content'] = languageName($data['typetwo']->content);
         return view('product.list',$data);
+    }
+    public function allListTypeThree($danhmuc, $loaidanhmuc, $loai2, $loai3)
+    {
+        $data['typethree'] = TypeProductThree::where('slug', $loai3)->first(['id', 'name', 'content', 'slug']);
+        $data['typetwo'] = TypeProductTwo::where('slug', $loai2)->first(['id', 'name', 'content', 'slug']);
+        $data['cateno'] = Category::where('slug', $danhmuc)->first(['id', 'name', 'avatar', 'content', 'slug']);
+        $data['type'] = TypeProduct::where('slug', $loaidanhmuc)->first(['id', 'name', 'content', 'slug']);
+        if (!$data['typethree'] || !$data['typetwo'] || !$data['cateno'] || !$data['type']) {
+            abort(404);
+        }
+
+        $data['list'] = Product::where([
+            'status' => 1,
+            'cate_slug' => $danhmuc,
+            'type_slug' => $loaidanhmuc,
+            'type_two_slug' => $loai2,
+            'type_three_slug' => $loai3,
+        ])
+            ->orderBy('id', 'DESC')
+            ->select('id', 'category', 'name', 'discount', 'price', 'images', 'slug', 'cate_slug', 'type_slug', 'description', 'status_variant', 'tags')
+            ->paginate(20);
+
+        $data['cate_slug'] = $data['cateno']->slug;
+        $data['type_slug'] = $data['type']->slug;
+        $data['type_two_slug'] = $data['typetwo']->slug;
+        $data['type_three_slug'] = $data['typethree']->slug;
+        $data['cate_name'] = languageName($data['cateno']->name);
+        $data['type_name'] = languageName($data['type']->name);
+        $data['type_two_name'] = languageName($data['typetwo']->name);
+        $data['type_three_name'] = languageName($data['typethree']->name);
+        $data['filter'] = TagCate::with(['tags'])->where('cate_product_id', $data['cateno']->id)->get();
+        $data['title'] = $data['type_three_name'];
+        $data['content'] = languageName($data['typethree']->content);
+        return view('product.list', $data);
     }
     public function tagCateList($tagCateSlug){
 
@@ -237,6 +272,9 @@ class ProductController extends Controller
         if($request->typetwo != null ){
             // dd(3);
             $product = $product->where('type_two_slug',$request->typetwo);
+        }
+        if($request->typethree != null ){
+            $product = $product->where('type_three_slug',$request->typethree);
         }
         if(isset($request->pricemin) && $request->pricemin !== null && $request->pricemin !== ''){
             $product = $product->where('discount', '>=', (float) $request->pricemin);

@@ -38,7 +38,7 @@
               </ul>
             </nav>
             <div class="copyright">
-              © {{ year }} CuBon CRM
+              © {{ year }} Sontart CRM
             </div>
           </div>
         </footer>

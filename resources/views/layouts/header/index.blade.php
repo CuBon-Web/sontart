@@ -27,7 +27,16 @@
                 @if (count($type->typetwo) > 0)
                 <ul class="cate-sub">
                   @foreach ($type->typetwo as $child)
-                  <li><a href="{{ route('allListTypeTwo', ['danhmuc' => $item->slug, 'loaidanhmuc' => $type->slug, 'loai2' => $child->slug]) }}" title="{{ languageName($child->name) }}">{{ languageName($child->name) }}</a></li>
+                  <li>
+                    <a href="{{ route('allListTypeTwo', ['danhmuc' => $item->slug, 'loaidanhmuc' => $type->slug, 'loai2' => $child->slug]) }}" title="{{ languageName($child->name) }}">{{ languageName($child->name) }}</a>
+                    @if (count($child->typethree) > 0)
+                    <ul class="cate-sub">
+                      @foreach ($child->typethree as $grand)
+                      <li><a href="{{ route('allListTypeThree', ['danhmuc' => $item->slug, 'loaidanhmuc' => $type->slug, 'loai2' => $child->slug, 'loai3' => $grand->slug]) }}" title="{{ languageName($grand->name) }}">{{ languageName($grand->name) }}</a></li>
+                      @endforeach
+                    </ul>
+                    @endif
+                  </li>
                   @endforeach
                 </ul>
                 @endif
@@ -146,7 +155,23 @@
               <div class="desk-sub">
                 <div class="desk-sub-clip">
                 @foreach ($type->typetwo as $child)
+                @if (count($child->typethree) > 0)
+                <div class="desk-branch">
+                  <div class="desk-row">
+                    <a href="{{ route('allListTypeTwo', ['danhmuc' => $item->slug, 'loaidanhmuc' => $type->slug, 'loai2' => $child->slug]) }}">{{ languageName($child->name) }}</a>
+                    <button type="button" class="desk-arrow" aria-expanded="false" aria-label="{{ languageName($child->name) }}"><svg class="chevron" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.25L6 6.25 11 1.25" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                  </div>
+                  <div class="desk-sub">
+                    <div class="desk-sub-clip">
+                    @foreach ($child->typethree as $grand)
+                    <a href="{{ route('allListTypeThree', ['danhmuc' => $item->slug, 'loaidanhmuc' => $type->slug, 'loai2' => $child->slug, 'loai3' => $grand->slug]) }}">{{ languageName($grand->name) }}</a>
+                    @endforeach
+                    </div>
+                  </div>
+                </div>
+                @else
                 <a href="{{ route('allListTypeTwo', ['danhmuc' => $item->slug, 'loaidanhmuc' => $type->slug, 'loai2' => $child->slug]) }}">{{ languageName($child->name) }}</a>
+                @endif
                 @endforeach
                 </div>
               </div>

@@ -35,7 +35,8 @@ Hoàn tất đơn hàng của bạn
 @section('content')
 @php
     $total = 0;
-    $shippingFee = 30000;
+    $shippingFee = (int) ($shipping['fee'] ?? 0);
+    $shippingZone = $shipping['zone_label'] ?? '';
     $cartItems = (array) ($cart ?? []);
     foreach ($cartItems as $id => $item) {
         $unitPrice = (int) ($item['status_variant'] == 1 ? $item['price'] : (($item['discount'] ?? 0) > 0 ? $item['discount'] : $item['price']));
@@ -78,7 +79,8 @@ Hoàn tất đơn hàng của bạn
              data-update-url="{{ route('update.cart') }}"
              data-remove-url="{{ route('remove.from.cart') }}"
              data-cart-url="{{ route('listCart') }}"
-             data-shipping-fee="{{ $shippingFee }}">
+             data-shipping-fee="{{ $shippingFee }}"
+             data-shipping-zone="{{ $shippingZone }}">
 
             @if (session('error'))
             <div class="checkout-alert checkout-alert--error">{{ session('error') }}</div>
@@ -123,6 +125,18 @@ Hoàn tất đơn hàng của bạn
                                     <div class="form-inner">
                                         <label for="billingEmail">{{ getLanguage('uiEmailRequired') }}</label>
                                         <input type="email" id="billingEmail" name="billingEmail" required value="{{ old('billingEmail', $profile->email ?? '') }}" placeholder="{{ getLanguage('uiEmailPlaceholder') }}">
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-inner">
+                                        <label for="billingCountry">{{ getLanguage('uiCountry') }} <span aria-hidden="true">*</span></label>
+                                        <select id="billingCountry" name="billingCountry" required>
+                                            <option value="">{{ getLanguage('uiSelectCountry') }}</option>
+                                            @foreach ($countries as $country)
+                                            <option value="{{ $country['code'] }}" data-fee="{{ (int) ($shippingRates[$country['zone']] ?? 0) }}" data-zone="{{ $country['zone_label'] }}" {{ old('billingCountry') === $country['code'] ? 'selected' : '' }}>{{ $country['name'] }}</option>
+                                            @endforeach
+                                        </select>
+                                        <p class="checkout-ship-hint">{{ getLanguage('uiShippingByCountry') }}</p>
                                     </div>
                                 </div>
                                 <div class="col-12">
@@ -193,7 +207,7 @@ Hoàn tất đơn hàng của bạn
                                             <th id="checkout-subtotal-display">{{ number_format($total) }}₫</th>
                                         </tr>
                                         <tr>
-                                            <th>{{ getLanguage('uiShippingFee') }}</th>
+                                            <th>{{ getLanguage('uiShippingEstimate') }}<span class="checkout-ship-zone" id="checkout-ship-zone">{{ $shippingZone }}</span></th>
                                             <th id="checkout-shipping-display">{{ number_format($shippingFee) }}₫</th>
                                         </tr>
                                         <tr>

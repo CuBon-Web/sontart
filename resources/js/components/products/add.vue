@@ -277,6 +277,41 @@
                       </vs-select>
                     </div>
                     <div>
+                      <label class="compact-label">Danh mục cấp 2</label>
+                      <vs-select
+                        class="selectExample w-100"
+                        v-model="objData.type_two"
+                        placeholder="Cấp 2"
+                        :disabled="type_two.length == 0"
+                        @change="findCategoryTypeThree(true)"
+                      >
+                        <vs-select-item value="0" text="Không chọn" />
+                        <vs-select-item
+                          :value="item.id"
+                          :text="langLabel(item.name)"
+                          v-for="(item, index) in type_two"
+                          :key="'t2' + index"
+                        />
+                      </vs-select>
+                    </div>
+                    <div>
+                      <label class="compact-label">Danh mục cấp 3</label>
+                      <vs-select
+                        class="selectExample w-100"
+                        v-model="objData.type_three"
+                        placeholder="Cấp 3"
+                        :disabled="type_three.length == 0"
+                      >
+                        <vs-select-item value="0" text="Không chọn" />
+                        <vs-select-item
+                          :value="item.id"
+                          :text="langLabel(item.name)"
+                          v-for="(item, index) in type_three"
+                          :key="'t3' + index"
+                        />
+                      </vs-select>
+                    </div>
+                    <div>
                       <label class="compact-label">Sản phẩm nổi bật</label>
                       <el-radio-group v-model="objData.discountStatus" size="mini" class="compact-radio-group">
                         <el-radio-button :label="1">Có</el-radio-button>
@@ -477,6 +512,7 @@ export default {
         roleid:[]
       },
       type_two:[],
+      type_three:[],
       showLang: {
         title: false,
         name: false,
@@ -592,6 +628,7 @@ export default {
         discountStatus:0,
         type_cate: 0,
         type_two:0,
+        type_three:0,
         species:[
           {
             detail: ""
@@ -671,6 +708,7 @@ export default {
       "listLanguage",
       "findTypeCate",
       "findTypeCateTwo",
+      "findTypeCateThree",
       "listCateService",
       "findTags",
       "getSetting",
@@ -1290,8 +1328,21 @@ export default {
         .then(() => this.refreshTagsByCategory());
     },
     findCategoryTypeTwo() {
+      this.objData.type_two = 0;
+      this.objData.type_three = 0;
+      this.type_three = [];
       this.findTypeCateTwo(this.objData.type_cate).then((response) => {
-        this.type_two = response.data;
+        this.type_two = response.data || [];
+      });
+    },
+    findCategoryTypeThree(reset) {
+      if (reset) this.objData.type_three = 0;
+      if (!this.objData.type_two) {
+        this.type_three = [];
+        return;
+      }
+      this.findTypeCateThree(this.objData.type_two).then((response) => {
+        this.type_three = response.data || [];
       });
     },
     remoteAr(index,key) {

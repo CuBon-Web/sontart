@@ -220,6 +220,7 @@
 .checkout-page input[type="text"],
 .checkout-page input[type="tel"],
 .checkout-page input[type="email"],
+.checkout-page select,
 .checkout-page textarea {
   width: 100%;
   border: 0;
@@ -232,6 +233,9 @@
   color: var(--ink);
 }
 
+.checkout-page select { appearance: none; }
+.checkout-ship-hint { margin: .35rem 0 0; font-size: .66rem; color: #5c5c5c; }
+.checkout-ship-zone { display: block; margin-top: .15rem; font-weight: 400; font-size: .66rem; color: #5c5c5c; }
 .checkout-page textarea { min-height: 5rem; resize: vertical; }
 
 .checkout-sidebar { display: grid; gap: 1.2rem; }

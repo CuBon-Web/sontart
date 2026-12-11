@@ -67,7 +67,7 @@ class AppServiceProvider extends ServiceProvider
                     $query->with(['tags'])->where('status',1)->orderBy('id','DESC');
                 },
                 'typeCate' => function ($query) {
-                    $query->with(['typetwo'])->where('status',1)->orderBy('id','ASC')->select('cate_id','id', 'name','avatar','slug','cate_slug');
+                    $query->with(['typetwo.typethree'])->where('status',1)->orderBy('id','ASC')->select('cate_id','id', 'name','avatar','slug','cate_slug');
                 },
             ])->where('status',1)->orderBy('sort','ASC')->orderBy('id','ASC')->get(['id','name','imagehome','avatar','slug','content']);
 

@@ -114,6 +114,10 @@ export default {
             {
               name: "Danh mục cấp 2",
               path: "/product/typetwo",
+            },
+            {
+              name: "Danh mục cấp 3",
+              path: "/product/typethree",
             }
           ],
         },
@@ -284,6 +288,10 @@ export default {
               name: "Cài đặt chung",
               path: "/setting",
             },
+            {
+              name: "Phí vận chuyển",
+              path: "/shipping-rates",
+            },
             //  {
             //   name: "Phần why choose",
             //   path: "/why-choose",
@@ -410,6 +418,7 @@ export default {
         path.startsWith("/bannerslogan") ||
         path.startsWith("/partner") ||
         path.startsWith("/setting") ||
+        path.startsWith("/shipping-rates") ||
         path.startsWith("/founder") ||
         path.startsWith("/prize") ||
         path.startsWith("/video") ||

@@ -16,7 +16,16 @@
                    <ul class="cat-child-2">
                        @foreach ($i->typetwo as $tt)
                         <li>
-                            <a href="{{route('allListTypeTwo',['danhmuc'=>$item->slug,'loaidanhmuc'=>$i->slug,'thuonghieu'=>$tt->slug])}}" title="">{{languageName($tt->name)}}</a>
+                            <a href="{{route('allListTypeTwo',['danhmuc'=>$item->slug,'loaidanhmuc'=>$i->slug,'loai2'=>$tt->slug])}}" title="">{{languageName($tt->name)}}</a>
+                            @if (count($tt->typethree) > 0)
+                            <ul class="cat-child-3">
+                               @foreach ($tt->typethree as $tthree)
+                               <li>
+                                  <a href="{{ route('allListTypeThree', ['danhmuc' => $item->slug, 'loaidanhmuc' => $i->slug, 'loai2' => $tt->slug, 'loai3' => $tthree->slug]) }}">{{ languageName($tthree->name) }}</a>
+                               </li>
+                               @endforeach
+                            </ul>
+                            @endif
                         </li>
                        @endforeach
                     </ul>

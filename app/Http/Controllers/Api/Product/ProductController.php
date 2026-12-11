@@ -63,6 +63,9 @@ class ProductController extends Controller
         if($request->type_two){
             $query->where('products.type_two', $request->type_two);
         }
+        if($request->type_three){
+            $query->where('products.type_three', $request->type_three);
+        }
         if($request->price_sort && in_array($request->price_sort, ['asc', 'desc'])){
             $query->orderBy('products.price', $request->price_sort);
         }

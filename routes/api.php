@@ -114,6 +114,13 @@ Route::group(['namespace'=>'Api','middleware'=>'auth:api'],function(){
 			Route::get('edit/{id}','TypeTwoProductController@edit')->middleware('rbac.permission:product.view');
 			Route::get('findCateType/{cate_id}','TypeTwoProductController@findType')->middleware('rbac.permission:product.view');
 		});
+		Route::group(['prefix'=>'type_three'], function(){
+			Route::post('add','TypeThreeProductController@add')->middleware('rbac.permission:product.create');
+			Route::post('list','TypeThreeProductController@list')->middleware('rbac.permission:product.view');
+			Route::get('delete/{id}','TypeThreeProductController@delete')->middleware('rbac.permission:product.delete');
+			Route::get('edit/{id}','TypeThreeProductController@edit')->middleware('rbac.permission:product.view');
+			Route::get('findCateType/{type_two_id}','TypeThreeProductController@findType')->middleware('rbac.permission:product.view');
+		});
 	});
 	Route::group(['prefix'=>'solution','namspace'=>"Solution"], function(){
 		Route::post('list','SolutionController@list')->middleware('rbac.permission:solution.view');
@@ -316,6 +323,8 @@ Route::group(['namespace'=>'Api','middleware'=>'auth:api'],function(){
 		Route::get('list-faq','FaqController@list')->middleware('rbac.permission:website.view');
 		Route::get('about-page','AboutPageController@show')->middleware('rbac.permission:website.view');
 		Route::post('about-page','AboutPageController@save')->middleware('rbac.permission:website.update');
+		Route::get('shipping-rates','ShippingRateController@show')->middleware('rbac.permission:website.view');
+		Route::post('shipping-rates','ShippingRateController@save')->middleware('rbac.permission:website.update');
 	});
 	Route::group(['prefix'=>'customer','namespace'=>'Customer'], function(){
 		Route::post('list','CustomerController@list')->middleware('rbac.permission:customer.view');

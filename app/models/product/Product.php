@@ -9,6 +9,7 @@ use App\Customer;
 use App\models\product\Category;
 use App\models\product\TypeProduct;
 use  App\models\product\TypeProductTwo;
+use App\models\product\TypeProductThree;
 use App\models\VariantSkuValue;
 use DB;
 class Product extends Model
@@ -46,6 +47,7 @@ class Product extends Model
         $cat = Category::where('id',$request->category)->first('slug');
         $typecat = TypeProduct::where('id',$request->type_cate)->first('slug');
         $typetwo = TypeProductTwo::where('id',$request->type_two)->first('slug');
+        $typethree = TypeProductThree::where('id',$request->type_three)->first('slug');
         $id = $request->id;
         $primaryName = is_array($request->name) ? ($request->name[0]['content'] ?? '') : $request->name;
         $storedName = is_array($request->name) ? json_encode($request->name, $jsonFlags) : $request->name;
@@ -71,12 +73,14 @@ class Product extends Model
                     $query->size = json_encode($request->size, $jsonFlags);
                     $query->variant = json_encode($request->variant, $jsonFlags);
                     $query->category = $request->category;
-                    $query->type_two = $request->type_two;
+                    $query->type_two = $request->type_two ?: 0;
+                    $query->type_three = $request->type_three ?: 0;
                     $query->preserve = json_encode($request->preserve, $jsonFlags);
                     $query->tags = json_encode($request->tags, $jsonFlags);
                     $query->cate_slug = $cat ? $cat->slug : '';
                     $query->type_slug = $typecat ? $typecat->slug : '';
                     $query->type_two_slug = $typetwo ? $typetwo->slug : '';
+                    $query->type_three_slug = $typethree ? $typethree->slug : '';
                     $query->ingredient = $request->ingredient;
                     $query->type_cate = $request->type_cate;
                     $query->qty = $request->qty;
@@ -121,12 +125,14 @@ class Product extends Model
                 $query->size = json_encode($request->size, $jsonFlags);
                 $query->category = $request->category;
                 $query->tags = json_encode($request->tags, $jsonFlags);
-                $query->type_two = $request->type_two;
+                $query->type_two = $request->type_two ?: 0;
+                $query->type_three = $request->type_three ?: 0;
                 $query->preserve = json_encode($request->preserve, $jsonFlags);
                 $query->variant = json_encode($request->variant, $jsonFlags);
                 $query->cate_slug = $cat ? $cat->slug : '';
                 $query->type_slug = $typecat ? $typecat->slug : '';
                 $query->type_two_slug = $typetwo ? $typetwo->slug : '';
+                $query->type_three_slug = $typethree ? $typethree->slug : '';
                 $query->ingredient = $request->ingredient;
                 $query->type_cate = $request->type_cate;
                 $query->species = json_encode($request->species, $jsonFlags);

@@ -18,6 +18,10 @@ class TypeProductTwo extends Model
     {
         return $this->hasOne(TypeProduct::class,'id','type_id');
     }
+    public function typethree()
+    {
+        return $this->hasMany(TypeProductThree::class, 'type_two_id', 'id')->where('status', 1);
+    }
     public function saveTypeTwo($request)
     {
         $cat = Category::where('id',$request->cate_id)->first('slug');
