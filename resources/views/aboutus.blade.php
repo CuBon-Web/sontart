@@ -37,10 +37,12 @@
 
     <nav class="about-tabs" aria-label="Nội dung trang">
       <ul class="about-grid">
-        <li class="wow soft-up" data-wow-delay=".1s"><a href="#muc-1">{{ getLanguage('uiAboutGoal') }}</a></li>
-        <li class="wow soft-up" data-wow-delay=".2s"><a href="#muc-2">{{ getLanguage('uiAboutFounder') }}</a></li>
-        <li class="wow soft-up" data-wow-delay=".3s"><a href="#muc-3">{{ getLanguage('uiAboutWorks') }}</a></li>
-        <li class="wow soft-up" data-wow-delay=".4s"><a href="#muc-4">{{ getLanguage('uiAboutTeam') }} <span aria-hidden="true">&gt;</span></a></li>
+        <li class="wow soft-up" data-wow-delay=".05s"><a href="#tam-nhin">{{ getLanguage('uiAboutVision') }}</a></li>
+        <li class="wow soft-up" data-wow-delay=".1s"><a href="#su-menh">{{ getLanguage('uiAboutPurpose') }}</a></li>
+        <li class="wow soft-up" data-wow-delay=".15s"><a href="#muc-tieu">{{ getLanguage('uiAboutGoal') }}</a></li>
+        <li class="wow soft-up" data-wow-delay=".2s"><a href="#cong-viec">{{ getLanguage('uiAboutWork') }}</a></li>
+        <li class="wow soft-up" data-wow-delay=".25s"><a href="#muc-2">{{ getLanguage('uiAboutFounder') }}</a></li>
+        <li class="wow soft-up" data-wow-delay=".3s"><a href="#muc-4">{{ getLanguage('uiAboutTeam') }} <span aria-hidden="true">&gt;</span></a></li>
       </ul>
     </nav>
   </section>
@@ -101,19 +103,19 @@
       $purposeText2 = languageName(optional($about)->purpose_text_2);
     @endphp
     <div class="mission-rows">
-      <div class="m-grid m-row wow soft-up">
+      <div class="m-grid m-row wow soft-up" id="tam-nhin">
         <h2 class="m-label c1">{{ languageName(optional($about)->vision_label) ?: 'Tầm nhìn' }}</h2>
         <p class="m-text c2">{{ languageName(optional($about)->vision_text_1) }}</p>
         <p class="m-text c3">{{ languageName(optional($about)->vision_text_2) }}</p>
       </div>
-      <div class="m-grid m-row wow soft-up">
+      <div class="m-grid m-row wow soft-up" id="su-menh">
         <h2 class="m-label c1">{{ $purposeLabel !== '' ? $purposeLabel : 'Sứ mệnh' }}</h2>
         <p class="m-text c2">{{ $purposeText1 }}</p>
         <p class="m-text c3">{{ $purposeText2 }}</p>
       </div>
-      <div class="m-grid m-row m-row-center wow soft-up">
+      <div class="m-grid m-row m-row-center wow soft-up" id="muc-tieu">
         <h2 class="m-label c1">{{ languageName(optional($about)->goal_label) ?: 'Mục tiêu' }}</h2>
-        <p class="m-big c2">{{ languageName(optional($about)->goal_big) }}</p>
+        <p class="m-text c2">{{ languageName(optional($about)->goal_big) }}</p>
         <p class="m-text c3">{{ languageName(optional($about)->goal_text) }}</p>
       </div>
     </div>
@@ -135,7 +137,7 @@
     $aboutContent = languageName(optional($gioithieu)->content);
   @endphp
   @if (trim(strip_tags($aboutContent)) !== '')
-  <section class="about-body">
+  <section class="about-body" id="cong-viec">
     <div class="about-body-inner wow soft-up">
       {!! $aboutContent !!}
     </div>

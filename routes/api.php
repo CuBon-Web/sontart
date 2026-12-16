@@ -325,6 +325,12 @@ Route::group(['namespace'=>'Api','middleware'=>'auth:api'],function(){
 		Route::post('about-page','AboutPageController@save')->middleware('rbac.permission:website.update');
 		Route::get('shipping-rates','ShippingRateController@show')->middleware('rbac.permission:website.view');
 		Route::post('shipping-rates','ShippingRateController@save')->middleware('rbac.permission:website.update');
+		Route::get('shipping/continents','ShippingRateController@continents')->middleware('rbac.permission:website.view');
+		Route::post('shipping/continents','ShippingRateController@saveContinent')->middleware('rbac.permission:website.update');
+		Route::post('shipping/continents/delete/{id}','ShippingRateController@deleteContinent')->middleware('rbac.permission:website.update');
+		Route::get('shipping/countries','ShippingRateController@countries')->middleware('rbac.permission:website.view');
+		Route::post('shipping/countries','ShippingRateController@saveCountry')->middleware('rbac.permission:website.update');
+		Route::post('shipping/countries/delete/{id}','ShippingRateController@deleteCountry')->middleware('rbac.permission:website.update');
 	});
 	Route::group(['prefix'=>'customer','namespace'=>'Customer'], function(){
 		Route::post('list','CustomerController@list')->middleware('rbac.permission:customer.view');

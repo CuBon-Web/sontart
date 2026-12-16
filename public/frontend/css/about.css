@@ -24,7 +24,9 @@
 
 /* Thanh nhãn phía trên ảnh */
 .about-tabs { padding: clamp(1.6rem, 4.4vw, 4rem) var(--gutter) .75rem; }
+.about-tabs .about-grid { grid-template-columns: repeat(6, 1fr); }
 .about-tabs ul { list-style: none; margin: 0; padding: 0; }
+#tam-nhin, #su-menh, #muc-tieu, #cong-viec, #muc-2, #muc-4 { scroll-margin-top: 1.25rem; }
 .about-tabs li { font-size: .85rem; }
 .about-tabs a { display: flex; justify-content: space-between; align-items: center; padding: .25rem 0; }
 .about-tabs li:last-child a span { transition: transform .3s; }

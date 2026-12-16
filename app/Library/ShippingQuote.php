@@ -2,10 +2,17 @@
 
 namespace App\Library;
 
+use App\models\website\ShippingContinent;
+use App\models\website\ShippingCountry;
 use App\models\website\ShippingRate;
 
 class ShippingQuote
 {
+    public static function catalog(): array
+    {
+        return self::countryRows();
+    }
+
     public static function zones(): array
     {
         return [
@@ -22,45 +29,32 @@ class ShippingQuote
 
     public static function countries(): array
     {
-        $zones = self::zones();
+        if (!self::usesDatabase()) {
+            return self::legacyCountries();
+        }
+
         $rows = [];
-        foreach (self::countryMap() as $code => $row) {
+        $countries = ShippingCountry::with('continent')->orderBy('name')->get();
+        foreach ($countries as $country) {
             $rows[] = [
-                'code' => $code,
-                'name' => $row['name'],
-                'zone' => $row['zone'],
-                'zone_label' => $zones[$row['zone']] ?? '',
+                'code' => $country->code,
+                'name' => $country->name,
+                'zone' => (string) $country->continent_id,
+                'zone_label' => optional($country->continent)->name ?: '',
             ];
         }
-        usort($rows, function ($a, $b) {
-            if ($a['code'] === 'VN') {
-                return -1;
-            }
-            if ($b['code'] === 'VN') {
-                return 1;
-            }
-            return strcasecmp($a['name'], $b['name']);
-        });
-        return $rows;
+        return self::sortCountries($rows);
     }
 
     public static function rates(): array
     {
+        if (!self::usesDatabase()) {
+            return self::legacyRates();
+        }
+
         $rates = [];
-        foreach (array_keys(self::zones()) as $zone) {
-            $rates[$zone] = 0;
-        }
-        $rates['vn'] = 30000;
-        $rates['unknown'] = 30000;
-
-        if (!\Schema::hasTable('shipping_rates')) {
-            return $rates;
-        }
-
-        foreach (ShippingRate::all() as $row) {
-            if (array_key_exists($row->zone, $rates)) {
-                $rates[$row->zone] = max(0, (int) $row->fee);
-            }
+        foreach (ShippingContinent::all() as $row) {
+            $rates[(string) $row->id] = max(0, (int) $row->fee);
         }
         return $rates;
     }
@@ -68,24 +62,24 @@ class ShippingQuote
     public static function forCountry(?string $code): array
     {
         $code = strtoupper(trim((string) $code));
-        $map = self::countryMap();
-        $zone = 'unknown';
-        $country = '';
-        if ($code !== '' && isset($map[$code])) {
-            $zone = $map[$code]['zone'];
-            $country = $map[$code]['name'];
-        } else {
+        if (!self::usesDatabase()) {
+            return self::legacyForCountry($code);
+        }
+
+        $country = $code !== ''
+            ? ShippingCountry::with('continent')->where('code', $code)->first()
+            : null;
+        $continent = $country ? $country->continent : self::fallbackContinent();
+        if (!$country) {
             $code = '';
         }
-        $rates = self::rates();
-        $zones = self::zones();
 
         return [
             'code' => $code,
-            'country' => $country,
-            'zone' => $zone,
-            'zone_label' => $zones[$zone] ?? $zones['unknown'],
-            'fee' => (int) ($rates[$zone] ?? 0),
+            'country' => $country ? $country->name : '',
+            'zone' => $continent ? (string) $continent->id : '',
+            'zone_label' => $continent ? $continent->name : '',
+            'fee' => $continent ? max(0, (int) $continent->fee) : 0,
         ];
     }
 
@@ -113,6 +107,87 @@ class ShippingQuote
             ];
         }
         return $rows;
+    }
+
+    private static function usesDatabase(): bool
+    {
+        return \Schema::hasTable('shipping_countries') && ShippingCountry::query()->exists();
+    }
+
+    private static function fallbackContinent(): ?ShippingContinent
+    {
+        return ShippingContinent::where('is_fallback', 1)->orderBy('sort')->first()
+            ?: ShippingContinent::orderBy('sort')->first();
+    }
+
+    private static function sortCountries(array $rows): array
+    {
+        usort($rows, function ($a, $b) {
+            if ($a['code'] === 'VN') {
+                return -1;
+            }
+            if ($b['code'] === 'VN') {
+                return 1;
+            }
+            return strcasecmp($a['name'], $b['name']);
+        });
+        return $rows;
+    }
+
+    private static function legacyCountries(): array
+    {
+        $zones = self::zones();
+        $rows = [];
+        foreach (self::countryMap() as $code => $row) {
+            $rows[] = [
+                'code' => $code,
+                'name' => $row['name'],
+                'zone' => $row['zone'],
+                'zone_label' => $zones[$row['zone']] ?? '',
+            ];
+        }
+        return self::sortCountries($rows);
+    }
+
+    private static function legacyRates(): array
+    {
+        $rates = [];
+        foreach (array_keys(self::zones()) as $zone) {
+            $rates[$zone] = 0;
+        }
+        $rates['vn'] = 30000;
+        $rates['unknown'] = 30000;
+        if (\Schema::hasTable('shipping_rates')) {
+            foreach (ShippingRate::all() as $row) {
+                if (array_key_exists($row->zone, $rates)) {
+                    $rates[$row->zone] = max(0, (int) $row->fee);
+                }
+            }
+        }
+        return $rates;
+    }
+
+    private static function legacyForCountry(string $code): array
+    {
+        $map = self::countryMap();
+        $zone = 'unknown';
+        $country = '';
+        if ($code !== '' && isset($map[$code])) {
+            $zone = $map[$code]['zone'];
+            $country = $map[$code]['name'];
+        } else {
+            $code = '';
+        }
+        $rates = self::legacyRates();
+        $zones = self::zones();
+
+        return [
+            'code' => $code,
+            'country' => $country,
+            'zone' => $zone,
+            'zone_label' => $zones[$zone] ?? $zones['unknown'],
+            'fee' => (int) ($rates[$zone] ?? 0),
+        ];
     }
 
     private static function countryMap(): array

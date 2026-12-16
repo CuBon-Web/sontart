@@ -241,6 +241,21 @@ export default {
           ],
         },
         {
+          icon: "mdi mdi-view-grid menu-icon",
+          name: "Phí vận chuyển",
+          route_name: "",
+          sub: [
+            {
+              name: "Châu lục",
+              path: "/shipping/continents",
+            },
+            {
+              name: "Quốc gia",
+              path: "/shipping/countries",
+            },
+          ],
+        },
+        {
           icon: "mdi mdi-palette menu-icon",
           name: "Dữ liệu nghệ thuật",
           route_name: "",
@@ -287,10 +302,6 @@ export default {
             {
               name: "Cài đặt chung",
               path: "/setting",
-            },
-            {
-              name: "Phí vận chuyển",
-              path: "/shipping-rates",
             },
             //  {
             //   name: "Phần why choose",
@@ -418,7 +429,7 @@ export default {
         path.startsWith("/bannerslogan") ||
         path.startsWith("/partner") ||
         path.startsWith("/setting") ||
-        path.startsWith("/shipping-rates") ||
+        path.startsWith("/shipping") ||
         path.startsWith("/founder") ||
         path.startsWith("/prize") ||
         path.startsWith("/video") ||

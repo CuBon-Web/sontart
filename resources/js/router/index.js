@@ -482,13 +482,26 @@ let _routers = [
                 }
             },
             {
-                name: 'shippingRates',
-                path: '/shipping-rates',
-                component: _import('website/shippingRate'),
+                name: 'shippingContinents',
+                path: '/shipping/continents',
+                component: _import('website/shippingContinents'),
                 meta: {
                     requiresAuth: true,
-                    title: 'Phí vận chuyển',
+                    title: 'Châu lục',
                 }
+            },
+            {
+                name: 'shippingCountries',
+                path: '/shipping/countries',
+                component: _import('website/shippingCountries'),
+                meta: {
+                    requiresAuth: true,
+                    title: 'Quốc gia',
+                }
+            },
+            {
+                path: '/shipping-rates',
+                redirect: '/shipping/continents',
             },
             {
                 name: 'customer',
@@ -888,7 +901,7 @@ function inferRequiredPermission(path) {
         path.startsWith('/bannerslogan') ||
         path.startsWith('/partner') ||
         path.startsWith('/setting') ||
-        path.startsWith('/shipping-rates') ||
+        path.startsWith('/shipping') ||
         path.startsWith('/founder') ||
         path.startsWith('/prize') ||
         path.startsWith('/video') ||

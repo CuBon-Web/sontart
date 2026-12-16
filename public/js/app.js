@@ -21632,6 +21632,17 @@ function _initScrollbar(className) {
           path: "/collections"
         }]
       }, {
+        icon: "mdi mdi-view-grid menu-icon",
+        name: "Phí vận chuyển",
+        route_name: "",
+        sub: [{
+          name: "Châu lục",
+          path: "/shipping/continents"
+        }, {
+          name: "Quốc gia",
+          path: "/shipping/countries"
+        }]
+      }, {
         icon: "mdi mdi-palette menu-icon",
         name: "Dữ liệu nghệ thuật",
         route_name: "",
@@ -21668,9 +21679,6 @@ function _initScrollbar(className) {
         }, {
           name: "Cài đặt chung",
           path: "/setting"
-        }, {
-          name: "Phí vận chuyển",
-          path: "/shipping-rates"
         }, //  {
         //   name: "Phần why choose",
         //   path: "/why-choose",
@@ -21773,7 +21781,7 @@ function _initScrollbar(className) {
       if (path.startsWith("/customer")) return "customer.view";
       if (path.startsWith("/promotion")) return "promotion.view";
 
-      if (path.startsWith("/banner") || path.startsWith("/bannerslogan") || path.startsWith("/partner") || path.startsWith("/setting") || path.startsWith("/shipping-rates") || path.startsWith("/founder") || path.startsWith("/prize") || path.startsWith("/video") || path.startsWith("/albumAffter") || path.startsWith("/faq") || path.startsWith("/about-page")) {
+      if (path.startsWith("/banner") || path.startsWith("/bannerslogan") || path.startsWith("/partner") || path.startsWith("/setting") || path.startsWith("/shipping") || path.startsWith("/founder") || path.startsWith("/prize") || path.startsWith("/video") || path.startsWith("/albumAffter") || path.startsWith("/faq") || path.startsWith("/about-page")) {
         return "bannerads.view";
       }
 
@@ -40725,6 +40733,415 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       _this4.lang = res.data || [];
     });
     this.listSettings();
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/website/shippingContinents.vue?vue&type=script&lang=js&":
+/*!*************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/website/shippingContinents.vue?vue&type=script&lang=js& ***!
+  \*************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _core_plugins_http__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../core/plugins/http */ "./resources/js/core/plugins/http.js");
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) { symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); } keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  name: "shippingContinents",
+  data: function data() {
+    return {
+      rows: [],
+      form: {
+        id: 0,
+        name: "",
+        fee: 0
+      },
+      pending: null
+    };
+  },
+  methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapActions"])(["loadings"])), {}, {
+    reset: function reset() {
+      this.form = {
+        id: 0,
+        name: "",
+        fee: 0
+      };
+    },
+    edit: function edit(row) {
+      this.form = {
+        id: row.id,
+        name: row.name,
+        fee: row.fee
+      };
+    },
+    load: function load() {
+      var _this = this;
+
+      this.loadings(true);
+      _core_plugins_http__WEBPACK_IMPORTED_MODULE_0__["HTTP"].get("/api/website/shipping/continents").then(function (response) {
+        _this.loadings(false);
+
+        _this.rows = response.data && response.data.data || [];
+      })["catch"](function () {
+        _this.loadings(false);
+
+        _this.$error("Không tải được châu lục");
+      });
+    },
+    save: function save() {
+      var _this2 = this;
+
+      this.loadings(true);
+      _core_plugins_http__WEBPACK_IMPORTED_MODULE_0__["HTTP"].post("/api/website/shipping/continents", this.form).then(function () {
+        _this2.loadings(false);
+
+        _this2.$success("Đã lưu châu lục");
+
+        _this2.reset();
+
+        _this2.load();
+      })["catch"](function (error) {
+        _this2.loadings(false);
+
+        var message = error.response && error.response.data && error.response.data.message;
+
+        _this2.$error(message || "Lưu châu lục thất bại");
+      });
+    },
+    confirmDestroy: function confirmDestroy(row) {
+      this.pending = row;
+      this.$vs.dialog({
+        type: "confirm",
+        color: "danger",
+        title: "Xóa châu lục",
+        text: row.name,
+        accept: this.destroy
+      });
+    },
+    destroy: function destroy() {
+      var _this3 = this;
+
+      if (!this.pending) return;
+      this.loadings(true);
+      _core_plugins_http__WEBPACK_IMPORTED_MODULE_0__["HTTP"].post("/api/website/shipping/continents/delete/" + this.pending.id).then(function () {
+        _this3.loadings(false);
+
+        _this3.$success("Đã xóa châu lục");
+
+        _this3.pending = null;
+
+        _this3.load();
+      })["catch"](function (error) {
+        _this3.loadings(false);
+
+        var message = error.response && error.response.data && error.response.data.message;
+
+        _this3.$error(message || "Xóa châu lục thất bại");
+      });
+    }
+  }),
+  mounted: function mounted() {
+    this.load();
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/website/shippingCountries.vue?vue&type=script&lang=js&":
+/*!************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/website/shippingCountries.vue?vue&type=script&lang=js& ***!
+  \************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _core_plugins_http__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../core/plugins/http */ "./resources/js/core/plugins/http.js");
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function _slicedToArray(arr, i) { return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest(); }
+
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+
+function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
+
+function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) { arr2[i] = arr[i]; } return arr2; }
+
+function _iterableToArrayLimit(arr, i) { var _i = arr == null ? null : typeof Symbol !== "undefined" && arr[Symbol.iterator] || arr["@@iterator"]; if (_i == null) return; var _arr = []; var _n = true; var _d = false; var _s, _e; try { for (_i = _i.call(arr); !(_n = (_s = _i.next()).done); _n = true) { _arr.push(_s.value); if (i && _arr.length === i) break; } } catch (err) { _d = true; _e = err; } finally { try { if (!_n && _i["return"] != null) _i["return"](); } finally { if (_d) throw _e; } } return _arr; }
+
+function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
+
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) { symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); } keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  name: "shippingCountries",
+  data: function data() {
+    return {
+      rows: [],
+      continents: [],
+      filter: 0,
+      form: {
+        id: 0,
+        code: "",
+        name: "",
+        continent_id: 0
+      },
+      pending: null
+    };
+  },
+  computed: {
+    filtered: function filtered() {
+      var _this = this;
+
+      if (!this.filter) return this.rows;
+      return this.rows.filter(function (row) {
+        return Number(row.continent_id) === Number(_this.filter);
+      });
+    }
+  },
+  methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapActions"])(["loadings"])), {}, {
+    reset: function reset() {
+      this.form = {
+        id: 0,
+        code: "",
+        name: "",
+        continent_id: this.continents.length ? this.continents[0].id : 0
+      };
+    },
+    edit: function edit(row) {
+      this.form = {
+        id: row.id,
+        code: row.code,
+        name: row.name,
+        continent_id: row.continent_id
+      };
+    },
+    load: function load() {
+      var _this2 = this;
+
+      this.loadings(true);
+      Promise.all([_core_plugins_http__WEBPACK_IMPORTED_MODULE_0__["HTTP"].get("/api/website/shipping/continents"), _core_plugins_http__WEBPACK_IMPORTED_MODULE_0__["HTTP"].get("/api/website/shipping/countries")]).then(function (_ref) {
+        var _ref2 = _slicedToArray(_ref, 2),
+            continents = _ref2[0],
+            countries = _ref2[1];
+
+        _this2.loadings(false);
+
+        _this2.continents = continents.data && continents.data.data || [];
+        _this2.rows = countries.data && countries.data.data || [];
+
+        if (!_this2.form.id && !_this2.form.continent_id && _this2.continents.length) {
+          _this2.form.continent_id = _this2.continents[0].id;
+        }
+      })["catch"](function () {
+        _this2.loadings(false);
+
+        _this2.$error("Không tải được quốc gia");
+      });
+    },
+    save: function save() {
+      var _this3 = this;
+
+      this.loadings(true);
+      _core_plugins_http__WEBPACK_IMPORTED_MODULE_0__["HTTP"].post("/api/website/shipping/countries", this.form).then(function () {
+        _this3.loadings(false);
+
+        _this3.$success("Đã lưu quốc gia");
+
+        _this3.reset();
+
+        _this3.load();
+      })["catch"](function (error) {
+        _this3.loadings(false);
+
+        var errors = error.response && error.response.data && error.response.data.errors;
+        var first = errors ? Object.values(errors)[0] : null;
+        var message = first && first[0] || error.response && error.response.data && error.response.data.message;
+
+        _this3.$error(message || "Lưu quốc gia thất bại");
+      });
+    },
+    confirmDestroy: function confirmDestroy(row) {
+      this.pending = row;
+      this.$vs.dialog({
+        type: "confirm",
+        color: "danger",
+        title: "Xóa quốc gia",
+        text: row.name,
+        accept: this.destroy
+      });
+    },
+    destroy: function destroy() {
+      var _this4 = this;
+
+      if (!this.pending) return;
+      this.loadings(true);
+      _core_plugins_http__WEBPACK_IMPORTED_MODULE_0__["HTTP"].post("/api/website/shipping/countries/delete/" + this.pending.id).then(function () {
+        _this4.loadings(false);
+
+        _this4.$success("Đã xóa quốc gia");
+
+        _this4.pending = null;
+
+        _this4.load();
+      })["catch"](function () {
+        _this4.loadings(false);
+
+        _this4.$error("Xóa quốc gia thất bại");
+      });
+    }
+  }),
+  mounted: function mounted() {
+    this.load();
   }
 });
 
@@ -377974,6 +378391,477 @@ render._withStripped = true
 
 /***/ }),
 
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/website/shippingContinents.vue?vue&type=template&id=f2915ce8&":
+/*!*****************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/website/shippingContinents.vue?vue&type=template&id=f2915ce8& ***!
+  \*****************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c("div", [
+    _c("h3", { staticClass: "page-title" }, [_vm._v("Châu lục")]),
+    _vm._v(" "),
+    _c("p", { staticClass: "text-muted mb-3" }, [
+      _vm._v(
+        "\n    Phí vận chuyển tính theo châu lục. Việt Nam là một mức riêng.\n    Mức “chưa xác định” dùng khi khách chưa chọn quốc gia và không xóa được.\n  "
+      )
+    ]),
+    _vm._v(" "),
+    _c("div", { staticClass: "row" }, [
+      _c("div", { staticClass: "col-md-4 grid-margin stretch-card" }, [
+        _c("div", { staticClass: "card" }, [
+          _c(
+            "div",
+            { staticClass: "card-body" },
+            [
+              _c("h4", { staticClass: "card-title" }, [
+                _vm._v(_vm._s(_vm.form.id ? "Sửa châu lục" : "Thêm châu lục"))
+              ]),
+              _vm._v(" "),
+              _c(
+                "div",
+                { staticClass: "form-group" },
+                [
+                  _c("label", [_vm._v("Tên")]),
+                  _vm._v(" "),
+                  _c("vs-input", {
+                    staticClass: "w-100",
+                    model: {
+                      value: _vm.form.name,
+                      callback: function($$v) {
+                        _vm.$set(_vm.form, "name", $$v)
+                      },
+                      expression: "form.name"
+                    }
+                  })
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "div",
+                { staticClass: "form-group" },
+                [
+                  _c("label", [_vm._v("Phí vận chuyển (₫)")]),
+                  _vm._v(" "),
+                  _c("vs-input", {
+                    staticClass: "w-100",
+                    attrs: { type: "number" },
+                    model: {
+                      value: _vm.form.fee,
+                      callback: function($$v) {
+                        _vm.$set(_vm.form, "fee", $$v)
+                      },
+                      expression: "form.fee"
+                    }
+                  })
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "vs-button",
+                { attrs: { color: "primary" }, on: { click: _vm.save } },
+                [_vm._v("Lưu")]
+              ),
+              _vm._v(" "),
+              _vm.form.id
+                ? _c(
+                    "vs-button",
+                    {
+                      staticClass: "ml-2",
+                      attrs: { type: "border" },
+                      on: { click: _vm.reset }
+                    },
+                    [_vm._v("Hủy")]
+                  )
+                : _vm._e()
+            ],
+            1
+          )
+        ])
+      ]),
+      _vm._v(" "),
+      _c("div", { staticClass: "col-md-8 grid-margin stretch-card" }, [
+        _c("div", { staticClass: "card" }, [
+          _c(
+            "div",
+            { staticClass: "card-body" },
+            [
+              _c(
+                "vs-table",
+                {
+                  attrs: { "max-items": "20", pagination: "", data: _vm.rows },
+                  scopedSlots: _vm._u([
+                    {
+                      key: "default",
+                      fn: function(ref) {
+                        var data = ref.data
+                        return _vm._l(data, function(row) {
+                          return _c(
+                            "vs-tr",
+                            { key: row.id },
+                            [
+                              _c("vs-td", [_vm._v(_vm._s(row.name))]),
+                              _vm._v(" "),
+                              _c("vs-td", [
+                                _vm._v(
+                                  _vm._s(
+                                    Number(row.fee).toLocaleString("vi-VN")
+                                  ) + "₫"
+                                )
+                              ]),
+                              _vm._v(" "),
+                              _c("vs-td", [
+                                _vm._v(_vm._s(row.countries_count))
+                              ]),
+                              _vm._v(" "),
+                              _c(
+                                "vs-td",
+                                [
+                                  _c("vs-button", {
+                                    attrs: {
+                                      size: "small",
+                                      color: "success",
+                                      icon: "edit"
+                                    },
+                                    on: {
+                                      click: function($event) {
+                                        return _vm.edit(row)
+                                      }
+                                    }
+                                  }),
+                                  _vm._v(" "),
+                                  !row.is_fallback
+                                    ? _c("vs-button", {
+                                        attrs: {
+                                          size: "small",
+                                          color: "danger",
+                                          icon: "delete_forever"
+                                        },
+                                        on: {
+                                          click: function($event) {
+                                            return _vm.confirmDestroy(row)
+                                          }
+                                        }
+                                      })
+                                    : _vm._e()
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          )
+                        })
+                      }
+                    }
+                  ])
+                },
+                [
+                  _c(
+                    "template",
+                    { slot: "thead" },
+                    [
+                      _c("vs-th", [_vm._v("Tên")]),
+                      _vm._v(" "),
+                      _c("vs-th", [_vm._v("Phí")]),
+                      _vm._v(" "),
+                      _c("vs-th", [_vm._v("Quốc gia")]),
+                      _vm._v(" "),
+                      _c("vs-th", [_vm._v("Hành động")])
+                    ],
+                    1
+                  )
+                ],
+                2
+              )
+            ],
+            1
+          )
+        ])
+      ])
+    ])
+  ])
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/website/shippingCountries.vue?vue&type=template&id=17250b77&":
+/*!****************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/website/shippingCountries.vue?vue&type=template&id=17250b77& ***!
+  \****************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c("div", [
+    _c("h3", { staticClass: "page-title" }, [_vm._v("Quốc gia")]),
+    _vm._v(" "),
+    _c("p", { staticClass: "text-muted mb-3" }, [
+      _vm._v("Mỗi quốc gia thuộc một châu lục. Phí ship lấy theo châu lục đó.")
+    ]),
+    _vm._v(" "),
+    _c("div", { staticClass: "row" }, [
+      _c("div", { staticClass: "col-md-4 grid-margin stretch-card" }, [
+        _c("div", { staticClass: "card" }, [
+          _c(
+            "div",
+            { staticClass: "card-body" },
+            [
+              _c("h4", { staticClass: "card-title" }, [
+                _vm._v(_vm._s(_vm.form.id ? "Sửa quốc gia" : "Thêm quốc gia"))
+              ]),
+              _vm._v(" "),
+              _c(
+                "div",
+                { staticClass: "form-group" },
+                [
+                  _c("label", [_vm._v("Mã")]),
+                  _vm._v(" "),
+                  _c("vs-input", {
+                    staticClass: "w-100",
+                    attrs: { placeholder: "VN" },
+                    model: {
+                      value: _vm.form.code,
+                      callback: function($$v) {
+                        _vm.$set(_vm.form, "code", $$v)
+                      },
+                      expression: "form.code"
+                    }
+                  })
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "div",
+                { staticClass: "form-group" },
+                [
+                  _c("label", [_vm._v("Tên")]),
+                  _vm._v(" "),
+                  _c("vs-input", {
+                    staticClass: "w-100",
+                    model: {
+                      value: _vm.form.name,
+                      callback: function($$v) {
+                        _vm.$set(_vm.form, "name", $$v)
+                      },
+                      expression: "form.name"
+                    }
+                  })
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "div",
+                { staticClass: "form-group" },
+                [
+                  _c("label", [_vm._v("Châu lục")]),
+                  _vm._v(" "),
+                  _c(
+                    "vs-select",
+                    {
+                      staticClass: "w-100",
+                      model: {
+                        value: _vm.form.continent_id,
+                        callback: function($$v) {
+                          _vm.$set(_vm.form, "continent_id", $$v)
+                        },
+                        expression: "form.continent_id"
+                      }
+                    },
+                    _vm._l(_vm.continents, function(item) {
+                      return _c("vs-select-item", {
+                        key: item.id,
+                        attrs: { value: item.id, text: item.name }
+                      })
+                    }),
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "vs-button",
+                { attrs: { color: "primary" }, on: { click: _vm.save } },
+                [_vm._v("Lưu")]
+              ),
+              _vm._v(" "),
+              _vm.form.id
+                ? _c(
+                    "vs-button",
+                    {
+                      staticClass: "ml-2",
+                      attrs: { type: "border" },
+                      on: { click: _vm.reset }
+                    },
+                    [_vm._v("Hủy")]
+                  )
+                : _vm._e()
+            ],
+            1
+          )
+        ])
+      ]),
+      _vm._v(" "),
+      _c("div", { staticClass: "col-md-8 grid-margin stretch-card" }, [
+        _c("div", { staticClass: "card" }, [
+          _c(
+            "div",
+            { staticClass: "card-body" },
+            [
+              _c(
+                "div",
+                { staticClass: "form-group" },
+                [
+                  _c(
+                    "vs-select",
+                    {
+                      staticClass: "w-100",
+                      attrs: { placeholder: "Lọc châu lục" },
+                      model: {
+                        value: _vm.filter,
+                        callback: function($$v) {
+                          _vm.filter = $$v
+                        },
+                        expression: "filter"
+                      }
+                    },
+                    [
+                      _c("vs-select-item", {
+                        attrs: { value: 0, text: "Tất cả châu lục" }
+                      }),
+                      _vm._v(" "),
+                      _vm._l(_vm.continents, function(item) {
+                        return _c("vs-select-item", {
+                          key: "f-" + item.id,
+                          attrs: { value: item.id, text: item.name }
+                        })
+                      })
+                    ],
+                    2
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "vs-table",
+                {
+                  attrs: {
+                    "max-items": "20",
+                    pagination: "",
+                    data: _vm.filtered
+                  },
+                  scopedSlots: _vm._u([
+                    {
+                      key: "default",
+                      fn: function(ref) {
+                        var data = ref.data
+                        return _vm._l(data, function(row) {
+                          return _c(
+                            "vs-tr",
+                            { key: row.id },
+                            [
+                              _c("vs-td", [_vm._v(_vm._s(row.code))]),
+                              _vm._v(" "),
+                              _c("vs-td", [_vm._v(_vm._s(row.name))]),
+                              _vm._v(" "),
+                              _c("vs-td", [_vm._v(_vm._s(row.continent))]),
+                              _vm._v(" "),
+                              _c(
+                                "vs-td",
+                                [
+                                  _c("vs-button", {
+                                    attrs: {
+                                      size: "small",
+                                      color: "success",
+                                      icon: "edit"
+                                    },
+                                    on: {
+                                      click: function($event) {
+                                        return _vm.edit(row)
+                                      }
+                                    }
+                                  }),
+                                  _vm._v(" "),
+                                  _c("vs-button", {
+                                    attrs: {
+                                      size: "small",
+                                      color: "danger",
+                                      icon: "delete_forever"
+                                    },
+                                    on: {
+                                      click: function($event) {
+                                        return _vm.confirmDestroy(row)
+                                      }
+                                    }
+                                  })
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          )
+                        })
+                      }
+                    }
+                  ])
+                },
+                [
+                  _c(
+                    "template",
+                    { slot: "thead" },
+                    [
+                      _c("vs-th", [_vm._v("Mã")]),
+                      _vm._v(" "),
+                      _c("vs-th", [_vm._v("Tên")]),
+                      _vm._v(" "),
+                      _c("vs-th", [_vm._v("Châu lục")]),
+                      _vm._v(" "),
+                      _c("vs-th", [_vm._v("Hành động")])
+                    ],
+                    1
+                  )
+                ],
+                2
+              )
+            ],
+            1
+          )
+        ])
+      ])
+    ])
+  ])
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/website/shippingRate.vue?vue&type=template&id=18f9a86d&":
 /*!***********************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/website/shippingRate.vue?vue&type=template&id=18f9a86d& ***!
@@ -419524,6 +420412,8 @@ var map = {
 	"./website/prize.vue": "./resources/js/components/website/prize.vue",
 	"./website/processStep.vue": "./resources/js/components/website/processStep.vue",
 	"./website/setting.vue": "./resources/js/components/website/setting.vue",
+	"./website/shippingContinents.vue": "./resources/js/components/website/shippingContinents.vue",
+	"./website/shippingCountries.vue": "./resources/js/components/website/shippingCountries.vue",
 	"./website/shippingRate.vue": "./resources/js/components/website/shippingRate.vue",
 	"./website/video.vue": "./resources/js/components/website/video.vue",
 	"./website/whyChoose.vue": "./resources/js/components/website/whyChoose.vue"
@@ -432593,6 +433483,144 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/components/website/shippingContinents.vue":
+/*!****************************************************************!*\
+  !*** ./resources/js/components/website/shippingContinents.vue ***!
+  \****************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _shippingContinents_vue_vue_type_template_id_f2915ce8___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./shippingContinents.vue?vue&type=template&id=f2915ce8& */ "./resources/js/components/website/shippingContinents.vue?vue&type=template&id=f2915ce8&");
+/* harmony import */ var _shippingContinents_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./shippingContinents.vue?vue&type=script&lang=js& */ "./resources/js/components/website/shippingContinents.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _shippingContinents_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _shippingContinents_vue_vue_type_template_id_f2915ce8___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _shippingContinents_vue_vue_type_template_id_f2915ce8___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/website/shippingContinents.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/components/website/shippingContinents.vue?vue&type=script&lang=js&":
+/*!*****************************************************************************************!*\
+  !*** ./resources/js/components/website/shippingContinents.vue?vue&type=script&lang=js& ***!
+  \*****************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_shippingContinents_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib??ref--4-0!../../../../node_modules/vue-loader/lib??vue-loader-options!./shippingContinents.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/website/shippingContinents.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_shippingContinents_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/website/shippingContinents.vue?vue&type=template&id=f2915ce8&":
+/*!***********************************************************************************************!*\
+  !*** ./resources/js/components/website/shippingContinents.vue?vue&type=template&id=f2915ce8& ***!
+  \***********************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_shippingContinents_vue_vue_type_template_id_f2915ce8___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib??vue-loader-options!./shippingContinents.vue?vue&type=template&id=f2915ce8& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/website/shippingContinents.vue?vue&type=template&id=f2915ce8&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_shippingContinents_vue_vue_type_template_id_f2915ce8___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_shippingContinents_vue_vue_type_template_id_f2915ce8___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./resources/js/components/website/shippingCountries.vue":
+/*!***************************************************************!*\
+  !*** ./resources/js/components/website/shippingCountries.vue ***!
+  \***************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _shippingCountries_vue_vue_type_template_id_17250b77___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./shippingCountries.vue?vue&type=template&id=17250b77& */ "./resources/js/components/website/shippingCountries.vue?vue&type=template&id=17250b77&");
+/* harmony import */ var _shippingCountries_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./shippingCountries.vue?vue&type=script&lang=js& */ "./resources/js/components/website/shippingCountries.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _shippingCountries_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _shippingCountries_vue_vue_type_template_id_17250b77___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _shippingCountries_vue_vue_type_template_id_17250b77___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/website/shippingCountries.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/components/website/shippingCountries.vue?vue&type=script&lang=js&":
+/*!****************************************************************************************!*\
+  !*** ./resources/js/components/website/shippingCountries.vue?vue&type=script&lang=js& ***!
+  \****************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_shippingCountries_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib??ref--4-0!../../../../node_modules/vue-loader/lib??vue-loader-options!./shippingCountries.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/website/shippingCountries.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_shippingCountries_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/website/shippingCountries.vue?vue&type=template&id=17250b77&":
+/*!**********************************************************************************************!*\
+  !*** ./resources/js/components/website/shippingCountries.vue?vue&type=template&id=17250b77& ***!
+  \**********************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_shippingCountries_vue_vue_type_template_id_17250b77___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib??vue-loader-options!./shippingCountries.vue?vue&type=template&id=17250b77& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/website/shippingCountries.vue?vue&type=template&id=17250b77&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_shippingCountries_vue_vue_type_template_id_17250b77___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_shippingCountries_vue_vue_type_template_id_17250b77___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
 /***/ "./resources/js/components/website/shippingRate.vue":
 /*!**********************************************************!*\
   !*** ./resources/js/components/website/shippingRate.vue ***!
@@ -434100,13 +435128,24 @@ var _routers = [{
     requiresAuth: true
   }
 }, {
-  name: 'shippingRates',
-  path: '/shipping-rates',
-  component: _import('website/shippingRate'),
+  name: 'shippingContinents',
+  path: '/shipping/continents',
+  component: _import('website/shippingContinents'),
   meta: {
     requiresAuth: true,
-    title: 'Phí vận chuyển'
+    title: 'Châu lục'
   }
+}, {
+  name: 'shippingCountries',
+  path: '/shipping/countries',
+  component: _import('website/shippingCountries'),
+  meta: {
+    requiresAuth: true,
+    title: 'Quốc gia'
+  }
+}, {
+  path: '/shipping-rates',
+  redirect: '/shipping/continents'
 }, {
   name: 'customer',
   path: '/customer',
@@ -434463,7 +435502,7 @@ function inferRequiredPermission(path) {
   if (path.startsWith('/pagecontent')) return 'pagecontent.view';
   if (path.startsWith('/customer')) return 'customer.view';
   if (path.startsWith('/promotion')) return 'promotion.view';
-  if (path.startsWith('/banner') || path.startsWith('/bannerslogan') || path.startsWith('/partner') || path.startsWith('/setting') || path.startsWith('/shipping-rates') || path.startsWith('/founder') || path.startsWith('/prize') || path.startsWith('/video') || path.startsWith('/albumAffter') || path.startsWith('/faq') || path.startsWith('/about-page')) return 'bannerads.view';
+  if (path.startsWith('/banner') || path.startsWith('/bannerslogan') || path.startsWith('/partner') || path.startsWith('/setting') || path.startsWith('/shipping') || path.startsWith('/founder') || path.startsWith('/prize') || path.startsWith('/video') || path.startsWith('/albumAffter') || path.startsWith('/faq') || path.startsWith('/about-page')) return 'bannerads.view';
   if (path.startsWith('/reviewCus')) return 'review.view';
   if (path.startsWith('/messcontact')) return 'message.view';
   if (path.startsWith('/tag')) return 'tag.view';
