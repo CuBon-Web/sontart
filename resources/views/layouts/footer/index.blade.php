@@ -48,10 +48,11 @@
      <ul class="wow soft-up" data-wow-delay="0s">
        <li><a href="{{ route('aboutUs') }}">{{ getLanguage('navAbout') }}</a></li>
        <li><a href="{{ route('eventIndex') }}">{{ getLanguage('navEvents') }}</a></li>
-       <li><a href="{{ route('collectionIndex') }}">{{ getLanguage('navCollection') }}</a></li>
+       
        <li><a href="{{ route('courseIndex') }}">{{ getLanguage('navCourses') }}</a></li>
-       <li><a href="{{ route('artData') }}">{{ getLanguage('navArtData') }}</a></li>
+     
      </ul>
+     
      @foreach ($footerCates as $cate)
      <ul class="wow soft-up" data-wow-delay="{{ 0.1 * $loop->iteration }}s">
        <li><a href="{{ route('allListProCate', ['danhmuc' => $cate->slug]) }}" title="{{ languageName($cate->name) }}">{{ languageName($cate->name) }}</a></li>
@@ -60,6 +61,10 @@
        @endforeach
      </ul>
      @endforeach
+     <ul class="wow soft-up" data-wow-delay=".3s">
+      <li><a href="{{ route('artData') }}">{{ getLanguage('navArtData') }}</a></li>
+      <li><a href="{{ route('collectionIndex') }}">{{ getLanguage('navCollection') }}</a></li>
+    </ul>
      <ul class="wow soft-up" data-wow-delay=".3s">
        <li><a href="{{ route('lienHe') }}">{{ getLanguage('navContact') }}</a></li>
        <li><a href="{{ route('fag') }}">{{ getLanguage('uiSupport') }}</a></li>
