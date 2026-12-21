@@ -228,7 +228,7 @@
       @endforeach
     <div class="col wow soft-up" data-wow-delay=".3s">
       <a href="{{ route('artData') }}" class="cat-thumb" aria-hidden="true" tabindex="-1">
-        <img src="{{ asset('frontend/images/dulieusonmai.jfif') }}" alt="{{ getLanguage('navArtData') }}">
+        <img src="{{ !empty(optional($setting)->art_data_image) ? $setting->art_data_image : asset('frontend/images/dulieusonmai.jfif') }}" alt="{{ getLanguage('navArtData') }}">
       </a>
       <a class="cat-label" href="{{ route('artData') }}">{{ getLanguage('navArtData') }}</a></div>
    </div>

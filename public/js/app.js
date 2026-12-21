@@ -40590,6 +40590,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
 
 
 
@@ -40642,7 +40646,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         imgHeader: "",
         linkImgHeader: "",
         use_global_tags: 1,
-        art_hero: ""
+        art_hero: "",
+        art_data_image: ""
       }
     };
   },
@@ -378365,6 +378370,28 @@ var render = function() {
                         _vm.$set(_vm.objData, "art_hero", $$v)
                       },
                       expression: "objData.art_hero"
+                    }
+                  })
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "div",
+                { staticClass: "form-group" },
+                [
+                  _c("label", [
+                    _vm._v("Ảnh dữ liệu nghệ thuật trên trang chủ")
+                  ]),
+                  _vm._v(" "),
+                  _c("image-upload", {
+                    attrs: { type: "avatar", title: "art-data-home" },
+                    model: {
+                      value: _vm.objData.art_data_image,
+                      callback: function($$v) {
+                        _vm.$set(_vm.objData, "art_data_image", $$v)
+                      },
+                      expression: "objData.art_data_image"
                     }
                   })
                 ],

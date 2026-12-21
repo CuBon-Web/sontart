@@ -49,6 +49,7 @@ class SettingController extends Controller
 			$setting->linkImgHeader  = $request->linkImgHeader;
 			$setting->use_global_tags = isset($request->use_global_tags) ? (int) $request->use_global_tags : 1;
 			$setting->art_hero = $request->art_hero;
+			$setting->art_data_image = $request->art_data_image;
 	    	$setting->save();
         }else {
 
@@ -79,6 +80,7 @@ class SettingController extends Controller
 			$setting->linkImgHeader  = $request->linkImgHeader;
 			$setting->use_global_tags = isset($request->use_global_tags) ? (int) $request->use_global_tags : 1;
 			$setting->art_hero = $request->art_hero;
+			$setting->art_data_image = $request->art_data_image;
 	    	$setting->save();
         }
 	        return response()->json([

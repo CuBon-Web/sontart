@@ -162,6 +162,10 @@
                   <label>Ảnh bìa dữ liệu nghệ thuật</label>
                   <image-upload type="avatar" v-model="objData.art_hero" :title="'art-hero'"></image-upload>
                 </div>
+                <div class="form-group">
+                  <label>Ảnh dữ liệu nghệ thuật trên trang chủ</label>
+                  <image-upload type="avatar" v-model="objData.art_data_image" :title="'art-data-home'"></image-upload>
+                </div>
                 <!-- <div class="form-group">
                   <label>Bảng giá</label>
                   <tiny-mce v-model="objData.footer_content"></tiny-mce>
@@ -213,7 +217,8 @@ export default {
             imgHeader:"",
             linkImgHeader:"",
             use_global_tags: 1,
-            art_hero: ""
+            art_hero: "",
+            art_data_image: ""
         }
     };
   },
