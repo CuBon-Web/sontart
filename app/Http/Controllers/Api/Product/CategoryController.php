@@ -53,6 +53,14 @@ class CategoryController extends Controller
     public function delete( $id)
     {
         $query = Category::find($id);
+        if (!$query) {
+            return response()->json(['message' => 'Không tìm thấy danh mục'], 404);
+        }
+        if ($query->slug === 'tranh-son-mai') {
+            return response()->json([
+                'message' => 'Danh mục Tranh sơn mài đã được khóa, không thể xóa',
+            ], 403);
+        }
         $file= str_replace('http://localhost:8080','',$query->avatar);
         $filename = public_path().$file;
         if(file_exists( public_path().$file ) ){

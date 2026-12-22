@@ -78,12 +78,12 @@ So sánh sản phẩm
                               <td>
                                  @if (isset($items[$i]))
                                     @if ($items[$i]['sale_price'] > 0)
-                                       {{ number_format($items[$i]['sale_price']) }}₫
+                                       {{ formatMoney($items[$i]['sale_price']) }}
                                        @if ($items[$i]['original_price'] > $items[$i]['sale_price'])
-                                       <del>{{ number_format($items[$i]['original_price']) }}₫</del>
+                                       <del>{{ formatMoney($items[$i]['original_price']) }}</del>
                                        @endif
                                     @elseif ($items[$i]['original_price'] > 0)
-                                       {{ number_format($items[$i]['original_price']) }}₫
+                                       {{ formatMoney($items[$i]['original_price']) }}
                                     @else
                                        Liên hệ
                                     @endif

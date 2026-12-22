@@ -64,6 +64,10 @@
       <link rel="shortcut icon" href="{{ url('' . $setting->favicon) }}" type="image/x-icon">
       <link rel="icon" href="{{ url('' . $setting->favicon) }}" type="image/x-icon">
       <meta name="csrf-token" content="{{ csrf_token() }}" />
+      <script>
+        window.sontartMoney = { usd: {{ moneyUsesUsd() ? 'true' : 'false' }}, rate: {{ (float) usdRate() }} };
+      </script>
+      <script src="/frontend/js/money.js"></script>
       @include('partials.seo-organization')
       @yield('schema')
       <!-- Styles Include -->

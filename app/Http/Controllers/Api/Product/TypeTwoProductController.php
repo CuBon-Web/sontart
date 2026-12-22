@@ -54,10 +54,16 @@ class TypeTwoProductController extends Controller
     public function delete( $id)
     {
         $query = TypeProductTwo::find($id);
-        $file= str_replace('http://localhost:8080','',$query->avatar);
-        $filename = public_path().$file;
-        if(file_exists( public_path().$file ) ){
-            \File::delete($filename);
+        if (!$query) {
+            return response()->json(['message' => 'Không tìm thấy danh mục'], 404);
+        }
+        $avatar = (string) $query->avatar;
+        if ($avatar !== '') {
+            $file = str_replace('http://localhost:8080', '', $avatar);
+            $filename = public_path() . $file;
+            if (is_file($filename)) {
+                \File::delete($filename);
+            }
         }
         $query->delete();
         return response()->json(['message'=>'Delete Success']);

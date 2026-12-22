@@ -51,8 +51,10 @@ class Category extends Model
                 'id' => $id
              ])->first();
             if ($query) {
-                $query->name = json_encode($request->name);
-                $query->slug = to_slug($request->name[0]['content']);
+                if ($query->slug !== 'tranh-son-mai') {
+                    $query->name = json_encode($request->name);
+                    $query->slug = to_slug($request->name[0]['content']);
+                }
                 $query->content = $this->storeLang($request->content);
                 $query->status = $request->status;
                 $query->avatar = $request->avatar;

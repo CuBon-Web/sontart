@@ -98,7 +98,7 @@ class ArtDataController extends Controller
 
         return view('art.detail', [
             'artist' => $artist,
-            'works' => json_decode($artist->works ?: '[]', true) ?: [],
+            'works' => $artist->profileWorks(),
             'exhibitions' => json_decode($artist->exhibitions ?: '[]', true) ?: [],
             'awards' => json_decode($artist->awards ?: '[]', true) ?: [],
             'related' => $related,

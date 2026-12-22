@@ -144,6 +144,7 @@ class CourseCheckoutController extends Controller
         $order->customer_id = $customer->id;
         $order->course_id = $course->id;
         $order->amount = $amount;
+        $order->usd_rate = usdRate() > 0 ? usdRate() : null;
         $order->status = 0;
         $order->method = $method;
         $order->save();

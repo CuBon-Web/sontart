@@ -235,6 +235,7 @@ class CartController extends Controller
 				$query->cus_address= $request->billingAddress;
                 $query->cus_country = $quote['country'] !== '' ? $quote['country'] : null;
                 $query->transport_price = $shippingFee;
+                $query->usd_rate = usdRate() > 0 ? usdRate() : null;
 				$query->save();
                 
 					
@@ -376,6 +377,12 @@ class CartController extends Controller
         ]);
 
         $product = Product::findOrFail($request->product_id);
+        if ((int) $product->status !== 1) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Sản phẩm này hiện không bán',
+            ], 422);
+        }
         $cart = session()->get('cart', []);
 
         $price = (float) $request->price;

@@ -66,6 +66,7 @@ Route::group(['namespace'=>'Api','middleware'=>'auth:api'],function(){
 		Route::post('searchLanguageStatic', 'LanguageController@searchLanguageStatic')->middleware('rbac.permission:language.view')->name('language.searchLanguageStatic');
 		Route::post('saveLanguageStaticByLang', 'LanguageController@saveLanguageStaticByLang')->middleware('rbac.permission:language.update')->name('language.saveLanguageStaticByLang');
 		Route::get('deleteLanguage/{code}', 'LanguageController@deleteLanguage')->middleware('rbac.permission:language.delete')->name('language.delete');
+		Route::get('deleteLanguageStatic/{key}', 'LanguageController@deleteLanguageStatic')->middleware('rbac.permission:language.delete')->name('language.deleteLanguageStatic');
 	}); 
 	Route::group(['prefix'=>'bill','namespace'=>'Bill'], function(){
 		Route::get('list','BillController@list')->middleware('rbac.permission:bill.view');

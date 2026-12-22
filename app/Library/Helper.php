@@ -56,6 +56,47 @@ if(!function_exists('get_price_variant')){
         return $data->getPriceProductVariant($proid);
     }
 }
+if (!function_exists('moneyUsesUsd')) {
+    function moneyUsesUsd($rate = null)
+    {
+        $code = strtolower((string) (session('locale') ?: 'vi'));
+        if (strpos($code, 'en') !== 0) {
+            return false;
+        }
+        return usdRate($rate) > 0;
+    }
+}
+if (!function_exists('usdRate')) {
+    function usdRate($rate = null)
+    {
+        if ($rate !== null && (float) $rate > 0) {
+            return (float) $rate;
+        }
+        static $cached = null;
+        if ($cached === null) {
+            $setting = \App\models\website\Setting::first(['usd_rate']);
+            $cached = $setting ? (float) $setting->usd_rate : 0;
+        }
+        return $cached;
+    }
+}
+if (!function_exists('formatMoney')) {
+    function formatMoney($vnd, $rate = null)
+    {
+        $vnd = (float) $vnd;
+        if (moneyUsesUsd($rate)) {
+            $usd = $vnd / usdRate($rate);
+            return number_format($usd, 2, '.', ',') . ' USD';
+        }
+        return number_format($vnd, 0, ',', '.') . '₫';
+    }
+}
+if (!function_exists('formatMoneyVnd')) {
+    function formatMoneyVnd($vnd)
+    {
+        return number_format((float) $vnd, 0, ',', '.') . '₫';
+    }
+}
 if (!function_exists('getConfig')) {
     function getConfig($key)
     {

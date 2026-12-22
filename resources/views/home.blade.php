@@ -254,8 +254,8 @@
        $salePrice = (float) $pro->variant_min_price;
      }
      $priceText = $salePrice > 0
-       ? number_format($salePrice) . '₫'
-       : ($originalPrice > 0 ? number_format($originalPrice) . '₫' : 'Liên hệ');
+       ? formatMoney($salePrice)
+       : ($originalPrice > 0 ? formatMoney($originalPrice) : 'Liên hệ');
      $delay = $loop->even ? '.15s' : '0s';
      $thumbDelay = $loop->even ? '.35s' : '.2s';
      $titleDelay = $loop->even ? '.5s' : '.35s';

@@ -27,12 +27,12 @@
                 </h3>
                 <div class="price-box">
                     @if ($salePrice > 0)
-                        <span class="price">{{ number_format($salePrice) }}₫</span>
+                        <span class="price">{{ formatMoney($salePrice) }}</span>
                         @if ($originalPrice > $salePrice)
-                            <span class="compare-price">{{ number_format($originalPrice) }}₫</span>
+                            <span class="compare-price">{{ formatMoney($originalPrice) }}</span>
                         @endif
                     @elseif ($originalPrice > 0)
-                        <span class="price">{{ number_format($originalPrice) }}₫</span>
+                        <span class="price">{{ formatMoney($originalPrice) }}</span>
                     @else
                         <span class="price">Liên hệ</span>
                     @endif

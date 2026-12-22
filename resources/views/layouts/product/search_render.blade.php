@@ -29,9 +29,9 @@
         </h3>
         <div class="price-box">
             @if ($originalPrice > 0 || $salePrice > 0)
-                <span class="price">{{ number_format($salePrice > 0 ? $salePrice : $originalPrice) }}₫</span>
+                <span class="price">{{ formatMoney($salePrice > 0 ? $salePrice : $originalPrice) }}</span>
                 @if ($showCompare)
-                <span class="compare-price">{{ number_format($originalPrice) }}₫</span>
+                <span class="compare-price">{{ formatMoney($originalPrice) }}</span>
                 @endif
             @else
                 <span class="price">Liên hệ</span>

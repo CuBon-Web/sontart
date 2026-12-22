@@ -17,11 +17,11 @@
                 </a>
                 @if ($item->price > 0)
                     @if ($item->status_variant == 1)
-                    <span class="special-price font-weight-bold" style="color: #1435c3; font-size: 20px;">{{get_price_variant($item->id)}}₫</span>
-                    <del class="old-price"> {{number_format($item->price)}}₫</del>
+                    <span class="special-price font-weight-bold" style="color: #1435c3; font-size: 20px;">{{ formatMoney(get_price_variant($item->id)) }}</span>
+                    <del class="old-price"> {{ formatMoney($item->price) }}</del>
                     @else 
-                    <span class="special-price font-weight-bold" style="color: #1435c3; font-size: 20px;">{{number_format($item->discount)}}₫</span>
-                    <del class="old-price"> {{number_format($item->price)}}₫</del>
+                    <span class="special-price font-weight-bold" style="color: #1435c3; font-size: 20px;">{{ formatMoney($item->discount) }}</span>
+                    <del class="old-price"> {{ formatMoney($item->price) }}</del>
                     @endif
                 @else
                 <span

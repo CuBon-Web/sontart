@@ -65,7 +65,7 @@ class RobotsController extends Controller
             '- Sitemap: ' . url('/sitemap.xml'),
             '- Each public page includes JSON-LD for Organization, WebSite, and the page type: Product, Person, Course, Article, VisualArtwork, FAQPage, CollectionPage, BreadcrumbList, ItemList.',
             '- Language codes in the content are vi and en-US.',
-            '- Prices are in VND.',
+            '- Prices are stored and charged in VND. English pages may show a USD estimate.',
             '',
             '## Do not index',
             '- /crm',

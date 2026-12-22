@@ -187,7 +187,7 @@ Hoàn tất đơn hàng của bạn
                                                         <input type="number" min="1" class="quantity__input js-qty-input" data-id="{{ $id }}" value="{{ (int) ($item['quantity'] ?? 1) }}" aria-label="{{ getLanguage('uiQuantityPlain') }}">
                                                         <button type="button" class="quantity-btn js-qty-plus" data-id="{{ $id }}" aria-label="Tăng">+</button>
                                                     </div>
-                                                    <strong><span class="product-price js-line-total" id="line-total-{{ $id }}">{{ number_format($lineTotal) }}₫</span></strong>
+                                                    <strong><span class="product-price js-line-total" id="line-total-{{ $id }}">{{ formatMoney($lineTotal) }}</span></strong>
                                                 </div>
                                             </div>
                                         </div>
@@ -204,16 +204,21 @@ Hoàn tất đơn hàng của bạn
                                     <tbody>
                                         <tr>
                                             <th>{{ getLanguage('uiSubtotal') }}</th>
-                                            <th id="checkout-subtotal-display">{{ number_format($total) }}₫</th>
+                                            <th id="checkout-subtotal-display">{{ formatMoney($total) }}</th>
                                         </tr>
                                         <tr>
                                             <th>{{ getLanguage('uiShippingEstimate') }}<span class="checkout-ship-zone" id="checkout-ship-zone">{{ $shippingZone }}</span></th>
-                                            <th id="checkout-shipping-display">{{ number_format($shippingFee) }}₫</th>
+                                            <th id="checkout-shipping-display">{{ formatMoney($shippingFee) }}</th>
                                         </tr>
                                         <tr>
                                             <th>{{ getLanguage('uiGrandTotal') }}</th>
-                                            <th id="checkout-total-display">{{ number_format($grandTotal) }}₫</th>
+                                            <th id="checkout-total-display">{{ formatMoney($grandTotal) }}</th>
                                         </tr>
+                                        @if (moneyUsesUsd())
+                                        <tr>
+                                            <th colspan="2" id="checkout-vnd-charge" data-label="{{ getLanguage('uiPayVndNote') }} ">{{ getLanguage('uiPayVndNote') }} {{ formatMoneyVnd($grandTotal) }}</th>
+                                        </tr>
+                                        @endif
                                     </tbody>
                                 </table>
                             </div>

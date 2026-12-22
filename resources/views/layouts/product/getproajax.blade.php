@@ -8,7 +8,7 @@
         alt="">
     <div class="info-wrapper">
         <h2 class="product-title">{{languageName($item->name)}}</h2>
-        <span class="price">{{number_format($item->price)}}đ</span>
+        <span class="price">{{ formatMoney($item->price) }}</span>
     </div>
     </a>
     <div class="btn-add-to-cart">

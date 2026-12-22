@@ -30,18 +30,8 @@
                   <vs-tr :key="indextr" v-for="(tr, indextr) in data">
                     <vs-td :data="tr.id">{{tr.id}}</vs-td>
                     <vs-td :data="tr.name">{{ langLabel(tr.name) }}</vs-td>
-                    <vs-td :data="tr.id" v-if="tr.cate != null">
-                      {{ langLabel(tr.cate) }}
-                    </vs-td>
-                    <vs-td :data="tr.id" v-if="tr.cate == null">
-                      --Trống--
-                    </vs-td>
-                     <vs-td :data="tr.id" v-if="tr.type != null">
-                      {{ langLabel(tr.type) }}
-                    </vs-td>
-                    <vs-td :data="tr.id" v-if="tr.type == null">
-                      --Trống--
-                    </vs-td>
+                    <vs-td>{{ tr.cate ? langLabel(tr.cate) : '--Trống--' }}</vs-td>
+                    <vs-td>{{ tr.type ? langLabel(tr.type) : '--Trống--' }}</vs-td>
                     <vs-td :data="tr.id">
                       <router-link :to="{name:'edit_type_two',params:{id:tr.id}}">
                         <vs-button
@@ -88,7 +78,7 @@ export default {
     
   },
   methods: {
-    ...mapActions(["listTypeTwo","destroyCate", "loadings"]),
+    ...mapActions(["listTypeTwo","destroyTypeTwo", "loadings"]),
     closePop(event) {
       this.listTypeTwos();
       this.popupActivo = event;
@@ -115,11 +105,15 @@ export default {
     },
     destroy(){
       this.loadings(true);
-      this.destroyCate({id:this.id_item})
+      this.destroyTypeTwo(this.id_item)
       .then(response => {
         this.listTypeTwos()
         this.loadings(false);
         this.$success('Xóa danh mục thành công');
+      })
+      .catch(() => {
+        this.loadings(false);
+        this.$error('Xóa danh mục thất bại');
       });
     },
     confirmDestroy(id){

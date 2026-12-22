@@ -146,14 +146,14 @@ Quản lý đơn hàng JicaFood
                                                 x{{$item->qty}}
                                              </div>
                                              <div class="sum_mb">
-                                                   {{number_format($item->price - ($item->price*($item->discount/100)))}}₫
+                                                   {{ formatMoney($item->price - ($item->price*($item->discount/100)), $bill->usd_rate) }}
                                              </div>
                                           </div>
                                        </div>
                                     </td>
-                                    <td data-title="Giá" class="numeric"> {{number_format($item->price - ($item->price*($item->discount/100)))}}₫</td>
+                                    <td data-title="Giá" class="numeric"> {{ formatMoney($item->price - ($item->price*($item->discount/100)), $bill->usd_rate) }}</td>
                                     <td data-title="Số lượng" class="numeric">{{$item->qty}}</td>
-                                    <td data-title="Tổng" class="numeric">{{number_format(($item->price - ($item->price*($item->discount/100)))*$item->qty)}}₫</td>
+                                    <td data-title="Tổng" class="numeric">{{ formatMoney(($item->price - ($item->price*($item->discount/100)))*$item->qty, $bill->usd_rate) }}</td>
                                  </tr>
                                     @endforeach
                               </tbody>
@@ -163,17 +163,17 @@ Quản lý đơn hàng JicaFood
                            <tfoot>
                               <tr class="order_summary discount">
                                  <td>Khuyến mại </td>
-                                 <td class="total money right">0₫</td>
+                                 <td class="total money right">{{ formatMoney(0, $bill->usd_rate) }}</td>
                               </tr>
                               <tr class="order_summary ">
                                  <td colspan="">Phí vận chuyển</td>
                                  <td class="total money right">
-                                    28.000₫
+                                    {{ formatMoney($bill->transport_price, $bill->usd_rate) }}
                                  </td>
                               </tr>
                               <tr class="order_summary order_total">
                                  <td>Tổng tiền</td>
-                                 <td class="right"><strong>{{number_format($bill->total_money)}}₫</strong></td>
+                                 <td class="right"><strong>{{ formatMoney($bill->total_money, $bill->usd_rate) }}</strong></td>
                               </tr>
                            </tfoot>
                         </table>

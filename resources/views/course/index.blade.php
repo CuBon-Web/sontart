@@ -31,7 +31,7 @@
 @php
   $money = function ($value) {
       $number = (int) $value;
-      return $number > 0 ? number_format($number, 0, ',', '.') . ' đ' : 'Miễn phí';
+      return $number > 0 ? formatMoney($number) : getLanguage('uiFree');
   };
   $lengthOf = function ($seconds) {
       $seconds = (int) $seconds;

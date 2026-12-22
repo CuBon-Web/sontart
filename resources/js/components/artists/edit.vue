@@ -49,6 +49,7 @@ export default {
       form.death_year = row.death_year || "";
       form.status = String(row.status);
       form.featured = String(row.featured || 0);
+      form.shop_visible = String(row.shop_visible || 0);
       form.seo_title = asLang(row.seo_title);
       form.meta_description = asLang(row.meta_description);
       const works = asLang(row.works);

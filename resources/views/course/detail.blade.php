@@ -73,7 +73,7 @@
   $onSale = !$free && $item->sale_price !== null && $item->sale_price !== '' && (int) $item->price > (int) $price;
   $money = function ($value) {
       $number = (int) $value;
-      return $number > 0 ? number_format($number, 0, ',', '.') . ' đ' : 'Miễn phí';
+      return $number > 0 ? formatMoney($number) : getLanguage('uiFree');
   };
   $lessonCount = 0;
   $previewCount = 0;
@@ -166,6 +166,9 @@
       <p class="kh-buy-kicker">{{ getLanguage('uiTuition') }}</p>
       <p class="kh-buy-price">{{ $free ? getLanguage('uiFree') : $money($price) }}</p>
       @if ($onSale)<p class="kh-buy-was">{{ $money($item->price) }}</p>@endif
+      @if (!$free && moneyUsesUsd() && (float) $price > 0)
+      <p class="kh-buy-was">{{ getLanguage('uiPayVndNote') }} {{ formatMoneyVnd($price) }}</p>
+      @endif
       <ul>
         <li>{{ $item->chapters->count() }} {{ getLanguage('uiChapters') }}, {{ $lessonCount }} {{ getLanguage('uiLessonShort') }}</li>
         @if ($length !== '')<li>{{ $length }} {{ getLanguage('uiContentWord') }}</li>@endif

@@ -2,6 +2,9 @@
 
 namespace App\models\artist;
 
+use App\models\product\Category;
+use App\models\product\Product;
+use App\models\product\TypeProduct;
 use Illuminate\Database\Eloquent\Model;
 
 class Artist extends Model
@@ -47,9 +50,102 @@ class Artist extends Model
         $row->meta_description = $this->encodeText($this->hasText($request->meta_description) ? $request->meta_description : $request->excerpt);
         $row->featured = (int) $request->featured;
         $row->status = $request->status;
+        $row->shop_visible = (int) $request->shop_visible;
         $row->save();
+        $row->syncShopCategory();
 
         return $row;
+    }
+
+    public function syncShopCategory()
+    {
+        $category = Category::where('slug', 'tranh-son-mai')->first();
+        if (!$category) {
+            return null;
+        }
+
+        $type = TypeProduct::where('artist_id', $this->id)->first();
+        $visible = (int) $this->shop_visible === 1 && (int) $this->status === 1;
+        if (!$type && !$visible) {
+            return null;
+        }
+
+        if (!$type) {
+            $type = new TypeProduct();
+            $type->quiz_id = 0;
+            $type->language = 0;
+            $type->artist_id = $this->id;
+        }
+
+        $oldSlug = $type->slug;
+        $type->name = $this->name;
+        $type->slug = $this->uniqueShopSlug($this->slug ?: 'nghe-si', $type->id);
+        $type->content = $this->excerpt;
+        $type->cate_id = $category->id;
+        $type->cate_slug = $category->slug;
+        $type->avatar = $this->portrait;
+        $type->status = $visible ? 1 : 0;
+        $type->artist_id = $this->id;
+        $type->save();
+
+        if ($oldSlug && $oldSlug !== $type->slug) {
+            Product::where('type_cate', $type->id)->update(['type_slug' => $type->slug]);
+        }
+
+        return $type;
+    }
+
+    public function hideShopCategory()
+    {
+        TypeProduct::where('artist_id', $this->id)->update(['status' => 0]);
+    }
+
+    public function profileWorks()
+    {
+        if ((int) $this->shop_visible !== 1) {
+            return json_decode($this->works ?: '[]', true) ?: [];
+        }
+
+        $type = TypeProduct::where('artist_id', $this->id)->first();
+        if (!$type) {
+            return [];
+        }
+
+        return Product::where('type_cate', $type->id)
+            ->orderBy('id', 'DESC')
+            ->get()
+            ->map(function ($product) {
+                $images = json_decode($product->images ?: '[]', true) ?: [];
+
+                return [
+                    'title' => $product->name,
+                    'image' => $images[0] ?? '',
+                    'url' => route('detailProduct', [
+                        'cate' => $product->cate_slug,
+                        'type' => $product->type_slug ?: 'loai',
+                        'id' => $product->slug,
+                    ]),
+                ];
+            })
+            ->all();
+    }
+
+    private function uniqueShopSlug($slug, $ignoreId = null)
+    {
+        $base = $slug ?: 'nghe-si';
+        $candidate = $base;
+        $index = 1;
+        while (true) {
+            $query = TypeProduct::where('slug', $candidate);
+            if ($ignoreId) {
+                $query->where('id', '!=', $ignoreId);
+            }
+            if (!$query->exists()) {
+                return $candidate;
+            }
+            $candidate = $base . '-' . $index;
+            $index++;
+        }
     }
 
     private function encodeText($value)

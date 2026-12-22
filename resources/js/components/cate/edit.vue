@@ -16,12 +16,13 @@
               <form class="forms-sample">
                 <div class="form-group">
                   <label>Tên</label>
-                  <vs-input class="w-100" v-model="objData.name[0].content" />
+                  <vs-input class="w-100" v-model="objData.name[0].content" :disabled="nameLocked" />
+                  <p v-if="nameLocked" class="text-muted mb-0">Tên danh mục Tranh sơn mài đã được khóa để giữ nguyên đường dẫn trên website.</p>
                   <button type="button" class="lang-toggle" :class="{ 'is-on': showLang.title }" @click="showSettingLangExist('name')">Đa ngôn ngữ</button>
                   <div class="lang-panel" v-if="showLang.title">
                     <div class="form-group" v-for="(item, index) in lang" :key="'name'+index" v-if="index !== 0 && objData.name[index]">
                       <label>{{ item.name }}</label>
-                      <vs-input class="w-100" v-model="objData.name[index].content" />
+                      <vs-input class="w-100" v-model="objData.name[index].content" :disabled="nameLocked" />
                     </div>
                   </div>
                 </div>
@@ -106,6 +107,11 @@ export default {
   components: {
     TinyMce,
     ImageMulti,
+  },
+  computed: {
+    nameLocked() {
+      return this.objData.slug === "tranh-son-mai";
+    },
   },
   methods: {
     ...mapActions(["getInfoCate","saveCategory","listLanguage", "loadings"]),

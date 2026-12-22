@@ -104,7 +104,7 @@ window.cartPageRoutes = {
                                             @endif
                                         </div>
                                         <span class="cart-item__unit-price">
-                                            <strong>{{ number_format($unitPrice) }}₫</strong>
+                                            <strong>{{ formatMoney($unitPrice) }}</strong>
                                         </span>
                                     </div>
                                     <div class="cart-item__footer">
@@ -113,7 +113,7 @@ window.cartPageRoutes = {
                                             <input class="cart-qty__input js-quantity" readonly min="1" value="{{ $item['quantity'] }}" type="number" aria-label="{{ getLanguage('uiQuantityPlain') }}">
                                             <button type="button" class="cart-qty__btn cart-qty__btn--plus" aria-label="Tăng số lượng">+</button>
                                         </div>
-                                        <span class="cart-item__line-total js-line-total">{{ number_format($lineTotal) }}₫</span>
+                                        <span class="cart-item__line-total js-line-total">{{ formatMoney($lineTotal) }}</span>
                                         <button type="button" class="cart-item__remove" title="Xóa">
                                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor"><path d="M135.2 17.7L128 32H32C14.3 32 0 46.3 0 64S14.3 96 32 96H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H320l-7.2-14.3C307.4 6.8 296.3 0 284.2 0H163.8c-12.1 0-23.2 6.8-28.6 17.7zM416 128H32L53.2 467c1.6 25.3 22.6 45 47.9 45H346.9c25.3 0 46.3-19.7 47.9-45L416 128z"/></svg>
                                             Xóa
@@ -136,7 +136,7 @@ window.cartPageRoutes = {
                             </div>
                             <div class="cart-summary__row cart-summary__row--total">
                                 <span>{{ getLanguage('uiTotal') }}</span>
-                                <strong class="js-cart-total">{{ number_format($total) }}₫</strong>
+                                <strong class="js-cart-total">{{ formatMoney($total) }}</strong>
                             </div>
                             <a class="cart-summary__btn cart-summary__btn--checkout" href="{{ route('checkout') }}">{{ getLanguage('uiPlaceOrder') }}</a>
                             <a class="cart-summary__btn cart-summary__btn--shop" href="{{ route('allProduct') }}">{{ getLanguage('uiContinueShopping') }}</a>

@@ -163,6 +163,11 @@
                   <image-upload type="avatar" v-model="objData.art_hero" :title="'art-hero'"></image-upload>
                 </div>
                 <div class="form-group">
+                  <label>Tỷ giá USD (1 USD = bao nhiêu VND)</label>
+                  <vs-input type="number" size="default" class="w-100" v-model="objData.usd_rate" />
+                  <p class="card-description">Giá sản phẩm, phí ship và học phí vẫn nhập bằng VND. Tiếng Anh trên website quy đổi theo tỷ giá này. PayOS vẫn thu VND.</p>
+                </div>
+                <div class="form-group">
                   <label>Ảnh dữ liệu nghệ thuật trên trang chủ</label>
                   <image-upload type="avatar" v-model="objData.art_data_image" :title="'art-data-home'"></image-upload>
                 </div>
@@ -218,7 +223,8 @@ export default {
             linkImgHeader:"",
             use_global_tags: 1,
             art_hero: "",
-            art_data_image: ""
+            art_data_image: "",
+            usd_rate: 25000
         }
     };
   },

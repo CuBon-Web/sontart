@@ -39,21 +39,21 @@
         <div class="home-product-card__price">
             @if (!is_null($variantMinPrice) && !is_null($variantMaxPrice))
                 @if ($variantMinPrice > 0 && $variantMaxPrice > 0)
-                    <span class="price-current">{{ number_format($variantMinPrice) }}₫ – {{ number_format($variantMaxPrice) }}₫</span>
+                    <span class="price-current">{{ formatMoney($variantMinPrice) }} – {{ formatMoney($variantMaxPrice) }}</span>
                 @elseif ($variantMinPrice > 0)
-                    <span class="price-current">{{ number_format($variantMinPrice) }}₫</span>
+                    <span class="price-current">{{ formatMoney($variantMinPrice) }}</span>
                 @elseif ($variantMaxPrice > 0)
-                    <span class="price-current">{{ number_format($variantMaxPrice) }}₫</span>
+                    <span class="price-current">{{ formatMoney($variantMaxPrice) }}</span>
                 @endif
                 @if ($originalPrice > 0)
-                    <del class="price-old">{{ number_format($originalPrice) }}₫</del>
+                    <del class="price-old">{{ formatMoney($originalPrice) }}</del>
                 @endif
             @elseif ($salePrice > 0 || $originalPrice > 0)
                 @if ($salePrice > 0)
-                    <span class="price-current">{{ number_format($salePrice) }}₫</span>
+                    <span class="price-current">{{ formatMoney($salePrice) }}</span>
                 @endif
                 @if ($originalPrice > 0 && ($salePrice <= 0 || $salePrice < $originalPrice))
-                    <del class="price-old">{{ number_format($originalPrice) }}₫</del>
+                    <del class="price-old">{{ formatMoney($originalPrice) }}</del>
                 @endif
             @else
                 <span class="price-contact">Contact</span>

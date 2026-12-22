@@ -29,10 +29,12 @@ class TypeProduct extends Model
                 'id' => $id
              ])->first();
             if ($query) {
-                $file= str_replace('http://localhost:8080','',$query->avatar);
-                $filename = public_path().$file;
-                if(file_exists( public_path().$file ) ){
-                    \File::delete($filename);
+                if (empty($query->artist_id)) {
+                    $file= str_replace('http://localhost:8080','',$query->avatar);
+                    $filename = public_path().$file;
+                    if(file_exists( public_path().$file ) ){
+                        \File::delete($filename);
+                    }
                 }
                 $query->name = json_encode($request->name);
                 $query->slug = to_slug($request->name[0]['content']);
@@ -42,6 +44,13 @@ class TypeProduct extends Model
                 $query->status = $request->status;
                 $query->avatar = $request->avatar;
                 $query->save();
+                if (!empty($query->artist_id)) {
+                    $artist = \App\models\artist\Artist::find($query->artist_id);
+                    if ($artist) {
+                        $artist->syncShopCategory();
+                        $query = $query->fresh();
+                    }
+                }
             }else{
                 $query = new TypeProduct();
                 $query->name = json_encode($request->name);

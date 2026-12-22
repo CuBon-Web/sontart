@@ -73,7 +73,7 @@
                                           {{$item->cus_address}}
                                       </td>
                                       <td>
-                                         <span class="price">{{number_format($item->total_money)}}₫</span>
+                                         <span class="price">{{ formatMoney($item->total_money, $item->usd_rate) }}</span>
                                       </td>
                                       <td>
                                           @if ($item->statu == 0)

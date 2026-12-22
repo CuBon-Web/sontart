@@ -66,3 +66,12 @@ export const saveLanguageStaticByLang = ({commit},opt) => {
         });
     })
 }
+export const deleteLanguageStatic = ({commit},opt) => {
+    return new Promise((resolve, reject) => {
+        HTTP.get('/api/language/deleteLanguageStatic/' + encodeURIComponent(opt)).then(response => {
+            return resolve(response.data);
+        }).catch(err => {
+            return reject(err);
+        });
+    })
+}

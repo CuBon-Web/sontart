@@ -90,15 +90,15 @@
 
     if ($hasVariants && !is_null($variantMinPrice ?? null) && !is_null($variantMaxPrice ?? null)) {
         if ($variantMinPrice > 0 && $variantMaxPrice > 0 && $variantMinPrice != $variantMaxPrice) {
-            $priceLabel = number_format($variantMinPrice) . '₫ - ' . number_format($variantMaxPrice) . '₫';
+            $priceLabel = formatMoney($variantMinPrice) . ' - ' . formatMoney($variantMaxPrice);
         } elseif ($variantMinPrice > 0) {
-            $priceLabel = number_format($variantMinPrice) . '₫';
+            $priceLabel = formatMoney($variantMinPrice);
             $displayPrice = (float) $variantMinPrice;
         } else {
             $priceLabel = 'Liên hệ';
         }
     } else {
-        $priceLabel = $displayPrice > 0 ? number_format($displayPrice) . '₫' : 'Liên hệ';
+        $priceLabel = $displayPrice > 0 ? formatMoney($displayPrice) : 'Liên hệ';
     }
     $discountPercent = 0;
     if ($originalPrice > 0 && $salePrice > 0 && $salePrice < $originalPrice) {
@@ -209,9 +209,9 @@
                <div class="product-detail-summary__price">
                   <span class="product-detail-summary__price-current" id="pd-price-current">{{ $priceLabel }}</span>
                   @if (!$hasVariants && $salePrice > 0 && $originalPrice > 0 && $salePrice < $originalPrice)
-                  <del class="product-detail-summary__price-old" id="pd-price-old">{{ number_format($originalPrice) }}₫</del>
+                  <del class="product-detail-summary__price-old" id="pd-price-old">{{ formatMoney($originalPrice) }}</del>
                   @elseif ($hasVariants && $originalPrice > 0 && ($variantMinPrice ?? 0) > 0 && $originalPrice > ($variantMinPrice ?? 0))
-                  <del class="product-detail-summary__price-old" id="pd-price-old">{{ number_format($originalPrice) }}₫</del>
+                  <del class="product-detail-summary__price-old" id="pd-price-old">{{ formatMoney($originalPrice) }}</del>
                   @else
                   <del class="product-detail-summary__price-old" id="pd-price-old" style="display:none;"></del>
                   @endif
@@ -267,6 +267,7 @@
                      @endforeach
                   @endif
 
+                  @if (!isset($canPurchase) || $canPurchase)
                   <div class="pd-quantity">
                      <span class="pd-quantity__label">{{ getLanguage('uiQuantity') }}</span>
                      <div class="pd-quantity-control">
@@ -280,6 +281,7 @@
                      <button type="button" class="pd-btn pd-btn--cart">{{ getLanguage('uiAddToCart') }}</button>
                      <button type="button" class="pd-btn pd-btn--buy">{{ getLanguage('uiBuyNow') }}</button>
                   </div>
+                  @endif
                   <p class="pd-cart-note" hidden></p>
                </form>
 

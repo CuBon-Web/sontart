@@ -50,6 +50,7 @@
     @include('partials.seo-page')
 @endsection
 @section('css')
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 <link href="/frontend/css/data.css?v={{ filemtime(public_path('frontend/css/data.css')) }}" rel="stylesheet">
 @endsection
 @section('content')
@@ -127,34 +128,10 @@
       <cite>{{ $name }}</cite>
     </section>
     @endif
-
     @if (count($works))
     <section class="ad-section">
       <h2>{{ getLanguage('uiSelectedWorks') }}</h2>
-      <div class="ad-works">
-        @foreach ($works as $work)
-        @php
-          $workMeta = array_values(array_filter([
-              $work['year'] ?? '',
-              languageName($work['medium'] ?? ''),
-          ]));
-        @endphp
-        <article>
-          @if (!empty($work['image']))
-          <img class="ad-work-img" src="{{ url($work['image']) }}" alt="{{ languageName($work['title'] ?? '') }}">
-          @else
-          <div class="ph ad-work-img" role="img" aria-label="{{ languageName($work['title'] ?? '') }}"></div>
-          @endif
-          <h3>{{ languageName($work['title'] ?? '') }}</h3>
-          @if (count($workMeta))
-          <p>{{ implode(' · ', $workMeta) }}</p>
-          @endif
-          @if (languageName($work['note'] ?? ''))
-          <p>{{ languageName($work['note'] ?? '') }}</p>
-          @endif
-        </article>
-        @endforeach
-      </div>
+      @include('art.partials.works')
     </section>
     @endif
 
@@ -200,4 +177,8 @@
     </section>
     @endif
   </article>
+@endsection
+@section('js')
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+@include('art.partials.works-script')
 @endsection

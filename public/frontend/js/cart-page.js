@@ -5,7 +5,7 @@
   }
 
   function money(value) {
-    return (Number(value) || 0).toLocaleString('vi-VN') + '₫';
+    return window.formatMoney ? window.formatMoney(value) : ((Number(value) || 0).toLocaleString('vi-VN') + '₫');
   }
 
   function csrf() {

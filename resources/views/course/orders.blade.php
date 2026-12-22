@@ -22,7 +22,7 @@
         <h2>{{ $order->course ? languageName($order->course->name) : 'Khóa đã xóa' }}</h2>
         <span class="mine-state is-{{ (int) $order->status === 1 ? 'done' : 'learning' }}">{{ $states[(int) $order->status] ?? 'Chờ thanh toán' }}</span>
       </div>
-      <p class="mine-meta">{{ $order->order_code }} · {{ number_format((int) $order->amount, 0, ',', '.') }} đ · {{ $order->method === 'manual' ? 'Thủ công' : 'Online' }} · {{ optional($order->created_at)->format('d/m/Y H:i') }}</p>
+      <p class="mine-meta">{{ $order->order_code }} · {{ formatMoney($order->amount, $order->usd_rate) }} · {{ $order->method === 'manual' ? 'Thủ công' : 'Online' }} · {{ optional($order->created_at)->format('d/m/Y H:i') }}</p>
       @if ($order->paid_at)
       <p class="mine-now">Đã ghi nhận {{ optional($order->paid_at)->format('d/m/Y H:i') }}</p>
       @endif

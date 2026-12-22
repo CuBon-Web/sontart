@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\models\product\Product;
 use App\models\product\Category;
 use App\models\blog\Blog;
+use App\models\artist\Artist;
 use App\models\product\TypeProduct;
 use App\models\construction\Construction;
 use  App\models\product\TypeProductTwo;
@@ -60,11 +61,18 @@ class ProductController extends Controller
             return $this->homeTabAjax($danhmuc, $loaidanhmuc);
         }
 
+        $data['type'] = TypeProduct::where('slug',$loaidanhmuc)->first(['id','name','cate_id','content','slug','status','artist_id','avatar']);
+        if (!$data['type'] || (int) $data['type']->status !== 1) {
+            abort(404);
+        }
+        if (!empty($data['type']->artist_id)) {
+            return $this->artistShopPage($data['type'], $danhmuc);
+        }
+
         $data['list'] = Product::where(['status'=>1,'cate_slug'=>$danhmuc,'type_slug'=>$loaidanhmuc])
             ->orderBy('id','DESC')
             ->select('id','category','name','discount','price','images','slug','cate_slug','type_slug','description','status_variant','tags')
             ->paginate(20);
-        $data['type'] = TypeProduct::where('slug',$loaidanhmuc)->first(['id','name','cate_id','content','slug']);
         $cate_id = $data['type']->cate_id;
         $data['cateno'] = Category::where('slug',$danhmuc)->first(['id','name','avatar','content','slug']);
         $data['filter'] = TagCate::with(['tags'])->where('cate_product_id',$data['cateno']->id)->get();
@@ -365,20 +373,64 @@ class ProductController extends Controller
             'cate' => function ($query) {
                 $query->where('status',1)->limit(5)->select('id','name','avatar','slug'); 
             },
-        ])->where('slug', $id)->where('status', 1)->first(['id','name','images','type_cate','type_two','category','sku','discount','price','content','size','description','slug','preserve','status_variant','created_at','species','variant','cate_slug','type_slug','qty','preserve','seo_title','meta_description','focus_keyword']);
+        ])->where('slug', $id)->first(['id','name','images','type_cate','type_two','category','sku','discount','price','content','size','description','slug','preserve','status_variant','created_at','species','variant','cate_slug','type_slug','qty','preserve','seo_title','meta_description','focus_keyword','status']);
 
-        if (!$data['product']) {
+        if (!$data['product'] || !$this->productIsPublic($data['product'])) {
             abort(404);
         }
         $variantData = $this->prepareProductVariants($data['product']);
         $data = array_merge($data, $variantData);
+        $data['canPurchase'] = (int) $data['product']->status === 1;
         $data['productlq'] = Product::where('category',$data['product']->category)
+            ->where('status', 1)
             ->where('id', '!=', $data['product']->id)
             ->limit(8)
             ->with(['cate:id,name,slug'])
             ->get(['id','category','name','status_variant','discount','price','images','slug','cate_slug','type_slug','description']);
 
         return view('product.detail',$data);
+    }
+
+    private function productIsPublic($product)
+    {
+        if ((int) $product->status === 1) {
+            return true;
+        }
+
+        $type = TypeProduct::where('id', $product->type_cate)->first(['id', 'artist_id', 'status']);
+        if (!$type || empty($type->artist_id) || (int) $type->status !== 1) {
+            return false;
+        }
+
+        $artist = Artist::where('id', $type->artist_id)->where('status', 1)->where('shop_visible', 1)->first(['id']);
+
+        return (bool) $artist;
+    }
+
+    private function artistShopPage($type, $danhmuc)
+    {
+        $artist = Artist::with(['cate', 'typeCate'])
+            ->where('id', $type->artist_id)
+            ->where('status', 1)
+            ->where('shop_visible', 1)
+            ->first();
+        if (!$artist) {
+            abort(404);
+        }
+
+        $category = Category::where('slug', $danhmuc)->first(['id', 'name', 'slug']);
+        if (!$category) {
+            abort(404);
+        }
+
+        return view('product.artist', [
+            'artist' => $artist,
+            'type' => $type,
+            'category' => $category,
+            'works' => $artist->profileWorks(),
+            'exhibitions' => json_decode($artist->exhibitions ?: '[]', true) ?: [],
+            'awards' => json_decode($artist->awards ?: '[]', true) ?: [],
+        ]);
     }
     public function autosearchcomplete(Request $request)
     {

@@ -23,7 +23,7 @@
                   <!-- <vs-td>{{item.info.languageDefaultValue}}</vs-td> -->
                   <vs-td v-for="(jtem, index2) in list" :key="jtem.code" ><vs-input v-model="item.lang[jtem.code]" /></vs-td>
                   <vs-td >
-                    <vs-button vs-type="gradient" size="lagre" color="red" icon="delete_forever" @click="confirmDestroy(tr.id)"></vs-button>
+                    <vs-button vs-type="gradient" size="lagre" color="red" icon="delete_forever" @click="confirmDestroy(item.info.languageKey)"></vs-button>
                   </vs-td>
                 </vs-tr>
               </template>
@@ -60,7 +60,7 @@ export default {
   },
   watch: {},
   methods: {
-    ...mapActions(['loadings','listLanguage','getListLanguageStatic','saveLanguageStaticByLang']),
+    ...mapActions(['loadings','listLanguage','getListLanguageStatic','saveLanguageStaticByLang','deleteLanguageStatic']),
     closePop(event) {
       this.getListLanguageStatics();
       this.popupActivo = event;
@@ -113,6 +113,29 @@ export default {
         }).catch((err) => {
             this.loadings(false);
         });
+    },
+    destroy() {
+      this.loadings(true);
+      this.deleteLanguageStatic(this.id_item)
+        .then(response => {
+          this.loadings(false);
+          this.$success('Xóa từ khóa thành công');
+          this.getListLanguageStatics();
+        })
+        .catch(err => {
+          this.loadings(false);
+          this.$error('Xóa từ khóa thất bại');
+        });
+    },
+    confirmDestroy(key) {
+      this.id_item = key;
+      this.$vs.dialog({
+        type: 'confirm',
+        color: 'danger',
+        title: 'Bạn có chắc chắn',
+        text: 'Xóa từ khóa này',
+        accept: this.destroy
+      });
     },
 
   },

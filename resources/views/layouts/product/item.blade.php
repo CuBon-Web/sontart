@@ -88,22 +88,22 @@
        <div class="price-box">
           @if (!is_null($variantMinPrice) && !is_null($variantMaxPrice))
              @if ($variantMinPrice > 0 && $variantMaxPrice > 0 && $variantMinPrice != $variantMaxPrice)
-                {{ number_format($variantMinPrice) }}₫ - {{ number_format($variantMaxPrice) }}₫
+                {{ formatMoney($variantMinPrice) }} - {{ formatMoney($variantMaxPrice) }}
              @elseif ($variantMinPrice > 0)
-                {{ number_format($variantMinPrice) }}₫
+                {{ formatMoney($variantMinPrice) }}
              @elseif ($variantMaxPrice > 0)
-                {{ number_format($variantMaxPrice) }}₫
+                {{ formatMoney($variantMaxPrice) }}
              @endif
              @if ($originalPrice > 0)
-             <span class="compare-price">{{ number_format($originalPrice) }}₫</span>
+             <span class="compare-price">{{ formatMoney($originalPrice) }}</span>
              @endif
           @elseif ($salePrice > 0)
-             {{ number_format($salePrice) }}₫
+             {{ formatMoney($salePrice) }}
              @if ($originalPrice > 0 && $salePrice < $originalPrice)
-             <span class="compare-price">{{ number_format($originalPrice) }}₫</span>
+             <span class="compare-price">{{ formatMoney($originalPrice) }}</span>
              @endif
           @elseif ($originalPrice > 0)
-             {{ number_format($originalPrice) }}₫
+             {{ formatMoney($originalPrice) }}
           @else
              Liên hệ
           @endif

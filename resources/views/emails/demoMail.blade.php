@@ -94,8 +94,8 @@
                                             <td style="padding:10px;border:1px solid #e5e7eb;">{{ $item['name'] ?: 'N/A' }}</td>
                                             <td style="padding:10px;border:1px solid #e5e7eb;">{{ $item['variant'] ?: '-' }}</td>
                                             <td align="right" style="padding:10px;border:1px solid #e5e7eb;">{{ $item['quantity'] }}</td>
-                                            <td align="right" style="padding:10px;border:1px solid #e5e7eb;">{{ number_format($item['price']) }}đ</td>
-                                            <td align="right" style="padding:10px;border:1px solid #e5e7eb;">{{ number_format($item['line_total']) }}đ</td>
+                                            <td align="right" style="padding:10px;border:1px solid #e5e7eb;">{{ formatMoneyVnd($item['price']) }}</td>
+                                            <td align="right" style="padding:10px;border:1px solid #e5e7eb;">{{ formatMoneyVnd($item['line_total']) }}</td>
                                         </tr>
                                     @empty
                                         <tr>
@@ -114,15 +114,15 @@
                             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size:14px;line-height:1.9;">
                                 <tr>
                                     <td align="right" style="color:#6b7280;">Tam tinh:</td>
-                                    <td align="right" style="width:160px;">{{ number_format($computedSubtotal) }}đ</td>
+                                    <td align="right" style="width:160px;">{{ formatMoneyVnd($computedSubtotal) }}</td>
                                 </tr>
                                 <tr>
                                     <td align="right" style="color:#6b7280;">Phi van chuyen:</td>
-                                    <td align="right">{{ number_format($shipping) }}đ</td>
+                                    <td align="right">{{ formatMoneyVnd($shipping) }}</td>
                                 </tr>
                                 <tr>
                                     <td align="right" style="font-size:16px;"><strong>Tong thanh toan:</strong></td>
-                                    <td align="right" style="font-size:16px;color:#dc2626;"><strong>{{ number_format($total) }}đ</strong></td>
+                                    <td align="right" style="font-size:16px;color:#dc2626;"><strong>{{ formatMoneyVnd($total) }}</strong></td>
                                 </tr>
                             </table>
                         </td>

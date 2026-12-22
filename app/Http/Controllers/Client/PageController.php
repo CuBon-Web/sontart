@@ -137,7 +137,7 @@ class PageController extends Controller
                         'id' => $row->id,
                         'version' => $row->version,
                         'price' => (float) $row->price,
-                        'price_formatted' => number_format((float) $row->price) . '₫',
+                        'price_formatted' => formatMoney((float) $row->price),
                     ];
                 })->values()->all();
 
@@ -170,24 +170,24 @@ class PageController extends Controller
 
             if (!is_null($variantMinPrice) && !is_null($variantMaxPrice)) {
                 if ($variantMinPrice > 0 && $variantMaxPrice > 0 && $variantMinPrice != $variantMaxPrice) {
-                    $priceHtml = number_format($variantMinPrice) . '₫ - ' . number_format($variantMaxPrice) . '₫';
+                    $priceHtml = formatMoney($variantMinPrice) . ' - ' . formatMoney($variantMaxPrice);
                 } elseif ($variantMinPrice > 0) {
-                    $priceHtml = number_format($variantMinPrice) . '₫';
+                    $priceHtml = formatMoney($variantMinPrice);
                 } elseif ($variantMaxPrice > 0) {
-                    $priceHtml = number_format($variantMaxPrice) . '₫';
+                    $priceHtml = formatMoney($variantMaxPrice);
                 } else {
                     $priceHtml = 'Liên hệ';
                 }
                 if ($originalPrice > 0) {
-                    $priceHtml .= ' <del>' . number_format($originalPrice) . '₫</del>';
+                    $priceHtml .= ' <del>' . formatMoney($originalPrice) . '</del>';
                 }
             } elseif ($salePrice > 0) {
-                $priceHtml = number_format($salePrice) . '₫';
+                $priceHtml = formatMoney($salePrice);
                 if ($originalPrice > 0 && $salePrice < $originalPrice) {
-                    $priceHtml .= ' <del>' . number_format($originalPrice) . '₫</del>';
+                    $priceHtml .= ' <del>' . formatMoney($originalPrice) . '</del>';
                 }
             } elseif ($originalPrice > 0) {
-                $priceHtml = number_format($originalPrice) . '₫';
+                $priceHtml = formatMoney($originalPrice);
             } else {
                 $priceHtml = 'Liên hệ';
             }
@@ -202,9 +202,9 @@ class PageController extends Controller
                 'images' => $images,
                 'price_html' => $priceHtml,
                 'original_price' => $originalPrice,
-                'original_price_formatted' => number_format($originalPrice) . '₫',
+                'original_price_formatted' => formatMoney($originalPrice),
                 'sale_price' => $salePrice,
-                'sale_price_formatted' => number_format($salePrice) . '₫',
+                'sale_price_formatted' => formatMoney($salePrice),
                 'detail_url' => route('detailProduct', [
                     'cate' => $product->cate_slug,
                     'type' => $product->type_slug ? $product->type_slug : 'loai',

@@ -97,6 +97,8 @@
           </div>
         </div>
         <h5>Tác phẩm tiêu biểu</h5>
+        <p v-if="String(value.shop_visible) === '1'" class="text-muted">Tác phẩm lấy từ sản phẩm tranh gắn với nghệ sĩ này. Thêm hoặc sửa tranh trong mục Sản phẩm, danh mục Tranh sơn mài.</p>
+        <template v-if="String(value.shop_visible) !== '1'">
         <div v-for="(work, i) in value.works" :key="'w'+i" class="border p-2 mb-2">
           <div class="form-group">
             <label>Tên tác phẩm</label>
@@ -140,6 +142,7 @@
           <vs-button size="small" color="danger" type="border" @click="value.works.splice(i, 1)">Xóa tác phẩm</vs-button>
         </div>
         <vs-button size="small" color="success" type="border" class="mb-3" @click="addWork">Thêm tác phẩm</vs-button>
+        </template>
         <h5>Triển lãm</h5>
         <div v-for="(item, i) in value.exhibitions" :key="'e'+i" class="border p-2 mb-2">
           <div class="d-flex mb-2">
@@ -228,6 +231,13 @@
             <vs-select-item value="0" text="Bình thường" />
           </vs-select>
         </div>
+        <div class="form-group">
+          <label>Hiện trong Tranh sơn mài</label>
+          <vs-select v-model="value.shop_visible">
+            <vs-select-item value="1" text="Hiện" />
+            <vs-select-item value="0" text="Không" />
+          </vs-select>
+        </div>
         <vs-button color="primary" @click="$emit('save')">Lưu</vs-button>
       </div></div>
     </div>
@@ -260,6 +270,7 @@ export function emptyArtist() {
     awards: [],
     status: "1",
     featured: "0",
+    shop_visible: "0",
     seo_title: langField(),
     meta_description: langField(),
   };

@@ -10,7 +10,7 @@
   function formatPrice(value) {
     var amount = Number(value) || 0;
     if (amount <= 0) return 'Liên hệ';
-    return amount.toLocaleString('vi-VN') + '₫';
+    return window.formatMoney ? window.formatMoney(amount) : (amount.toLocaleString('vi-VN') + '₫');
   }
 
   ready(function () {

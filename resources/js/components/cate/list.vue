@@ -116,7 +116,7 @@
 
                         </router-link>
 
-                        <vs-button vs-type="gradient" size="lagre" color="red" icon="delete_forever" @click="confirmDestroy(tr.id)"></vs-button>
+                        <vs-button v-if="!isLocked(tr)" vs-type="gradient" size="lagre" color="red" icon="delete_forever" @click="confirmDestroy(tr.id)"></vs-button>
 
                       </td>
 
@@ -223,6 +223,10 @@ export default {
   methods: {
 
     ...mapActions(["listCate", "destroyCate", "sortCategory", "loadings"]),
+
+    isLocked(row) {
+      return row && row.slug === "tranh-son-mai";
+    },
 
     langLabel(raw) {
       let rows = raw;

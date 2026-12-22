@@ -7671,6 +7671,7 @@ var asLang = function asLang(raw) {
       form.death_year = row.death_year || "";
       form.status = String(row.status);
       form.featured = String(row.featured || 0);
+      form.shop_visible = String(row.shop_visible || 0);
       form.seo_title = asLang(row.seo_title);
       form.meta_description = asLang(row.meta_description);
       var works = asLang(row.works);
@@ -7963,6 +7964,16 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -7996,6 +8007,7 @@ function emptyArtist() {
     awards: [],
     status: "1",
     featured: "0",
+    shop_visible: "0",
     seo_title: langField(),
     meta_description: langField()
   };
@@ -14409,6 +14421,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 
 
@@ -14443,6 +14456,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   components: {
     TinyMce: _common_tinymce__WEBPACK_IMPORTED_MODULE_2__["default"],
     ImageMulti: _common_upload_image_multi__WEBPACK_IMPORTED_MODULE_3__["default"]
+  },
+  computed: {
+    nameLocked: function nameLocked() {
+      return this.objData.slug === "tranh-son-mai";
+    }
   },
   methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapActions"])(["getInfoCate", "saveCategory", "listLanguage", "loadings"])), {}, {
     nameImage: function nameImage(event) {
@@ -14789,6 +14807,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   },
   methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_2__["mapActions"])(["listCate", "destroyCate", "sortCategory", "loadings"])), {}, {
+    isLocked: function isLocked(row) {
+      return row && row.slug === "tranh-son-mai";
+    },
     langLabel: function langLabel(raw) {
       var rows = raw;
 
@@ -20789,7 +20810,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   },
   computed: {},
   watch: {},
-  methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapActions"])(['loadings', 'listLanguage', 'getListLanguageStatic', 'saveLanguageStaticByLang'])), {}, {
+  methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapActions"])(['loadings', 'listLanguage', 'getListLanguageStatic', 'saveLanguageStaticByLang', 'deleteLanguageStatic'])), {}, {
     closePop: function closePop(event) {
       this.getListLanguageStatics();
       this.popupActivo = event;
@@ -20850,6 +20871,32 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         }
       })["catch"](function (err) {
         _this4.loadings(false);
+      });
+    },
+    destroy: function destroy() {
+      var _this5 = this;
+
+      this.loadings(true);
+      this.deleteLanguageStatic(this.id_item).then(function (response) {
+        _this5.loadings(false);
+
+        _this5.$success('Xóa từ khóa thành công');
+
+        _this5.getListLanguageStatics();
+      })["catch"](function (err) {
+        _this5.loadings(false);
+
+        _this5.$error('Xóa từ khóa thất bại');
+      });
+    },
+    confirmDestroy: function confirmDestroy(key) {
+      this.id_item = key;
+      this.$vs.dialog({
+        type: 'confirm',
+        color: 'danger',
+        title: 'Bạn có chắc chắn',
+        text: 'Xóa từ khóa này',
+        accept: this.destroy
       });
     }
   }),
@@ -38319,16 +38366,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 
@@ -38347,7 +38384,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     ModalAdd: _components_layouts_modal_category_add__WEBPACK_IMPORTED_MODULE_0__["default"]
   },
   computed: {},
-  methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapActions"])(["listTypeTwo", "destroyCate", "loadings"])), {}, {
+  methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapActions"])(["listTypeTwo", "destroyTypeTwo", "loadings"])), {}, {
     closePop: function closePop(event) {
       this.listTypeTwos();
       this.popupActivo = event;
@@ -38384,14 +38421,16 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var _this3 = this;
 
       this.loadings(true);
-      this.destroyCate({
-        id: this.id_item
-      }).then(function (response) {
+      this.destroyTypeTwo(this.id_item).then(function (response) {
         _this3.listTypeTwos();
 
         _this3.loadings(false);
 
         _this3.$success('Xóa danh mục thành công');
+      })["catch"](function () {
+        _this3.loadings(false);
+
+        _this3.$error('Xóa danh mục thất bại');
       });
     },
     confirmDestroy: function confirmDestroy(id) {
@@ -40594,6 +40633,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
 
 
 
@@ -40647,7 +40691,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         linkImgHeader: "",
         use_global_tags: 1,
         art_hero: "",
-        art_data_image: ""
+        art_data_image: "",
+        usd_rate: 25000
       }
     };
   },
@@ -335887,296 +335932,334 @@ var render = function() {
             _vm._v(" "),
             _c("h5", [_vm._v("Tác phẩm tiêu biểu")]),
             _vm._v(" "),
-            _vm._l(_vm.value.works, function(work, i) {
-              return _c(
-                "div",
-                { key: "w" + i, staticClass: "border p-2 mb-2" },
-                [
-                  _c(
-                    "div",
-                    { staticClass: "form-group" },
-                    [
-                      _c("label", [_vm._v("Tên tác phẩm")]),
-                      _vm._v(" "),
-                      _c("vs-input", {
-                        staticClass: "w-100",
-                        model: {
-                          value: work.title[0].content,
-                          callback: function($$v) {
-                            _vm.$set(work.title[0], "content", $$v)
-                          },
-                          expression: "work.title[0].content"
-                        }
-                      }),
-                      _vm._v(" "),
-                      _c(
-                        "button",
-                        {
-                          staticClass: "lang-toggle",
-                          class: { "is-on": _vm.show["w" + i + "title"] },
-                          attrs: { type: "button" },
-                          on: {
-                            click: function($event) {
-                              return _vm.toggleItem(work, "title", "w" + i)
-                            }
-                          }
-                        },
-                        [_vm._v("Đa ngôn ngữ")]
-                      ),
-                      _vm._v(" "),
-                      _vm.show["w" + i + "title"]
-                        ? _c(
-                            "div",
-                            { staticClass: "lang-panel" },
-                            _vm._l(_vm.lang, function(lg, index) {
-                              return index !== 0
-                                ? _c(
-                                    "div",
-                                    {
-                                      key: "wt" + i + index,
-                                      staticClass: "form-group"
-                                    },
-                                    [
-                                      _c("label", [_vm._v(_vm._s(lg.name))]),
-                                      _vm._v(" "),
-                                      _c("vs-input", {
-                                        staticClass: "w-100",
-                                        model: {
-                                          value: work.title[index].content,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              work.title[index],
-                                              "content",
-                                              $$v
-                                            )
-                                          },
-                                          expression:
-                                            "work.title[index].content"
-                                        }
-                                      })
-                                    ],
-                                    1
-                                  )
-                                : _vm._e()
-                            }),
-                            0
-                          )
-                        : _vm._e()
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c("div", { staticClass: "row" }, [
-                    _c("div", { staticClass: "col-md-4" }, [
-                      _c(
-                        "div",
-                        { staticClass: "form-group" },
-                        [
-                          _c("label", [_vm._v("Năm")]),
-                          _c("vs-input", {
-                            staticClass: "w-100",
-                            model: {
-                              value: work.year,
-                              callback: function($$v) {
-                                _vm.$set(work, "year", $$v)
-                              },
-                              expression: "work.year"
-                            }
-                          })
-                        ],
-                        1
-                      )
-                    ]),
-                    _vm._v(" "),
-                    _c("div", { staticClass: "col-md-8" }, [
-                      _c(
-                        "div",
-                        { staticClass: "form-group" },
-                        [
-                          _c("label", [_vm._v("Chất liệu / kích thước")]),
-                          _vm._v(" "),
-                          _c("vs-input", {
-                            staticClass: "w-100",
-                            model: {
-                              value: work.medium[0].content,
-                              callback: function($$v) {
-                                _vm.$set(work.medium[0], "content", $$v)
-                              },
-                              expression: "work.medium[0].content"
-                            }
-                          }),
-                          _vm._v(" "),
-                          _c(
-                            "button",
-                            {
-                              staticClass: "lang-toggle",
-                              class: { "is-on": _vm.show["w" + i + "medium"] },
-                              attrs: { type: "button" },
-                              on: {
-                                click: function($event) {
-                                  return _vm.toggleItem(work, "medium", "w" + i)
-                                }
+            String(_vm.value.shop_visible) === "1"
+              ? _c("p", { staticClass: "text-muted" }, [
+                  _vm._v(
+                    "Tác phẩm lấy từ sản phẩm tranh gắn với nghệ sĩ này. Thêm hoặc sửa tranh trong mục Sản phẩm, danh mục Tranh sơn mài."
+                  )
+                ])
+              : _vm._e(),
+            _vm._v(" "),
+            String(_vm.value.shop_visible) !== "1"
+              ? [
+                  _vm._l(_vm.value.works, function(work, i) {
+                    return _c(
+                      "div",
+                      { key: "w" + i, staticClass: "border p-2 mb-2" },
+                      [
+                        _c(
+                          "div",
+                          { staticClass: "form-group" },
+                          [
+                            _c("label", [_vm._v("Tên tác phẩm")]),
+                            _vm._v(" "),
+                            _c("vs-input", {
+                              staticClass: "w-100",
+                              model: {
+                                value: work.title[0].content,
+                                callback: function($$v) {
+                                  _vm.$set(work.title[0], "content", $$v)
+                                },
+                                expression: "work.title[0].content"
                               }
-                            },
-                            [_vm._v("Đa ngôn ngữ")]
-                          ),
-                          _vm._v(" "),
-                          _vm.show["w" + i + "medium"]
-                            ? _c(
-                                "div",
-                                { staticClass: "lang-panel" },
-                                _vm._l(_vm.lang, function(lg, index) {
-                                  return index !== 0
-                                    ? _c(
-                                        "div",
-                                        {
-                                          key: "wm" + i + index,
-                                          staticClass: "form-group"
-                                        },
-                                        [
-                                          _c("label", [
-                                            _vm._v(_vm._s(lg.name))
-                                          ]),
-                                          _vm._v(" "),
-                                          _c("vs-input", {
-                                            staticClass: "w-100",
-                                            model: {
-                                              value: work.medium[index].content,
-                                              callback: function($$v) {
-                                                _vm.$set(
-                                                  work.medium[index],
-                                                  "content",
-                                                  $$v
-                                                )
-                                              },
-                                              expression:
-                                                "work.medium[index].content"
-                                            }
-                                          })
-                                        ],
-                                        1
-                                      )
-                                    : _vm._e()
-                                }),
-                                0
-                              )
-                            : _vm._e()
-                        ],
-                        1
-                      )
-                    ])
-                  ]),
-                  _vm._v(" "),
-                  _c(
-                    "div",
-                    { staticClass: "form-group" },
-                    [
-                      _c("label", [_vm._v("Ghi chú")]),
-                      _vm._v(" "),
-                      _c("vs-input", {
-                        staticClass: "w-100",
-                        model: {
-                          value: work.note[0].content,
-                          callback: function($$v) {
-                            _vm.$set(work.note[0], "content", $$v)
-                          },
-                          expression: "work.note[0].content"
-                        }
-                      }),
-                      _vm._v(" "),
-                      _c(
-                        "button",
-                        {
-                          staticClass: "lang-toggle",
-                          class: { "is-on": _vm.show["w" + i + "note"] },
-                          attrs: { type: "button" },
-                          on: {
-                            click: function($event) {
-                              return _vm.toggleItem(work, "note", "w" + i)
-                            }
-                          }
-                        },
-                        [_vm._v("Đa ngôn ngữ")]
-                      ),
-                      _vm._v(" "),
-                      _vm.show["w" + i + "note"]
-                        ? _c(
-                            "div",
-                            { staticClass: "lang-panel" },
-                            _vm._l(_vm.lang, function(lg, index) {
-                              return index !== 0
-                                ? _c(
-                                    "div",
-                                    {
-                                      key: "wn" + i + index,
-                                      staticClass: "form-group"
-                                    },
-                                    [
-                                      _c("label", [_vm._v(_vm._s(lg.name))]),
-                                      _vm._v(" "),
-                                      _c("vs-input", {
-                                        staticClass: "w-100",
-                                        model: {
-                                          value: work.note[index].content,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              work.note[index],
-                                              "content",
-                                              $$v
-                                            )
-                                          },
-                                          expression: "work.note[index].content"
-                                        }
-                                      })
-                                    ],
-                                    1
-                                  )
-                                : _vm._e()
                             }),
-                            0
-                          )
-                        : _vm._e()
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c("image-upload", {
-                    attrs: { type: "avatar", title: "artist-work" },
-                    model: {
-                      value: work.image,
-                      callback: function($$v) {
-                        _vm.$set(work, "image", $$v)
-                      },
-                      expression: "work.image"
-                    }
+                            _vm._v(" "),
+                            _c(
+                              "button",
+                              {
+                                staticClass: "lang-toggle",
+                                class: { "is-on": _vm.show["w" + i + "title"] },
+                                attrs: { type: "button" },
+                                on: {
+                                  click: function($event) {
+                                    return _vm.toggleItem(
+                                      work,
+                                      "title",
+                                      "w" + i
+                                    )
+                                  }
+                                }
+                              },
+                              [_vm._v("Đa ngôn ngữ")]
+                            ),
+                            _vm._v(" "),
+                            _vm.show["w" + i + "title"]
+                              ? _c(
+                                  "div",
+                                  { staticClass: "lang-panel" },
+                                  _vm._l(_vm.lang, function(lg, index) {
+                                    return index !== 0
+                                      ? _c(
+                                          "div",
+                                          {
+                                            key: "wt" + i + index,
+                                            staticClass: "form-group"
+                                          },
+                                          [
+                                            _c("label", [
+                                              _vm._v(_vm._s(lg.name))
+                                            ]),
+                                            _vm._v(" "),
+                                            _c("vs-input", {
+                                              staticClass: "w-100",
+                                              model: {
+                                                value:
+                                                  work.title[index].content,
+                                                callback: function($$v) {
+                                                  _vm.$set(
+                                                    work.title[index],
+                                                    "content",
+                                                    $$v
+                                                  )
+                                                },
+                                                expression:
+                                                  "work.title[index].content"
+                                              }
+                                            })
+                                          ],
+                                          1
+                                        )
+                                      : _vm._e()
+                                  }),
+                                  0
+                                )
+                              : _vm._e()
+                          ],
+                          1
+                        ),
+                        _vm._v(" "),
+                        _c("div", { staticClass: "row" }, [
+                          _c("div", { staticClass: "col-md-4" }, [
+                            _c(
+                              "div",
+                              { staticClass: "form-group" },
+                              [
+                                _c("label", [_vm._v("Năm")]),
+                                _c("vs-input", {
+                                  staticClass: "w-100",
+                                  model: {
+                                    value: work.year,
+                                    callback: function($$v) {
+                                      _vm.$set(work, "year", $$v)
+                                    },
+                                    expression: "work.year"
+                                  }
+                                })
+                              ],
+                              1
+                            )
+                          ]),
+                          _vm._v(" "),
+                          _c("div", { staticClass: "col-md-8" }, [
+                            _c(
+                              "div",
+                              { staticClass: "form-group" },
+                              [
+                                _c("label", [_vm._v("Chất liệu / kích thước")]),
+                                _vm._v(" "),
+                                _c("vs-input", {
+                                  staticClass: "w-100",
+                                  model: {
+                                    value: work.medium[0].content,
+                                    callback: function($$v) {
+                                      _vm.$set(work.medium[0], "content", $$v)
+                                    },
+                                    expression: "work.medium[0].content"
+                                  }
+                                }),
+                                _vm._v(" "),
+                                _c(
+                                  "button",
+                                  {
+                                    staticClass: "lang-toggle",
+                                    class: {
+                                      "is-on": _vm.show["w" + i + "medium"]
+                                    },
+                                    attrs: { type: "button" },
+                                    on: {
+                                      click: function($event) {
+                                        return _vm.toggleItem(
+                                          work,
+                                          "medium",
+                                          "w" + i
+                                        )
+                                      }
+                                    }
+                                  },
+                                  [_vm._v("Đa ngôn ngữ")]
+                                ),
+                                _vm._v(" "),
+                                _vm.show["w" + i + "medium"]
+                                  ? _c(
+                                      "div",
+                                      { staticClass: "lang-panel" },
+                                      _vm._l(_vm.lang, function(lg, index) {
+                                        return index !== 0
+                                          ? _c(
+                                              "div",
+                                              {
+                                                key: "wm" + i + index,
+                                                staticClass: "form-group"
+                                              },
+                                              [
+                                                _c("label", [
+                                                  _vm._v(_vm._s(lg.name))
+                                                ]),
+                                                _vm._v(" "),
+                                                _c("vs-input", {
+                                                  staticClass: "w-100",
+                                                  model: {
+                                                    value:
+                                                      work.medium[index]
+                                                        .content,
+                                                    callback: function($$v) {
+                                                      _vm.$set(
+                                                        work.medium[index],
+                                                        "content",
+                                                        $$v
+                                                      )
+                                                    },
+                                                    expression:
+                                                      "work.medium[index].content"
+                                                  }
+                                                })
+                                              ],
+                                              1
+                                            )
+                                          : _vm._e()
+                                      }),
+                                      0
+                                    )
+                                  : _vm._e()
+                              ],
+                              1
+                            )
+                          ])
+                        ]),
+                        _vm._v(" "),
+                        _c(
+                          "div",
+                          { staticClass: "form-group" },
+                          [
+                            _c("label", [_vm._v("Ghi chú")]),
+                            _vm._v(" "),
+                            _c("vs-input", {
+                              staticClass: "w-100",
+                              model: {
+                                value: work.note[0].content,
+                                callback: function($$v) {
+                                  _vm.$set(work.note[0], "content", $$v)
+                                },
+                                expression: "work.note[0].content"
+                              }
+                            }),
+                            _vm._v(" "),
+                            _c(
+                              "button",
+                              {
+                                staticClass: "lang-toggle",
+                                class: { "is-on": _vm.show["w" + i + "note"] },
+                                attrs: { type: "button" },
+                                on: {
+                                  click: function($event) {
+                                    return _vm.toggleItem(work, "note", "w" + i)
+                                  }
+                                }
+                              },
+                              [_vm._v("Đa ngôn ngữ")]
+                            ),
+                            _vm._v(" "),
+                            _vm.show["w" + i + "note"]
+                              ? _c(
+                                  "div",
+                                  { staticClass: "lang-panel" },
+                                  _vm._l(_vm.lang, function(lg, index) {
+                                    return index !== 0
+                                      ? _c(
+                                          "div",
+                                          {
+                                            key: "wn" + i + index,
+                                            staticClass: "form-group"
+                                          },
+                                          [
+                                            _c("label", [
+                                              _vm._v(_vm._s(lg.name))
+                                            ]),
+                                            _vm._v(" "),
+                                            _c("vs-input", {
+                                              staticClass: "w-100",
+                                              model: {
+                                                value: work.note[index].content,
+                                                callback: function($$v) {
+                                                  _vm.$set(
+                                                    work.note[index],
+                                                    "content",
+                                                    $$v
+                                                  )
+                                                },
+                                                expression:
+                                                  "work.note[index].content"
+                                              }
+                                            })
+                                          ],
+                                          1
+                                        )
+                                      : _vm._e()
+                                  }),
+                                  0
+                                )
+                              : _vm._e()
+                          ],
+                          1
+                        ),
+                        _vm._v(" "),
+                        _c("image-upload", {
+                          attrs: { type: "avatar", title: "artist-work" },
+                          model: {
+                            value: work.image,
+                            callback: function($$v) {
+                              _vm.$set(work, "image", $$v)
+                            },
+                            expression: "work.image"
+                          }
+                        }),
+                        _vm._v(" "),
+                        _c(
+                          "vs-button",
+                          {
+                            attrs: {
+                              size: "small",
+                              color: "danger",
+                              type: "border"
+                            },
+                            on: {
+                              click: function($event) {
+                                return _vm.value.works.splice(i, 1)
+                              }
+                            }
+                          },
+                          [_vm._v("Xóa tác phẩm")]
+                        )
+                      ],
+                      1
+                    )
                   }),
                   _vm._v(" "),
                   _c(
                     "vs-button",
                     {
-                      attrs: { size: "small", color: "danger", type: "border" },
-                      on: {
-                        click: function($event) {
-                          return _vm.value.works.splice(i, 1)
-                        }
-                      }
+                      staticClass: "mb-3",
+                      attrs: {
+                        size: "small",
+                        color: "success",
+                        type: "border"
+                      },
+                      on: { click: _vm.addWork }
                     },
-                    [_vm._v("Xóa tác phẩm")]
+                    [_vm._v("Thêm tác phẩm")]
                   )
-                ],
-                1
-              )
-            }),
-            _vm._v(" "),
-            _c(
-              "vs-button",
-              {
-                staticClass: "mb-3",
-                attrs: { size: "small", color: "success", type: "border" },
-                on: { click: _vm.addWork }
-              },
-              [_vm._v("Thêm tác phẩm")]
-            ),
+                ]
+              : _vm._e(),
             _vm._v(" "),
             _c("h5", [_vm._v("Triển lãm")]),
             _vm._v(" "),
@@ -336732,6 +336815,38 @@ var render = function() {
                     _vm._v(" "),
                     _c("vs-select-item", {
                       attrs: { value: "0", text: "Bình thường" }
+                    })
+                  ],
+                  1
+                )
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "div",
+              { staticClass: "form-group" },
+              [
+                _c("label", [_vm._v("Hiện trong Tranh sơn mài")]),
+                _vm._v(" "),
+                _c(
+                  "vs-select",
+                  {
+                    model: {
+                      value: _vm.value.shop_visible,
+                      callback: function($$v) {
+                        _vm.$set(_vm.value, "shop_visible", $$v)
+                      },
+                      expression: "value.shop_visible"
+                    }
+                  },
+                  [
+                    _c("vs-select-item", {
+                      attrs: { value: "1", text: "Hiện" }
+                    }),
+                    _vm._v(" "),
+                    _c("vs-select-item", {
+                      attrs: { value: "0", text: "Không" }
                     })
                   ],
                   1
@@ -344089,6 +344204,7 @@ var render = function() {
                   _vm._v(" "),
                   _c("vs-input", {
                     staticClass: "w-100",
+                    attrs: { disabled: _vm.nameLocked },
                     model: {
                       value: _vm.objData.name[0].content,
                       callback: function($$v) {
@@ -344097,6 +344213,14 @@ var render = function() {
                       expression: "objData.name[0].content"
                     }
                   }),
+                  _vm._v(" "),
+                  _vm.nameLocked
+                    ? _c("p", { staticClass: "text-muted mb-0" }, [
+                        _vm._v(
+                          "Tên danh mục Tranh sơn mài đã được khóa để giữ nguyên đường dẫn trên website."
+                        )
+                      ])
+                    : _vm._e(),
                   _vm._v(" "),
                   _c(
                     "button",
@@ -344130,6 +344254,7 @@ var render = function() {
                                   _vm._v(" "),
                                   _c("vs-input", {
                                     staticClass: "w-100",
+                                    attrs: { disabled: _vm.nameLocked },
                                     model: {
                                       value: _vm.objData.name[index].content,
                                       callback: function($$v) {
@@ -344543,19 +344668,21 @@ var render = function() {
                                       1
                                     ),
                                     _vm._v(" "),
-                                    _c("vs-button", {
-                                      attrs: {
-                                        "vs-type": "gradient",
-                                        size: "lagre",
-                                        color: "red",
-                                        icon: "delete_forever"
-                                      },
-                                      on: {
-                                        click: function($event) {
-                                          return _vm.confirmDestroy(tr.id)
-                                        }
-                                      }
-                                    })
+                                    !_vm.isLocked(tr)
+                                      ? _c("vs-button", {
+                                          attrs: {
+                                            "vs-type": "gradient",
+                                            size: "lagre",
+                                            color: "red",
+                                            icon: "delete_forever"
+                                          },
+                                          on: {
+                                            click: function($event) {
+                                              return _vm.confirmDestroy(tr.id)
+                                            }
+                                          }
+                                        })
+                                      : _vm._e()
                                   ],
                                   1
                                 )
@@ -352819,7 +352946,9 @@ var render = function() {
                                       },
                                       on: {
                                         click: function($event) {
-                                          return _vm.confirmDestroy(_vm.tr.id)
+                                          return _vm.confirmDestroy(
+                                            item.info.languageKey
+                                          )
                                         }
                                       }
                                     })
@@ -373811,41 +373940,25 @@ var render = function() {
                                   _vm._v(_vm._s(_vm.langLabel(tr.name)))
                                 ]),
                                 _vm._v(" "),
-                                tr.cate != null
-                                  ? _c("vs-td", { attrs: { data: tr.id } }, [
-                                      _vm._v(
-                                        "\n                    " +
-                                          _vm._s(_vm.langLabel(tr.cate)) +
-                                          "\n                  "
-                                      )
-                                    ])
-                                  : _vm._e(),
+                                _c("vs-td", [
+                                  _vm._v(
+                                    _vm._s(
+                                      tr.cate
+                                        ? _vm.langLabel(tr.cate)
+                                        : "--Trống--"
+                                    )
+                                  )
+                                ]),
                                 _vm._v(" "),
-                                tr.cate == null
-                                  ? _c("vs-td", { attrs: { data: tr.id } }, [
-                                      _vm._v(
-                                        "\n                    --Trống--\n                  "
-                                      )
-                                    ])
-                                  : _vm._e(),
-                                _vm._v(" "),
-                                tr.type != null
-                                  ? _c("vs-td", { attrs: { data: tr.id } }, [
-                                      _vm._v(
-                                        "\n                    " +
-                                          _vm._s(_vm.langLabel(tr.type)) +
-                                          "\n                  "
-                                      )
-                                    ])
-                                  : _vm._e(),
-                                _vm._v(" "),
-                                tr.type == null
-                                  ? _c("vs-td", { attrs: { data: tr.id } }, [
-                                      _vm._v(
-                                        "\n                    --Trống--\n                  "
-                                      )
-                                    ])
-                                  : _vm._e(),
+                                _c("vs-td", [
+                                  _vm._v(
+                                    _vm._s(
+                                      tr.type
+                                        ? _vm.langLabel(tr.type)
+                                        : "--Trống--"
+                                    )
+                                  )
+                                ]),
                                 _vm._v(" "),
                                 _c(
                                   "vs-td",
@@ -378372,6 +378485,33 @@ var render = function() {
                       expression: "objData.art_hero"
                     }
                   })
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "div",
+                { staticClass: "form-group" },
+                [
+                  _c("label", [_vm._v("Tỷ giá USD (1 USD = bao nhiêu VND)")]),
+                  _vm._v(" "),
+                  _c("vs-input", {
+                    staticClass: "w-100",
+                    attrs: { type: "number", size: "default" },
+                    model: {
+                      value: _vm.objData.usd_rate,
+                      callback: function($$v) {
+                        _vm.$set(_vm.objData, "usd_rate", $$v)
+                      },
+                      expression: "objData.usd_rate"
+                    }
+                  }),
+                  _vm._v(" "),
+                  _c("p", { staticClass: "card-description" }, [
+                    _vm._v(
+                      "Giá sản phẩm, phí ship và học phí vẫn nhập bằng VND. Tiếng Anh trên website quy đổi theo tỷ giá này. PayOS vẫn thu VND."
+                    )
+                  ])
                 ],
                 1
               ),
@@ -436894,7 +437034,7 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
 /*!************************************************!*\
   !*** ./resources/js/store/language/actions.js ***!
   \************************************************/
-/*! exports provided: saveLanguage, listLanguage, detailLanguage, destroyLanguage, getListLanguageStatic, saveLanguageStatic, saveLanguageStaticByLang */
+/*! exports provided: saveLanguage, listLanguage, detailLanguage, destroyLanguage, getListLanguageStatic, saveLanguageStatic, saveLanguageStaticByLang, deleteLanguageStatic */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -436906,6 +437046,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "getListLanguageStatic", function() { return getListLanguageStatic; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "saveLanguageStatic", function() { return saveLanguageStatic; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "saveLanguageStaticByLang", function() { return saveLanguageStaticByLang; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "deleteLanguageStatic", function() { return deleteLanguageStatic; });
 /* harmony import */ var _core_plugins_http__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../core/plugins/http */ "./resources/js/core/plugins/http.js");
 
 var saveLanguage = function saveLanguage(context, opt) {
@@ -436975,6 +437116,16 @@ var saveLanguageStaticByLang = function saveLanguageStaticByLang(_ref6, opt) {
     _core_plugins_http__WEBPACK_IMPORTED_MODULE_0__["HTTP"].post('/api/language/saveLanguageStaticByLang', {
       "static": opt
     }).then(function (response) {
+      return resolve(response.data);
+    })["catch"](function (err) {
+      return reject(err);
+    });
+  });
+};
+var deleteLanguageStatic = function deleteLanguageStatic(_ref7, opt) {
+  var commit = _ref7.commit;
+  return new Promise(function (resolve, reject) {
+    _core_plugins_http__WEBPACK_IMPORTED_MODULE_0__["HTTP"].get('/api/language/deleteLanguageStatic/' + encodeURIComponent(opt)).then(function (response) {
       return resolve(response.data);
     })["catch"](function (err) {
       return reject(err);

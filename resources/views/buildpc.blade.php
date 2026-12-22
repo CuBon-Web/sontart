@@ -79,11 +79,11 @@ Xây dựng cấu hình PC thông minh, mô phỏng và báo giá cấu hình pc
                                        </a>
                                        @if ($item['price'] > 0)
                                           @if ($item['status_variant'] == 1)
-                                          <span class="special-price font-weight-bold" style="color: #1435c3; font-size: 20px;">{{get_price_variant($item['pro_id'])}}₫</span>
-                                          <del class="old-price"> {{number_format($item['price'])}}₫</del>
+                                          <span class="special-price font-weight-bold" style="color: #1435c3; font-size: 20px;">{{ formatMoney(get_price_variant($item['pro_id'])) }}</span>
+                                          <del class="old-price"> {{ formatMoney($item['price']) }}</del>
                                           @else 
-                                          <span class="special-price font-weight-bold" style="color: #1435c3; font-size: 20px;">{{number_format($item['discount'])}}₫</span>
-                                          <del class="old-price"> {{number_format($item['price'])}}₫</del>
+                                          <span class="special-price font-weight-bold" style="color: #1435c3; font-size: 20px;">{{ formatMoney($item['discount']) }}</span>
+                                          <del class="old-price"> {{ formatMoney($item['price']) }}</del>
                                           @endif
                                        @else
                                        <span
@@ -153,7 +153,7 @@ Xây dựng cấu hình PC thông minh, mô phỏng và báo giá cấu hình pc
                <div class=" cart__summary order-1 order-lg-2 col-md-4">
                   <div class="total d-flex align-items-center clearfix flex-wrap justify-content-end rounded p-3">
                      <dt class="text-uppercase font-weight-bold roun">Chi phí dự tính: </dt>
-                     <dd style="color: #1435c3; font-size: 25px;" class="build_pc_total font-weight-bold ml-auto mb-0">{{number_format($total)}}₫</dd>
+                     <dd style="color: #1435c3; font-size: 25px;" class="build_pc_total font-weight-bold ml-auto mb-0">{{ formatMoney($total) }}</dd>
                   </div>
                   <a onclick="shopNowBuildToCar()" style="background: #1435c3; color:white" class="btn btn-block btn-checkout rounded mb-3 text-uppercase font-weight-bold" href="javascript:;" role="button">Mua Ngay</a>
                   <hr>

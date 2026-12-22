@@ -47,6 +47,7 @@ class ArtistController extends Controller
     {
         $row = Artist::find($id);
         if ($row) {
+            $row->hideShopCategory();
             $row->delete();
         }
 

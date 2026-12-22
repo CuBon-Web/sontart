@@ -91,6 +91,28 @@ class LanguageController extends Controller
         ]);
     }
 
+    public function deleteLanguageStatic($key)
+    {
+        $key = urldecode($key);
+        $row = LanguageStatic::where('languageKey', $key)->first();
+        if (!$row) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Not found',
+            ], 404);
+        }
+
+        DB::transaction(function () use ($key) {
+            LanguageStaticByLang::where('languageStaticKey', $key)->delete();
+            LanguageStatic::where('languageKey', $key)->delete();
+        });
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Delete success',
+        ]);
+    }
+
     public function searchLanguageStatic()
     {
         $objLang = new Language();

@@ -7,9 +7,9 @@
            <div class="compage-image"><button class="js-remove-compare" title="Xóa"><span>x</span></button>	<a href="/iphone-12-pro-max-256gb-chinh-hang-vn-a" title="iPhone 12 Pro Max 256GB Chính Hãng (VN/A)">		<img src="//bizweb.dktcdn.net/thumb/large/100/415/483/products/iphone-12-pro-max-xanh-duong-new-600x600-600x600-d4f1f529-b76d-4a27-b5fb-671f597248f9.jpg" alt="iPhone 12 Pro Max 256GB Chính Hãng (VN/A)">	</a></div>
            <h5><a href="{{route('detailProduct',['id'=>$item['idpro']])}}" title="{{languageName($item['name'])}}">{{languageName($item['name'])}}</a></h5>
            <div class="group-price">
-               <span class="price"> {{$item['discount']>0 ? number_format($item['price']-($item['price']*($item['discount']/100))) : number_format($item['price'])}}₫</span>	
+               <span class="price"> {{$item['discount']>0 ? formatMoney($item['price']-($item['price']*($item['discount']/100))) : formatMoney($item['price'])}}</span>	
                @if ($item['discount']>0)
-               <s class="old-price">{{number_format($item['price'])}}₫</s>
+               <s class="old-price">{{ formatMoney($item['price']) }}</s>
                @endif
                
          </div>

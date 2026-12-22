@@ -5,7 +5,7 @@
   }
 
   function money(value) {
-    return (Number(value) || 0).toLocaleString('vi-VN') + '₫';
+    return window.formatMoney ? window.formatMoney(value) : ((Number(value) || 0).toLocaleString('vi-VN') + '₫');
   }
 
   function csrf() {
@@ -68,6 +68,8 @@
       if (shipNode) shipNode.textContent = money(ship);
       if (zoneNode) zoneNode.textContent = shippingZone();
       if (grand) grand.textContent = money(total);
+      var vndNote = document.getElementById('checkout-vnd-charge');
+      if (vndNote) vndNote.textContent = (vndNote.dataset.label || '') + (window.formatMoneyVnd ? window.formatMoneyVnd(total) : money(total));
       if (hidden) hidden.value = total;
       if (shipHidden) shipHidden.value = ship;
       if (!root.querySelector('.single-product')) window.location.href = root.dataset.cartUrl;
