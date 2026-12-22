@@ -179,7 +179,7 @@
          @if ($desc !== '' || $link !== '')
          <div class="hero-foot">
            @if ($desc !== '')
-           <p class="reveal" style="--d:1.05s">{{ $desc }}</p>
+           <p class="reveal" style="--d:1.05s">{!! $desc !!}</p>
            @endif
            @if ($link !== '')
            <a href="{{ $link }}" class="reveal hero-more" style="--d:1.2s">{{ getLanguage('uiLearnMore') }} <svg class="chevron chevron-right" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.25L6 6.25 11 1.25" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>

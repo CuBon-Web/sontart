@@ -55,14 +55,32 @@
         $aboutRawImg = optional($gioithieu)->image ?? '';
         $aboutImages = json_decode($aboutRawImg ?: '[]', true);
         if (!is_array($aboutImages)) { $aboutImages = []; }
-        $aboutPanelImg = $aboutImages[0] ?? '';
-        if ($aboutPanelImg === '' && $aboutRawImg !== '' && strpos(trim($aboutRawImg), '[') !== 0) {
-          $aboutPanelImg = $aboutRawImg;
+        if (!count($aboutImages) && $aboutRawImg !== '' && strpos(trim($aboutRawImg), '[') !== 0) {
+          $aboutImages = [$aboutRawImg];
         }
+        $aboutContentHtml = languageName(optional($gioithieu)->content ?? '');
+        if ($aboutContentHtml !== '' && preg_match_all('/<img[^>]+src=["\']([^"\']+)["\']/i', $aboutContentHtml, $aboutContentImgs)) {
+          $aboutImages = array_merge($aboutImages, $aboutContentImgs[1]);
+        }
+        $aboutImages = array_values(array_unique(array_filter(array_map(function ($img) {
+          return is_string($img) ? trim($img) : '';
+        }, $aboutImages))));
+        $aboutPanelAlt = languageName(optional($gioithieu)->title ?? 'Giới thiệu');
       @endphp
       <div class="about-panel wow soft-up" data-wow-delay=".3s">
-        @if ($aboutPanelImg)
-        <img src="{{ $aboutPanelImg }}" alt="{{ languageName(optional($gioithieu)->title ?? 'Giới thiệu') }}" loading="lazy" decoding="async">
+        @if (count($aboutImages))
+        <div class="swiper about-panel-swiper">
+          <div class="swiper-wrapper">
+            @foreach ($aboutImages as $aboutPanelImg)
+            <div class="swiper-slide">
+              <img src="{{ $aboutPanelImg }}" alt="{{ $aboutPanelAlt }}" loading="{{ $loop->first ? 'eager' : 'lazy' }}" decoding="async">
+            </div>
+            @endforeach
+          </div>
+          @if (count($aboutImages) > 1)
+          <div class="swiper-pagination"></div>
+          @endif
+        </div>
         @endif
       </div>
     </div>

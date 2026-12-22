@@ -1,5 +1,20 @@
 /* about.js: trang Về chúng tôi (jQuery + Swiper) */
 $(function () {
+  var panelEl = document.querySelector('.about-panel-swiper');
+  if (panelEl && typeof Swiper !== 'undefined' && panelEl.querySelector('.swiper-slide')) {
+    var panelCount = panelEl.querySelectorAll('.swiper-slide').length;
+    new Swiper(panelEl, {
+      slidesPerView: 1,
+      loop: panelCount > 1,
+      grabCursor: panelCount > 1,
+      autoplay: panelCount > 1 ? { delay: 4000, disableOnInteraction: false } : false,
+      pagination: panelCount > 1 ? {
+        el: panelEl.querySelector('.swiper-pagination'),
+        clickable: true,
+      } : false,
+    });
+  }
+
   // Gallery mục tiêu/tầm nhìn
   var galleryEl = document.querySelector('.mission-gallery-swiper');
   if (galleryEl && typeof Swiper !== 'undefined' && galleryEl.querySelector('.swiper-slide')) {
