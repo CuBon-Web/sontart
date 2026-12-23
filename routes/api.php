@@ -93,6 +93,7 @@ Route::group(['namespace'=>'Api','middleware'=>'auth:api'],function(){
 		Route::get('delete/{id}','ProductController@delete')->middleware('rbac.permission:product.delete');
 		Route::get('duplicate/{id}','ProductController@duplicate')->middleware('rbac.permission:product.create');
 		Route::get('listtags/{id}','ProductController@listTags')->middleware('rbac.permission:product.view');
+		Route::get('artists','ProductController@artists')->middleware('rbac.permission:product.view');
 		Route::get('list_variant_sku/{id}','ProductController@listVariantSku')->middleware('rbac.permission:product.view');
 		Route::group(['prefix'=>'category'], function(){
 			Route::post('add','CategoryController@add')->middleware('rbac.permission:product.create');
@@ -293,6 +294,12 @@ Route::group(['namespace'=>'Api','middleware'=>'auth:api'],function(){
 			Route::post('category/save','ArtDocumentCategoryController@save')->middleware('rbac.permission:artdata.create');
 			Route::post('category/list','ArtDocumentCategoryController@list')->middleware('rbac.permission:artdata.view');
 			Route::get('category/delete/{id}','ArtDocumentCategoryController@delete')->middleware('rbac.permission:artdata.delete');
+		});
+		Route::group(['prefix'=>'post'], function(){
+			Route::post('save','ArtistPostController@save')->middleware('rbac.permission:artdata.create');
+			Route::post('list','ArtistPostController@list')->middleware('rbac.permission:artdata.view');
+			Route::get('edit/{id}','ArtistPostController@edit')->middleware('rbac.permission:artdata.view');
+			Route::get('delete/{id}','ArtistPostController@delete')->middleware('rbac.permission:artdata.delete');
 		});
 	});
 	Route::group(['prefix'=>'page_content'], function(){

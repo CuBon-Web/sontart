@@ -8,6 +8,7 @@ use App\models\artist\ArtistCategory;
 use App\models\artist\ArtistType;
 use App\models\artist\ArtDocument;
 use App\models\artist\ArtDocumentCategory;
+use App\models\artist\ArtistPost;
 
 class ArtDataController extends Controller
 {
@@ -96,12 +97,42 @@ class ArtDataController extends Controller
             ->limit(3)
             ->get();
 
+        $posts = ArtistPost::where('artist_id', $artist->id)
+            ->where('status', 1)
+            ->orderBy('sort')
+            ->orderBy('id', 'DESC')
+            ->get();
+
         return view('art.detail', [
             'artist' => $artist,
             'works' => $artist->profileWorks(),
             'exhibitions' => json_decode($artist->exhibitions ?: '[]', true) ?: [],
             'awards' => json_decode($artist->awards ?: '[]', true) ?: [],
             'related' => $related,
+            'posts' => $posts,
+        ]);
+    }
+
+    public function post($slug)
+    {
+        $post = ArtistPost::with(['artist' => function ($q) {
+            $q->with(['cate', 'typeCate']);
+        }])->where(['slug' => $slug, 'status' => 1])->first();
+        if (!$post || !$post->artist || (int) $post->artist->status !== 1) {
+            abort(404);
+        }
+        $more = ArtistPost::where('artist_id', $post->artist_id)
+            ->where('status', 1)
+            ->where('id', '!=', $post->id)
+            ->orderBy('sort')
+            ->orderBy('id', 'DESC')
+            ->limit(4)
+            ->get();
+
+        return view('art.post', [
+            'post' => $post,
+            'artist' => $post->artist,
+            'more' => $more,
         ]);
     }
 }

@@ -191,6 +191,24 @@ let _routers = [
                 meta: { requiresAuth: true }
             },
             {
+                name: 'listArtistPosts',
+                path: '/artist/posts',
+                component: _import('artists/posts/list'),
+                meta: { requiresAuth: true }
+            },
+            {
+                name: 'addArtistPost',
+                path: '/artist/post/add',
+                component: _import('artists/posts/add'),
+                meta: { requiresAuth: true }
+            },
+            {
+                name: 'editArtistPost',
+                path: '/artist/post/edit/:id',
+                component: _import('artists/posts/edit'),
+                meta: { requiresAuth: true }
+            },
+            {
                 name: 'addArtist',
                 path: '/artist/add',
                 component: _import('artists/add'),

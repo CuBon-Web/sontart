@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Artist;
 
 use App\Http\Controllers\Controller;
 use App\models\artist\Artist;
+use App\models\artist\ArtistPost;
 use Illuminate\Http\Request;
 
 class ArtistController extends Controller
@@ -48,6 +49,7 @@ class ArtistController extends Controller
         $row = Artist::find($id);
         if ($row) {
             $row->hideShopCategory();
+            ArtistPost::where('artist_id', $row->id)->delete();
             $row->delete();
         }
 

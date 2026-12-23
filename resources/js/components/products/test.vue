@@ -59,7 +59,7 @@
                   v-model="objData.price"
                 />
               </div>
-              <div class="form-group col-6" v-if="objData.status_variant == false">
+              <div class="form-group col-6" v-if="variantstatus == false">
                 <label>Giá bán ra</label>
                 <vs-input
                   type="number"
@@ -239,7 +239,7 @@
                         class="selectExample w-100"
                         v-model="objData.category"
                         placeholder="Danh mục"
-                        @change="findCategoryType()"
+                        @change="findCategoryType(true)"
                       >
                       <vs-select-item
                           value="0"
@@ -267,6 +267,57 @@
                           :text="langLabel(item.name)"
                           v-for="(item, index) in type_cate"
                           :key="'v' + index"
+                        />
+                      </vs-select>
+                    </div>
+                    <div>
+                      <label class="compact-label">Danh mục cấp 2</label>
+                      <vs-select
+                        class="selectExample w-100"
+                        v-model="objData.type_two"
+                        placeholder="Cấp 2"
+                        :disabled="type_two.length == 0"
+                        @change="findCategoryTypeThree(true)"
+                      >
+                        <vs-select-item value="0" text="Không chọn" />
+                        <vs-select-item
+                          :value="item.id"
+                          :text="langLabel(item.name)"
+                          v-for="(item, index) in type_two"
+                          :key="'t2' + index"
+                        />
+                      </vs-select>
+                    </div>
+                    <div>
+                      <label class="compact-label">Danh mục cấp 3</label>
+                      <vs-select
+                        class="selectExample w-100"
+                        v-model="objData.type_three"
+                        placeholder="Cấp 3"
+                        :disabled="type_three.length == 0"
+                      >
+                        <vs-select-item value="0" text="Không chọn" />
+                        <vs-select-item
+                          :value="item.id"
+                          :text="langLabel(item.name)"
+                          v-for="(item, index) in type_three"
+                          :key="'t3' + index"
+                        />
+                      </vs-select>
+                    </div>
+                    <div>
+                      <label class="compact-label">Họa sĩ</label>
+                      <vs-select
+                        class="selectExample w-100"
+                        v-model="objData.artist_id"
+                        placeholder="Chọn họa sĩ"
+                      >
+                        <vs-select-item :value="0" text="Không chọn" />
+                        <vs-select-item
+                          :value="item.id"
+                          :text="item.name"
+                          v-for="item in artists"
+                          :key="'artist-' + item.id"
                         />
                       </vs-select>
                     </div>
@@ -430,7 +481,7 @@
         <div class="col-12">
           <div class="saveButton">
             <vs-button color="primary" @click="saveProducts"
-              >Thêm mới</vs-button
+              >Cập nhật</vs-button
             >
           </div>
         </div>
@@ -458,6 +509,7 @@ export default {
         avatar: "delete-sign--v2.png",
       },
       type_cate: [],
+      artists: [],
       tags: [],
       useGlobalTags: true,
       tagEditor: {
@@ -471,6 +523,8 @@ export default {
         roleid:[]
       },
       type_two:[],
+      type_three:[],
+      categoryHydrating: false,
       showLang: {
         title: false,
         name: false,
@@ -586,6 +640,8 @@ export default {
         discountStatus:0,
         type_cate: 0,
         type_two:0,
+        type_three:0,
+        artist_id: 0,
         origin: "",
         thickness: "",
         hang_muc: "",
@@ -660,8 +716,10 @@ export default {
       "listLanguage",
       "findTypeCate",
       "findTypeCateTwo",
+      "findTypeCateThree",
       "listCateService",
       "findTags",
+      "listProductArtists",
       "getSetting",
       "saveTagCate",
       "saveTag",
@@ -1291,7 +1349,7 @@ export default {
           .then((response) => {
             this.loadings(false);
             this.$router.push({ name: "listProduct" });
-            this.$success("Thêm sản phẩm thành công");
+            this.$success("Sửa sản phẩm thành công");
             this.$route.push({ name: "listProduct" });
           })
           .catch((error) => {
@@ -1306,15 +1364,88 @@ export default {
       }
     },
     
-    findCategoryType() {
+    findCategoryType(reset) {
+      if (this.categoryHydrating) return;
+      if (reset) {
+        this.objData.type_cate = 0;
+        this.objData.type_two = 0;
+        this.objData.type_three = 0;
+        this.type_two = [];
+        this.type_three = [];
+      }
       this.findTypeCate(this.objData.category).then((response) => {
-        this.type_cate = response.data;
+        this.type_cate = response.data || [];
       });
       this.refreshTagsByCategory();
     },
     findCategoryTypeTwo() {
+      if (this.categoryHydrating) return;
+      this.objData.type_two = 0;
+      this.objData.type_three = 0;
+      this.type_three = [];
       this.findTypeCateTwo(this.objData.type_cate).then((response) => {
-        this.type_two = response.data;
+        this.type_two = response.data || [];
+      });
+    },
+    findCategoryTypeThree(reset) {
+      if (this.categoryHydrating) return;
+      if (reset) this.objData.type_three = 0;
+      if (!this.objData.type_two) {
+        this.type_three = [];
+        return;
+      }
+      this.findTypeCateThree(this.objData.type_two).then((response) => {
+        this.type_three = response.data || [];
+      });
+    },
+    loadCategoryChain() {
+      const jobs = [];
+      if (this.objData.category) {
+        jobs.push(this.findTypeCate(this.objData.category).then((response) => {
+          this.type_cate = response.data || [];
+        }));
+      } else {
+        this.type_cate = [];
+      }
+      if (this.objData.type_cate) {
+        jobs.push(this.findTypeCateTwo(this.objData.type_cate).then((response) => {
+          this.type_two = response.data || [];
+        }));
+      } else {
+        this.type_two = [];
+      }
+      if (this.objData.type_two) {
+        jobs.push(this.findTypeCateThree(this.objData.type_two).then((response) => {
+          this.type_three = response.data || [];
+        }));
+      } else {
+        this.type_three = [];
+      }
+      return Promise.all(jobs).then(() => {
+        const typeIds = (this.type_cate || []).map((item) => Number(item.id));
+        if (this.objData.type_cate && typeIds.indexOf(Number(this.objData.type_cate)) === -1) {
+          this.objData.type_cate = 0;
+          this.objData.type_two = 0;
+          this.objData.type_three = 0;
+          this.type_two = [];
+          this.type_three = [];
+          return;
+        }
+        const typeTwoIds = (this.type_two || []).map((item) => Number(item.id));
+        if (this.objData.type_two && typeTwoIds.indexOf(Number(this.objData.type_two)) === -1) {
+          this.objData.type_two = 0;
+          this.objData.type_three = 0;
+          this.type_three = [];
+          return;
+        }
+        const typeThreeIds = (this.type_three || []).map((item) => Number(item.id));
+        if (this.objData.type_three && typeThreeIds.indexOf(Number(this.objData.type_three)) === -1) {
+          this.objData.type_three = 0;
+        }
+      }).finally(() => {
+        this.$nextTick(() => {
+          this.categoryHydrating = false;
+        });
       });
     },
     remoteAr(index,key) {
@@ -1399,6 +1530,7 @@ export default {
     },
     editById() {
       this.loadings(true);
+      this.categoryHydrating = true;
       Promise.all([
         this.editId({ id: this.$route.params.id }),
         this.listVariantSku({ id: this.$route.params.id })
@@ -1406,6 +1538,11 @@ export default {
         .then(([productResponse, skuResponse]) => {
           this.loadings(false);
           this.objData = productResponse.data;
+          this.objData.category = Number(productResponse.data.category || 0);
+          this.objData.type_cate = Number(productResponse.data.type_cate || 0);
+          this.objData.type_two = Number(productResponse.data.type_two || 0);
+          this.objData.type_three = Number(productResponse.data.type_three || 0);
+          this.objData.artist_id = productResponse.data.artist_id ? Number(productResponse.data.artist_id) : 0;
           this.applyProductName(productResponse.data.name);
           this.objData.images = JSON.parse(productResponse.data.images);
           this.objData.preserve = JSON.parse(productResponse.data.preserve);
@@ -1431,11 +1568,13 @@ export default {
             this.seoData.focusKeyword = productResponse.data.focus_keyword || "";
             this.seoData.slug = productResponse.data.slug || this.slugifySeo(this.objData.name || "");
           });
+          this.loadCategoryChain();
           this.refreshTagsByCategory();
           this.initializeVariantStateFromProduct();
         })
         .catch(() => {
           this.loadings(false);
+          this.categoryHydrating = false;
           console.log(12);
         });
     },
@@ -1448,6 +1587,9 @@ export default {
     this.listCate().then((response) => {
       this.loadings(false);
       this.cate = response.data;
+    });
+    this.listProductArtists().then((response) => {
+      this.artists = response.data || [];
     });
      this.listCateService().then((response) => {
       this.loadings(false);

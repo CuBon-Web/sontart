@@ -129,6 +129,7 @@ Route::group(['namespace'=>'Client','middleware' => ['checkLanguage']], function
     Route::get('du-lieu-nghe-thuat/tai-lieu/danh-muc/{slug}.html', 'ArtDataController@documents')->name('artDocumentCategory');
     Route::get('du-lieu-nghe-thuat/tai-lieu/{slug}.html', 'ArtDataController@document')->name('artDocument');
     Route::get('du-lieu-nghe-thuat/tai-lieu/{slug}/tai-ve', 'ArtDataController@download')->name('artDocumentDownload')->middleware('CheckAuthClient');
+    Route::get('du-lieu-nghe-thuat/bai-viet/{slug}.html', 'ArtDataController@post')->name('artArtistPost');
     Route::get('du-lieu-nghe-thuat/{slug}.html', 'ArtDataController@detail')->name('artDataDetail');
     Route::get('su-kien.html', 'EventController@index')->name('eventIndex');
     Route::get('su-kien/danh-sach.html', 'EventController@list')->name('eventList');

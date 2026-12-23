@@ -245,7 +245,7 @@
                         class="selectExample w-100"
                         v-model="objData.category"
                         placeholder="Danh mục"
-                        @change="findCategoryType()"
+                        @change="findCategoryType(true)"
                       >
                       <vs-select-item
                           value="0"
@@ -308,6 +308,22 @@
                           :text="langLabel(item.name)"
                           v-for="(item, index) in type_three"
                           :key="'t3' + index"
+                        />
+                      </vs-select>
+                    </div>
+                    <div>
+                      <label class="compact-label">Họa sĩ</label>
+                      <vs-select
+                        class="selectExample w-100"
+                        v-model="objData.artist_id"
+                        placeholder="Chọn họa sĩ"
+                      >
+                        <vs-select-item :value="0" text="Không chọn" />
+                        <vs-select-item
+                          :value="item.id"
+                          :text="item.name"
+                          v-for="item in artists"
+                          :key="'artist-' + item.id"
                         />
                       </vs-select>
                     </div>
@@ -499,6 +515,7 @@ export default {
         avatar: "delete-sign--v2.png",
       },
       type_cate: [],
+      artists: [],
       tags: [],
       useGlobalTags: true,
       tagEditor: {
@@ -629,6 +646,7 @@ export default {
         type_cate: 0,
         type_two:0,
         type_three:0,
+        artist_id: 0,
         species:[
           {
             detail: ""
@@ -711,6 +729,7 @@ export default {
       "findTypeCateThree",
       "listCateService",
       "findTags",
+      "listProductArtists",
       "getSetting",
       "saveTagCate",
       "saveTag",
@@ -1308,9 +1327,16 @@ export default {
       }
     },
     
-    findCategoryType() {
+    findCategoryType(reset) {
+      if (reset) {
+        this.objData.type_cate = 0;
+        this.objData.type_two = 0;
+        this.objData.type_three = 0;
+        this.type_two = [];
+        this.type_three = [];
+      }
       this.findTypeCate(this.objData.category).then((response) => {
-        this.type_cate = response.data;
+        this.type_cate = response.data || [];
       });
       this.refreshTagsByCategory();
     },
@@ -1422,6 +1448,9 @@ export default {
     this.listCate().then((response) => {
       this.loadings(false);
       this.cate = response.data;
+    });
+    this.listProductArtists().then((response) => {
+      this.artists = response.data || [];
     });
      this.listCateService().then((response) => {
       this.loadings(false);

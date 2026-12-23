@@ -158,6 +158,13 @@
     </section>
     @endif
 
+    @if (isset($posts) && count($posts))
+    <section class="ad-section ad-posts">
+      <h2>{{ getLanguage('uiArtistPosts') }}</h2>
+      @include('art.partials.posts')
+    </section>
+    @endif
+
     @if ($related->count())
     <section class="ad-section">
       <h2>{{ getLanguage('uiSameCategory') }}</h2>

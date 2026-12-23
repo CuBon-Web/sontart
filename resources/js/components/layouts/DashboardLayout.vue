@@ -265,6 +265,10 @@ export default {
               path: "/artists",
             },
             {
+              name: "Bài viết của nghệ sĩ",
+              path: "/artist/posts",
+            },
+            {
               name: "Danh mục",
               path: "/artist/category",
             },

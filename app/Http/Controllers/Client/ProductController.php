@@ -373,7 +373,7 @@ class ProductController extends Controller
             'cate' => function ($query) {
                 $query->where('status',1)->limit(5)->select('id','name','avatar','slug'); 
             },
-        ])->where('slug', $id)->first(['id','name','images','type_cate','type_two','category','sku','discount','price','content','size','description','slug','preserve','status_variant','created_at','species','variant','cate_slug','type_slug','qty','preserve','seo_title','meta_description','focus_keyword','status']);
+        ])->where('slug', $id)->first(['id','name','images','type_cate','artist_id','type_two','category','sku','discount','price','content','size','description','slug','preserve','status_variant','created_at','species','variant','cate_slug','type_slug','qty','preserve','seo_title','meta_description','focus_keyword','status']);
 
         if (!$data['product'] || !$this->productIsPublic($data['product'])) {
             abort(404);
@@ -394,18 +394,12 @@ class ProductController extends Controller
 
     private function productArtist($product)
     {
-        if (empty($product->type_cate)) {
+        if (empty($product->artist_id)) {
             return null;
         }
 
-        $type = TypeProduct::where('id', $product->type_cate)->first(['id', 'artist_id']);
-        if (!$type || empty($type->artist_id)) {
-            return null;
-        }
-
-        return Artist::where('id', $type->artist_id)
-            ->where('status', 1)
-            ->first(['id', 'name', 'slug']);
+        return Artist::where('id', $product->artist_id)
+            ->first(['id', 'name', 'slug', 'status']);
     }
 
     private function productIsPublic($product)
@@ -447,6 +441,11 @@ class ProductController extends Controller
             'works' => $artist->profileWorks(),
             'exhibitions' => json_decode($artist->exhibitions ?: '[]', true) ?: [],
             'awards' => json_decode($artist->awards ?: '[]', true) ?: [],
+            'posts' => \App\models\artist\ArtistPost::where('artist_id', $artist->id)
+                ->where('status', 1)
+                ->orderBy('sort')
+                ->orderBy('id', 'DESC')
+                ->get(),
         ]);
     }
     public function autosearchcomplete(Request $request)

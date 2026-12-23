@@ -12,6 +12,7 @@ use App\models\ServiceCate;
 use App\models\PageContent;
 use App\models\artist\ArtDocument;
 use App\models\artist\Artist;
+use App\models\artist\ArtistPost;
 use App\models\collection\Collection;
 use App\models\course\Course;
 use App\models\event\Event;
@@ -309,6 +310,7 @@ class SitemapController extends Controller
         }
         $pairs = [
             [Artist::class, 'artDataDetail'],
+            [ArtistPost::class, 'artArtistPost'],
             [ArtDocument::class, 'artDocument'],
             [Collection::class, 'collectionDetail'],
             [Course::class, 'courseDetail'],

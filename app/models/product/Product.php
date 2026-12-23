@@ -10,6 +10,7 @@ use App\models\product\Category;
 use App\models\product\TypeProduct;
 use  App\models\product\TypeProductTwo;
 use App\models\product\TypeProductThree;
+use App\models\artist\Artist;
 use App\models\VariantSkuValue;
 use DB;
 class Product extends Model
@@ -83,6 +84,7 @@ class Product extends Model
                     $query->type_three_slug = $typethree ? $typethree->slug : '';
                     $query->ingredient = $request->ingredient;
                     $query->type_cate = $request->type_cate;
+                    $query->artist_id = $this->selectedArtistId($request->artist_id);
                     $query->qty = $request->qty;
                     // $query->species = json_encode($request->species);
                     $query->origin = $request->origin;
@@ -135,6 +137,7 @@ class Product extends Model
                 $query->type_three_slug = $typethree ? $typethree->slug : '';
                 $query->ingredient = $request->ingredient;
                 $query->type_cate = $request->type_cate;
+                $query->artist_id = $this->selectedArtistId($request->artist_id);
                 $query->species = json_encode($request->species, $jsonFlags);
                 $query->origin = $request->origin;
                 $query->thickness = $request->thickness;
@@ -165,6 +168,17 @@ class Product extends Model
         }
         return $query;
     }
+
+    private function selectedArtistId($artistId)
+    {
+        $artistId = (int) $artistId;
+        if ($artistId < 1) {
+            return null;
+        }
+
+        return Artist::where('id', $artistId)->exists() ? $artistId : null;
+    }
+
     public function createClient($request)
     {
         $images = $request->file('images');

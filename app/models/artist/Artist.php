@@ -21,6 +21,11 @@ class Artist extends Model
         return $this->hasOne(ArtistType::class, 'slug', 'type_cate');
     }
 
+    public function posts()
+    {
+        return $this->hasMany(ArtistPost::class, 'artist_id');
+    }
+
     public function saveArtist($request)
     {
         $row = $request->id ? Artist::find($request->id) : null;

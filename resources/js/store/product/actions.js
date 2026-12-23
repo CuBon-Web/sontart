@@ -68,6 +68,16 @@ export const bulkDuplicateProducts = ({commit},opt) => {
     });
 };
 
+export const listProductArtists = ({commit}) => {
+    return new Promise((resolve, reject) => {
+        HTTP.get('/api/product/artists').then(response => {
+            return resolve(response.data);
+        }).catch(error => {
+            return reject(error);
+        })
+    });
+};
+
 export const editId = ({commit},opt) => {
     return new Promise((resolve, reject) => {
         HTTP.get('/api/product/edit/'+ opt.id).then(response => {

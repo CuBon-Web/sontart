@@ -251,6 +251,22 @@
                 </vs-select>
               </div>
               <div class="form-group">
+                <label>Họa sĩ</label>
+                <vs-select
+                  class="selectExample"
+                  v-model="objData.artist_id"
+                  placeholder="Chọn họa sĩ"
+                >
+                  <vs-select-item :value="0" text="Không chọn" />
+                  <vs-select-item
+                    :value="item.id"
+                    :text="item.name"
+                    v-for="item in artists"
+                    :key="'artist-' + item.id"
+                  />
+                </vs-select>
+              </div>
+              <div class="form-group">
                 <label>Thẻ tags cho sản phẩm</label>
                 <vs-select
                     multiple
@@ -432,6 +448,7 @@ export default {
         type_cate: 0,
         type_two:0,
         type_three:0,
+        artist_id: 0,
         origin: "",
         thickness: "",
         hang_muc: "",
@@ -450,6 +467,7 @@ export default {
       type_cate: [],
       type_two:[],
       type_three:[],
+      artists: [],
       
       
     };
@@ -493,7 +511,7 @@ export default {
     }
   },
   methods: {
-    ...mapActions(["editId", "saveProduct", "listCate","listLanguage", "loadings","findTypeCate","findTypeCateTwo","findTypeCateThree","findTags","listVariantSku"]),
+    ...mapActions(["editId", "saveProduct", "listCate","listLanguage", "loadings","findTypeCate","findTypeCateTwo","findTypeCateThree","findTags","listVariantSku","listProductArtists"]),
     showSettingLang(value){
       if(value == "title"){
         this.showLang.title = !this.showLang.title
@@ -573,6 +591,7 @@ export default {
         this.loadings(false);
           this.withSyncPause(() => {
             this.objData = response.data;
+            this.objData.artist_id = response.data.artist_id ? Number(response.data.artist_id) : 0;
             this.objData.images = JSON.parse(response.data.images);
             this.objData.content = JSON.parse(response.data.content);
             this.objData.description = JSON.parse(response.data.description);
@@ -733,6 +752,9 @@ export default {
     this.editById();
     this.listCate().then(response => {
       this.cate = response.data;
+    });
+    this.listProductArtists().then(response => {
+      this.artists = response.data || [];
     });
     this.listLang();
     this.listVariantSkuValue();

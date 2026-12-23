@@ -120,8 +120,8 @@
         : route('allProduct');
     $cateName = $product->cate ? languageName($product->cate->name) : '';
     $artistName = !empty($artist) ? languageName($artist->name) : '';
-    $artistUrl = ($artistName !== '' && !empty($product->cate_slug) && !empty($product->type_slug))
-        ? route('allListType', ['danhmuc' => $product->cate_slug, 'loaidanhmuc' => $product->type_slug])
+    $artistUrl = ($artistName !== '' && (int) $artist->status === 1 && !empty($artist->slug))
+        ? route('artDataDetail', ['slug' => $artist->slug])
         : '';
 
     $technicalSpecs = [];
@@ -212,9 +212,9 @@
                @if ($artistName !== '')
                <p class="product-detail-summary__artist">
                   @if ($artistUrl !== '')
-                  <a href="{{ $artistUrl }}">Họa sĩ: {{ $artistName }}</a>
+                  <a href="{{ $artistUrl }}">Họa sĩ: {{ $artistName }}</a>
                   @else
-                  {{ $artistName }}
+                  Họa sĩ: {{ $artistName }}
                   @endif
                </p>
                @endif

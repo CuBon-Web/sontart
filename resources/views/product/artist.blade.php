@@ -127,6 +127,13 @@
       </section>
       @endif
     </div>
+
+    @if (isset($posts) && count($posts))
+    <section class="ad-section ad-posts">
+      <h2>{{ getLanguage('uiArtistPosts') }}</h2>
+      @include('art.partials.posts')
+    </section>
+    @endif
   </article>
 @endsection
 @section('js')

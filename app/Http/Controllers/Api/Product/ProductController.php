@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\Product;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\models\product\Product;
+use App\models\artist\Artist;
 use App\models\tag\TagCate;
 use App\models\website\Setting;
 use App\models\VariantSkuValue;
@@ -12,6 +13,25 @@ use DB;
 
 class ProductController extends Controller
 {
+    public function artists()
+    {
+        $data = Artist::orderBy('id', 'DESC')
+            ->get(['id', 'name'])
+            ->map(function ($artist) {
+                return [
+                    'id' => $artist->id,
+                    'name' => languageName($artist->name),
+                ];
+            })
+            ->sortBy('name', SORT_NATURAL | SORT_FLAG_CASE)
+            ->values();
+
+        return response()->json([
+            'data' => $data,
+            'message' => 'success',
+        ]);
+    }
+
     public function listVariantSku($id)
     {
         $data = VariantSkuValue::where('product_id',$id)->get();

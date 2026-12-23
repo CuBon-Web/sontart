@@ -28,3 +28,8 @@ export const uploadArtDocument = ({commit}, opt) => wrap('post', '/api/art-data/
 export const listArtDocumentCategory = ({commit}, opt) => wrap('post', '/api/art-data/document/category/list', opt);
 export const saveArtDocumentCategory = ({commit}, opt) => wrap('post', '/api/art-data/document/category/save', opt);
 export const deleteArtDocumentCategory = ({commit}, opt) => wrap('get', '/api/art-data/document/category/delete/' + opt.id);
+
+export const listArtistPosts = ({commit}, opt) => wrap('post', '/api/art-data/post/list', opt);
+export const saveArtistPost = ({commit}, opt) => wrap('post', '/api/art-data/post/save', opt);
+export const detailArtistPost = ({commit}, opt) => wrap('get', '/api/art-data/post/edit/' + opt.id);
+export const deleteArtistPost = ({commit}, opt) => wrap('get', '/api/art-data/post/delete/' + opt.id);
