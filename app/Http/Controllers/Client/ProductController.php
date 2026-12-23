@@ -381,6 +381,7 @@ class ProductController extends Controller
         $variantData = $this->prepareProductVariants($data['product']);
         $data = array_merge($data, $variantData);
         $data['canPurchase'] = (int) $data['product']->status === 1;
+        $data['artist'] = $this->productArtist($data['product']);
         $data['productlq'] = Product::where('category',$data['product']->category)
             ->where('status', 1)
             ->where('id', '!=', $data['product']->id)
@@ -389,6 +390,22 @@ class ProductController extends Controller
             ->get(['id','category','name','status_variant','discount','price','images','slug','cate_slug','type_slug','description']);
 
         return view('product.detail',$data);
+    }
+
+    private function productArtist($product)
+    {
+        if (empty($product->type_cate)) {
+            return null;
+        }
+
+        $type = TypeProduct::where('id', $product->type_cate)->first(['id', 'artist_id']);
+        if (!$type || empty($type->artist_id)) {
+            return null;
+        }
+
+        return Artist::where('id', $type->artist_id)
+            ->where('status', 1)
+            ->first(['id', 'name', 'slug']);
     }
 
     private function productIsPublic($product)

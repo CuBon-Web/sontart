@@ -38,7 +38,7 @@
     <nav class="about-tabs" aria-label="Nội dung trang">
       <ul class="about-grid">
         <li class="wow soft-up" data-wow-delay=".05s"><a href="#tam-nhin">{{ getLanguage('uiAboutVision') }}</a></li>
-        <li class="wow soft-up" data-wow-delay=".1s"><a href="#su-menh">{{ getLanguage('uiAboutPurpose') }}</a></li>
+        <li class="wow soft-up" data-wow-delay=".1s"><a href="#su-menh">{{ getLanguage('uiAboutMission') }}</a></li>
         <li class="wow soft-up" data-wow-delay=".15s"><a href="#muc-tieu">{{ getLanguage('uiAboutGoal') }}</a></li>
         <li class="wow soft-up" data-wow-delay=".2s"><a href="#cong-viec">{{ getLanguage('uiAboutWork') }}</a></li>
         <li class="wow soft-up" data-wow-delay=".25s"><a href="#muc-2">{{ getLanguage('uiAboutFounder') }}</a></li>

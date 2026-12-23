@@ -71,7 +71,7 @@
 @section('css')
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 <link href="{{ asset('frontend/css/shop-list.css') }}" rel="stylesheet" type="text/css" />
-<link href="{{ asset('frontend/css/product-detail.css') }}" rel="stylesheet" type="text/css" />
+<link href="{{ asset('frontend/css/product-detail.css') }}?v={{ filemtime(public_path('frontend/css/product-detail.css')) }}" rel="stylesheet" type="text/css" />
 @endsection
 @section('js')
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
@@ -119,6 +119,10 @@
         ? route('allListProCate', ['danhmuc' => $product->cate_slug])
         : route('allProduct');
     $cateName = $product->cate ? languageName($product->cate->name) : '';
+    $artistName = !empty($artist) ? languageName($artist->name) : '';
+    $artistUrl = ($artistName !== '' && !empty($product->cate_slug) && !empty($product->type_slug))
+        ? route('allListType', ['danhmuc' => $product->cate_slug, 'loaidanhmuc' => $product->type_slug])
+        : '';
 
     $technicalSpecs = [];
     if (!empty($product->size)) {
@@ -205,6 +209,15 @@
 
             <div class="col-lg-6 product-detail-summary">
                <h1 class="product-detail-summary__title">{{ $productTitle }}</h1>
+               @if ($artistName !== '')
+               <p class="product-detail-summary__artist">
+                  @if ($artistUrl !== '')
+                  <a href="{{ $artistUrl }}">Họa sĩ: {{ $artistName }}</a>
+                  @else
+                  {{ $artistName }}
+                  @endif
+               </p>
+               @endif
 
                <div class="product-detail-summary__price">
                   <span class="product-detail-summary__price-current" id="pd-price-current">{{ $priceLabel }}</span>
