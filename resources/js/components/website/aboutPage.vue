@@ -21,7 +21,7 @@
                 </div>
               </div>
             </div>
-            <div class="row">
+            <!-- <div class="row">
               <div class="col-md-6">
                 <div class="form-group">
                   <label>Ảnh chip 1</label>
@@ -34,7 +34,7 @@
                   <image-upload type="avatar" v-model="form.chip2_image" :title="'about-chip-2'"></image-upload>
                 </div>
               </div>
-            </div>
+            </div> -->
 
             <div class="row">
               <div class="col-md-4">

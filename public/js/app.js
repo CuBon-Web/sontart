@@ -376164,52 +376164,6 @@ var render = function() {
               ),
               _vm._v(" "),
               _c("div", { staticClass: "row" }, [
-                _c("div", { staticClass: "col-md-6" }, [
-                  _c(
-                    "div",
-                    { staticClass: "form-group" },
-                    [
-                      _c("label", [_vm._v("Ảnh chip 1")]),
-                      _vm._v(" "),
-                      _c("image-upload", {
-                        attrs: { type: "avatar", title: "about-chip-1" },
-                        model: {
-                          value: _vm.form.chip1_image,
-                          callback: function($$v) {
-                            _vm.$set(_vm.form, "chip1_image", $$v)
-                          },
-                          expression: "form.chip1_image"
-                        }
-                      })
-                    ],
-                    1
-                  )
-                ]),
-                _vm._v(" "),
-                _c("div", { staticClass: "col-md-6" }, [
-                  _c(
-                    "div",
-                    { staticClass: "form-group" },
-                    [
-                      _c("label", [_vm._v("Ảnh chip 2")]),
-                      _vm._v(" "),
-                      _c("image-upload", {
-                        attrs: { type: "avatar", title: "about-chip-2" },
-                        model: {
-                          value: _vm.form.chip2_image,
-                          callback: function($$v) {
-                            _vm.$set(_vm.form, "chip2_image", $$v)
-                          },
-                          expression: "form.chip2_image"
-                        }
-                      })
-                    ],
-                    1
-                  )
-                ])
-              ]),
-              _vm._v(" "),
-              _c("div", { staticClass: "row" }, [
                 _c("div", { staticClass: "col-md-4" }, [
                   _c(
                     "div",
