@@ -41,7 +41,6 @@ export const destroyLanguage = ({commit},opt) => {
 export const getListLanguageStatic = ({ commit },opt) => {
     return new Promise((resolve, reject) => {
         HTTP.post('/api/language/searchLanguageStatic',opt).then(response => {
-            console.log(response.data)
             return resolve(response.data);
         }).catch(err => {
             return reject(err);

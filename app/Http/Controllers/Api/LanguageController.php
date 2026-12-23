@@ -118,7 +118,7 @@ class LanguageController extends Controller
         $objLang = new Language();
         $data['languages'] = $objLang->get();
 
-        $langStatic = LanguageStatic::get();
+        $langStatic = LanguageStatic::orderBy('languageKey')->get();
         $dataLangStatic = [];
         foreach ($langStatic as $i => $item) {
             $dataLangStatic [$i]['languageKey'] = $item->languageKey;
