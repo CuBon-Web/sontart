@@ -97,7 +97,7 @@
           </div>
         </div>
         <h5>Tác phẩm tiêu biểu</h5>
-        <p v-if="String(value.shop_visible) === '1'" class="text-muted">Tác phẩm lấy từ sản phẩm tranh gắn với nghệ sĩ này. Thêm hoặc sửa tranh trong mục Sản phẩm, danh mục Tranh sơn mài.</p>
+        <p v-if="String(value.shop_visible) === '1'" class="text-muted">Tác phẩm lấy từ sản phẩm Tranh sơn mài đã chọn họa sĩ này, kể cả sản phẩm ẩn. Thêm hoặc sửa tranh trong mục Sản phẩm.</p>
         <template v-if="String(value.shop_visible) !== '1'">
         <div v-for="(work, i) in value.works" :key="'w'+i" class="border p-2 mb-2">
           <div class="form-group">

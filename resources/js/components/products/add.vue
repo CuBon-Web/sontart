@@ -317,6 +317,7 @@
                         class="selectExample w-100"
                         v-model="objData.artist_id"
                         placeholder="Chọn họa sĩ"
+                        @change="syncArtistShopCategory"
                       >
                         <vs-select-item :value="0" text="Không chọn" />
                         <vs-select-item
@@ -326,6 +327,7 @@
                           :key="'artist-' + item.id"
                         />
                       </vs-select>
+                      <small class="text-muted">Tranh sơn mài sẽ tự chuyển danh mục cấp 2 theo họa sĩ. Danh mục khác chỉ hiện tên họa sĩ.</small>
                     </div>
                     <div>
                       <label class="compact-label">Sản phẩm nổi bật</label>
@@ -1337,8 +1339,26 @@ export default {
       }
       this.findTypeCate(this.objData.category).then((response) => {
         this.type_cate = response.data || [];
+        this.syncArtistShopCategory();
       });
       this.refreshTagsByCategory();
+    },
+    isPaintingCategory() {
+      const cate = (this.cate || []).find((item) => Number(item.id) === Number(this.objData.category));
+      return !!(cate && cate.slug === "tranh-son-mai");
+    },
+    syncArtistShopCategory() {
+      if (!this.isPaintingCategory()) return;
+      const artist = (this.artists || []).find((item) => Number(item.id) === Number(this.objData.artist_id));
+      if (!artist || !Number(artist.shop_type_id)) return;
+      if (Number(this.objData.type_cate) === Number(artist.shop_type_id)) return;
+      this.objData.type_cate = Number(artist.shop_type_id);
+      this.objData.type_two = 0;
+      this.objData.type_three = 0;
+      this.type_three = [];
+      this.findTypeCateTwo(this.objData.type_cate).then((response) => {
+        this.type_two = response.data || [];
+      });
     },
     loadTagModeSetting() {
       return this.getSetting()

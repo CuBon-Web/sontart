@@ -408,6 +408,16 @@ class ProductController extends Controller
             return true;
         }
 
+        if (!empty($product->artist_id) && $product->cate_slug === 'tranh-son-mai') {
+            $artist = Artist::where('id', $product->artist_id)
+                ->where('status', 1)
+                ->where('shop_visible', 1)
+                ->first(['id']);
+            if ($artist) {
+                return true;
+            }
+        }
+
         $type = TypeProduct::where('id', $product->type_cate)->first(['id', 'artist_id', 'status']);
         if (!$type || empty($type->artist_id) || (int) $type->status !== 1) {
             return false;

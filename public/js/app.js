@@ -27834,6 +27834,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
 
 
 
@@ -28741,24 +28743,29 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
       this.findTypeCate(this.objData.category).then(function (response) {
         _this23.type_cate = response.data || [];
+
+        _this23.syncArtistShopCategory();
       });
       this.refreshTagsByCategory();
     },
-    loadTagModeSetting: function loadTagModeSetting() {
+    isPaintingCategory: function isPaintingCategory() {
       var _this24 = this;
 
-      return this.getSetting().then(function (response) {
-        var settingData = response && response.data ? response.data : {};
-        _this24.useGlobalTags = settingData.use_global_tags !== undefined ? Number(settingData.use_global_tags) === 1 : true;
-      })["catch"](function () {
-        _this24.useGlobalTags = true;
-      }).then(function () {
-        return _this24.refreshTagsByCategory();
+      var cate = (this.cate || []).find(function (item) {
+        return Number(item.id) === Number(_this24.objData.category);
       });
+      return !!(cate && cate.slug === "tranh-son-mai");
     },
-    findCategoryTypeTwo: function findCategoryTypeTwo() {
+    syncArtistShopCategory: function syncArtistShopCategory() {
       var _this25 = this;
 
+      if (!this.isPaintingCategory()) return;
+      var artist = (this.artists || []).find(function (item) {
+        return Number(item.id) === Number(_this25.objData.artist_id);
+      });
+      if (!artist || !Number(artist.shop_type_id)) return;
+      if (Number(this.objData.type_cate) === Number(artist.shop_type_id)) return;
+      this.objData.type_cate = Number(artist.shop_type_id);
       this.objData.type_two = 0;
       this.objData.type_three = 0;
       this.type_three = [];
@@ -28766,8 +28773,30 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         _this25.type_two = response.data || [];
       });
     },
-    findCategoryTypeThree: function findCategoryTypeThree(reset) {
+    loadTagModeSetting: function loadTagModeSetting() {
       var _this26 = this;
+
+      return this.getSetting().then(function (response) {
+        var settingData = response && response.data ? response.data : {};
+        _this26.useGlobalTags = settingData.use_global_tags !== undefined ? Number(settingData.use_global_tags) === 1 : true;
+      })["catch"](function () {
+        _this26.useGlobalTags = true;
+      }).then(function () {
+        return _this26.refreshTagsByCategory();
+      });
+    },
+    findCategoryTypeTwo: function findCategoryTypeTwo() {
+      var _this27 = this;
+
+      this.objData.type_two = 0;
+      this.objData.type_three = 0;
+      this.type_three = [];
+      this.findTypeCateTwo(this.objData.type_cate).then(function (response) {
+        _this27.type_two = response.data || [];
+      });
+    },
+    findCategoryTypeThree: function findCategoryTypeThree(reset) {
+      var _this28 = this;
 
       if (reset) this.objData.type_three = 0;
 
@@ -28777,7 +28806,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }
 
       this.findTypeCateThree(this.objData.type_two).then(function (response) {
-        _this26.type_three = response.data || [];
+        _this28.type_three = response.data || [];
       });
     },
     remoteAr: function remoteAr(index, key) {
@@ -28802,19 +28831,19 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }
     },
     showSettingLangExist: function showSettingLangExist(value) {
-      var _this27 = this;
+      var _this29 = this;
 
       var name = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "content";
 
       if (value == "content") {
         this.showLang.content = !this.showLang.content;
         this.lang.forEach(function (value, index) {
-          if (!_this27.objData.content[index] && value.code != _this27.objData.content[0].lang_code) {
+          if (!_this29.objData.content[index] && value.code != _this29.objData.content[0].lang_code) {
             var oj = {};
             oj.lang_code = value.code;
             oj.content = "";
 
-            _this27.objData.content.push(oj);
+            _this29.objData.content.push(oj);
           }
         });
       }
@@ -28822,18 +28851,18 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       if (value == "description") {
         this.showLang.description = !this.showLang.description;
         this.lang.forEach(function (value, index) {
-          if (!_this27.objData.description[index] && value.code != _this27.objData.description[0].lang_code) {
+          if (!_this29.objData.description[index] && value.code != _this29.objData.description[0].lang_code) {
             var oj = {};
             oj.lang_code = value.code;
             oj.content = "";
 
-            _this27.objData.description.push(oj);
+            _this29.objData.description.push(oj);
           }
         });
       }
     },
     buildNamePayload: function buildNamePayload() {
-      var _this28 = this;
+      var _this30 = this;
 
       var names = [{
         lang_code: this.lang[0] && this.lang[0].code || "vi",
@@ -28843,46 +28872,46 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         if (index === 0) return;
         names.push({
           lang_code: item.code,
-          content: _this28.nameLang[item.code] || ""
+          content: _this30.nameLang[item.code] || ""
         });
       });
       return names;
     },
     listLang: function listLang() {
-      var _this29 = this;
+      var _this31 = this;
 
       this.listLanguage().then(function (response) {
-        _this29.loadings(false);
+        _this31.loadings(false);
 
-        _this29.lang = response.data;
+        _this31.lang = response.data;
 
-        _this29.lang.forEach(function (item, index) {
+        _this31.lang.forEach(function (item, index) {
           if (index === 0) return;
-          if (_this29.nameLang[item.code] === undefined) _this29.$set(_this29.nameLang, item.code, "");
+          if (_this31.nameLang[item.code] === undefined) _this31.$set(_this31.nameLang, item.code, "");
         });
 
-        _this29.ensureLangRows("content");
+        _this31.ensureLangRows("content");
 
-        _this29.ensureLangRows("description");
+        _this31.ensureLangRows("description");
       })["catch"](function (error) {});
     }
   }),
   mounted: function mounted() {
-    var _this30 = this;
+    var _this32 = this;
 
     this.loadings(true);
     this.listCate().then(function (response) {
-      _this30.loadings(false);
+      _this32.loadings(false);
 
-      _this30.cate = response.data;
+      _this32.cate = response.data;
     });
     this.listProductArtists().then(function (response) {
-      _this30.artists = response.data || [];
+      _this32.artists = response.data || [];
     });
     this.listCateService().then(function (response) {
-      _this30.loadings(false);
+      _this32.loadings(false);
 
-      _this30.cateservice = response.data;
+      _this32.cateservice = response.data;
     });
     this.listLang();
     this.loadVariantLibraryFromDb();
@@ -30758,6 +30787,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
 
 
 
@@ -31719,22 +31750,49 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
       this.findTypeCate(this.objData.category).then(function (response) {
         _this25.type_cate = response.data || [];
+
+        _this25.syncArtistShopCategory();
       });
       this.refreshTagsByCategory();
     },
-    findCategoryTypeTwo: function findCategoryTypeTwo() {
+    isPaintingCategory: function isPaintingCategory() {
       var _this26 = this;
+
+      var cate = (this.cate || []).find(function (item) {
+        return Number(item.id) === Number(_this26.objData.category);
+      });
+      return !!(cate && cate.slug === "tranh-son-mai");
+    },
+    syncArtistShopCategory: function syncArtistShopCategory() {
+      var _this27 = this;
+
+      if (this.categoryHydrating || !this.isPaintingCategory()) return;
+      var artist = (this.artists || []).find(function (item) {
+        return Number(item.id) === Number(_this27.objData.artist_id);
+      });
+      if (!artist || !Number(artist.shop_type_id)) return;
+      if (Number(this.objData.type_cate) === Number(artist.shop_type_id)) return;
+      this.objData.type_cate = Number(artist.shop_type_id);
+      this.objData.type_two = 0;
+      this.objData.type_three = 0;
+      this.type_three = [];
+      this.findTypeCateTwo(this.objData.type_cate).then(function (response) {
+        _this27.type_two = response.data || [];
+      });
+    },
+    findCategoryTypeTwo: function findCategoryTypeTwo() {
+      var _this28 = this;
 
       if (this.categoryHydrating) return;
       this.objData.type_two = 0;
       this.objData.type_three = 0;
       this.type_three = [];
       this.findTypeCateTwo(this.objData.type_cate).then(function (response) {
-        _this26.type_two = response.data || [];
+        _this28.type_two = response.data || [];
       });
     },
     findCategoryTypeThree: function findCategoryTypeThree(reset) {
-      var _this27 = this;
+      var _this29 = this;
 
       if (this.categoryHydrating) return;
       if (reset) this.objData.type_three = 0;
@@ -31745,17 +31803,17 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }
 
       this.findTypeCateThree(this.objData.type_two).then(function (response) {
-        _this27.type_three = response.data || [];
+        _this29.type_three = response.data || [];
       });
     },
     loadCategoryChain: function loadCategoryChain() {
-      var _this28 = this;
+      var _this30 = this;
 
       var jobs = [];
 
       if (this.objData.category) {
         jobs.push(this.findTypeCate(this.objData.category).then(function (response) {
-          _this28.type_cate = response.data || [];
+          _this30.type_cate = response.data || [];
         }));
       } else {
         this.type_cate = [];
@@ -31763,7 +31821,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
       if (this.objData.type_cate) {
         jobs.push(this.findTypeCateTwo(this.objData.type_cate).then(function (response) {
-          _this28.type_two = response.data || [];
+          _this30.type_two = response.data || [];
         }));
       } else {
         this.type_two = [];
@@ -31771,47 +31829,49 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
       if (this.objData.type_two) {
         jobs.push(this.findTypeCateThree(this.objData.type_two).then(function (response) {
-          _this28.type_three = response.data || [];
+          _this30.type_three = response.data || [];
         }));
       } else {
         this.type_three = [];
       }
 
       return Promise.all(jobs).then(function () {
-        var typeIds = (_this28.type_cate || []).map(function (item) {
+        var typeIds = (_this30.type_cate || []).map(function (item) {
           return Number(item.id);
         });
 
-        if (_this28.objData.type_cate && typeIds.indexOf(Number(_this28.objData.type_cate)) === -1) {
-          _this28.objData.type_cate = 0;
-          _this28.objData.type_two = 0;
-          _this28.objData.type_three = 0;
-          _this28.type_two = [];
-          _this28.type_three = [];
+        if (_this30.objData.type_cate && typeIds.indexOf(Number(_this30.objData.type_cate)) === -1) {
+          _this30.objData.type_cate = 0;
+          _this30.objData.type_two = 0;
+          _this30.objData.type_three = 0;
+          _this30.type_two = [];
+          _this30.type_three = [];
           return;
         }
 
-        var typeTwoIds = (_this28.type_two || []).map(function (item) {
+        var typeTwoIds = (_this30.type_two || []).map(function (item) {
           return Number(item.id);
         });
 
-        if (_this28.objData.type_two && typeTwoIds.indexOf(Number(_this28.objData.type_two)) === -1) {
-          _this28.objData.type_two = 0;
-          _this28.objData.type_three = 0;
-          _this28.type_three = [];
+        if (_this30.objData.type_two && typeTwoIds.indexOf(Number(_this30.objData.type_two)) === -1) {
+          _this30.objData.type_two = 0;
+          _this30.objData.type_three = 0;
+          _this30.type_three = [];
           return;
         }
 
-        var typeThreeIds = (_this28.type_three || []).map(function (item) {
+        var typeThreeIds = (_this30.type_three || []).map(function (item) {
           return Number(item.id);
         });
 
-        if (_this28.objData.type_three && typeThreeIds.indexOf(Number(_this28.objData.type_three)) === -1) {
-          _this28.objData.type_three = 0;
+        if (_this30.objData.type_three && typeThreeIds.indexOf(Number(_this30.objData.type_three)) === -1) {
+          _this30.objData.type_three = 0;
         }
       })["finally"](function () {
-        _this28.$nextTick(function () {
-          _this28.categoryHydrating = false;
+        _this30.$nextTick(function () {
+          _this30.categoryHydrating = false;
+
+          _this30.syncArtistShopCategory();
         });
       });
     },
@@ -31828,19 +31888,19 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }
     },
     showSettingLangExist: function showSettingLangExist(value) {
-      var _this29 = this;
+      var _this31 = this;
 
       var name = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "content";
 
       if (value == "content") {
         this.showLang.content = !this.showLang.content;
         this.lang.forEach(function (value, index) {
-          if (!_this29.objData.content[index] && value.code != _this29.objData.content[0].lang_code) {
+          if (!_this31.objData.content[index] && value.code != _this31.objData.content[0].lang_code) {
             var oj = {};
             oj.lang_code = value.code;
             oj.content = "";
 
-            _this29.objData.content.push(oj);
+            _this31.objData.content.push(oj);
           }
         });
       }
@@ -31848,18 +31908,18 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       if (value == "description") {
         this.showLang.description = !this.showLang.description;
         this.lang.forEach(function (value, index) {
-          if (!_this29.objData.description[index] && value.code != _this29.objData.description[0].lang_code) {
+          if (!_this31.objData.description[index] && value.code != _this31.objData.description[0].lang_code) {
             var oj = {};
             oj.lang_code = value.code;
             oj.content = "";
 
-            _this29.objData.description.push(oj);
+            _this31.objData.description.push(oj);
           }
         });
       }
     },
     buildNamePayload: function buildNamePayload() {
-      var _this30 = this;
+      var _this32 = this;
 
       var names = [{
         lang_code: this.lang[0] && this.lang[0].code || "vi",
@@ -31869,7 +31929,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         if (index === 0) return;
         names.push({
           lang_code: item.code,
-          content: _this30.nameLang[item.code] || ""
+          content: _this32.nameLang[item.code] || ""
         });
       });
       return names;
@@ -31898,25 +31958,25 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }
     },
     listLang: function listLang() {
-      var _this31 = this;
+      var _this33 = this;
 
       this.listLanguage().then(function (response) {
-        _this31.loadings(false);
+        _this33.loadings(false);
 
-        _this31.lang = response.data;
+        _this33.lang = response.data;
 
-        _this31.lang.forEach(function (item, index) {
+        _this33.lang.forEach(function (item, index) {
           if (index === 0) return;
-          if (_this31.nameLang[item.code] === undefined) _this31.$set(_this31.nameLang, item.code, "");
+          if (_this33.nameLang[item.code] === undefined) _this33.$set(_this33.nameLang, item.code, "");
         });
 
-        _this31.ensureLangRows("content");
+        _this33.ensureLangRows("content");
 
-        _this31.ensureLangRows("description");
+        _this33.ensureLangRows("description");
       })["catch"](function (error) {});
     },
     editById: function editById() {
-      var _this32 = this;
+      var _this34 = this;
 
       this.loadings(true);
       this.categoryHydrating = true;
@@ -31929,84 +31989,84 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
             productResponse = _ref3[0],
             skuResponse = _ref3[1];
 
-        _this32.loadings(false);
+        _this34.loadings(false);
 
-        _this32.objData = productResponse.data;
-        _this32.objData.category = Number(productResponse.data.category || 0);
-        _this32.objData.type_cate = Number(productResponse.data.type_cate || 0);
-        _this32.objData.type_two = Number(productResponse.data.type_two || 0);
-        _this32.objData.type_three = Number(productResponse.data.type_three || 0);
-        _this32.objData.artist_id = productResponse.data.artist_id ? Number(productResponse.data.artist_id) : 0;
+        _this34.objData = productResponse.data;
+        _this34.objData.category = Number(productResponse.data.category || 0);
+        _this34.objData.type_cate = Number(productResponse.data.type_cate || 0);
+        _this34.objData.type_two = Number(productResponse.data.type_two || 0);
+        _this34.objData.type_three = Number(productResponse.data.type_three || 0);
+        _this34.objData.artist_id = productResponse.data.artist_id ? Number(productResponse.data.artist_id) : 0;
 
-        _this32.applyProductName(productResponse.data.name);
+        _this34.applyProductName(productResponse.data.name);
 
-        _this32.objData.images = JSON.parse(productResponse.data.images);
-        _this32.objData.preserve = JSON.parse(productResponse.data.preserve);
-        _this32.objData.content = JSON.parse(productResponse.data.content);
-        _this32.objData.description = JSON.parse(productResponse.data.description);
+        _this34.objData.images = JSON.parse(productResponse.data.images);
+        _this34.objData.preserve = JSON.parse(productResponse.data.preserve);
+        _this34.objData.content = JSON.parse(productResponse.data.content);
+        _this34.objData.description = JSON.parse(productResponse.data.description);
 
-        _this32.ensureLangRows("content");
+        _this34.ensureLangRows("content");
 
-        _this32.ensureLangRows("description");
+        _this34.ensureLangRows("description");
 
-        _this32.objData.tags = JSON.parse(productResponse.data.tags);
-        _this32.objData.variant = productResponse.data.variant ? JSON.parse(productResponse.data.variant) : [];
-        _this32.objData.lungtung = Array.isArray(skuResponse.data) ? skuResponse.data : [];
+        _this34.objData.tags = JSON.parse(productResponse.data.tags);
+        _this34.objData.variant = productResponse.data.variant ? JSON.parse(productResponse.data.variant) : [];
+        _this34.objData.lungtung = Array.isArray(skuResponse.data) ? skuResponse.data : [];
 
         if (productResponse.data.size == "") {
-          _this32.objData.size = [{
+          _this34.objData.size = [{
             title: "",
             detail: ""
           }];
         } else {
-          _this32.objData.size = JSON.parse(productResponse.data.size);
+          _this34.objData.size = JSON.parse(productResponse.data.size);
         }
 
-        _this32.withSyncPause(function () {
-          var seoTitle = _this32.splitSeo(productResponse.data.seo_title);
+        _this34.withSyncPause(function () {
+          var seoTitle = _this34.splitSeo(productResponse.data.seo_title);
 
-          var seoMeta = _this32.splitSeo(productResponse.data.meta_description);
+          var seoMeta = _this34.splitSeo(productResponse.data.meta_description);
 
-          _this32.seoData.seoTitle = seoTitle.primary || _this32.objData.name || "";
-          _this32.seoData.seoTitleLang = seoTitle.extra;
-          _this32.seoData.metaDescription = seoMeta.primary || _this32.objData.description[0].content || "";
-          _this32.seoData.metaDescriptionLang = seoMeta.extra;
-          _this32.seoData.focusKeyword = productResponse.data.focus_keyword || "";
-          _this32.seoData.slug = productResponse.data.slug || _this32.slugifySeo(_this32.objData.name || "");
+          _this34.seoData.seoTitle = seoTitle.primary || _this34.objData.name || "";
+          _this34.seoData.seoTitleLang = seoTitle.extra;
+          _this34.seoData.metaDescription = seoMeta.primary || _this34.objData.description[0].content || "";
+          _this34.seoData.metaDescriptionLang = seoMeta.extra;
+          _this34.seoData.focusKeyword = productResponse.data.focus_keyword || "";
+          _this34.seoData.slug = productResponse.data.slug || _this34.slugifySeo(_this34.objData.name || "");
         });
 
-        _this32.loadCategoryChain();
+        _this34.loadCategoryChain();
 
-        _this32.refreshTagsByCategory();
+        _this34.refreshTagsByCategory();
 
-        _this32.initializeVariantStateFromProduct();
+        _this34.initializeVariantStateFromProduct();
       })["catch"](function () {
-        _this32.loadings(false);
+        _this34.loadings(false);
 
-        _this32.categoryHydrating = false;
+        _this34.categoryHydrating = false;
         console.log(12);
       });
     }
   }),
   mounted: function mounted() {
-    var _this33 = this;
+    var _this35 = this;
 
     this.loadings(true);
     this.editById();
     this.loadTagModeSetting();
     this.loadVariantLibraryFromDb();
     this.listCate().then(function (response) {
-      _this33.loadings(false);
+      _this35.loadings(false);
 
-      _this33.cate = response.data;
+      _this35.cate = response.data;
     });
     this.listProductArtists().then(function (response) {
-      _this33.artists = response.data || [];
+      _this35.artists = response.data || [];
     });
     this.listCateService().then(function (response) {
-      _this33.loadings(false);
+      _this35.loadings(false);
 
-      _this33.cateservice = response.data;
+      _this35.cateservice = response.data;
     });
     this.listLang();
   }
@@ -336813,7 +336873,7 @@ var render = function() {
             String(_vm.value.shop_visible) === "1"
               ? _c("p", { staticClass: "text-muted" }, [
                   _vm._v(
-                    "Tác phẩm lấy từ sản phẩm tranh gắn với nghệ sĩ này. Thêm hoặc sửa tranh trong mục Sản phẩm, danh mục Tranh sơn mài."
+                    "Tác phẩm lấy từ sản phẩm Tranh sơn mài đã chọn họa sĩ này, kể cả sản phẩm ẩn. Thêm hoặc sửa tranh trong mục Sản phẩm."
                   )
                 ])
               : _vm._e(),
@@ -362960,6 +363020,7 @@ var render = function() {
                           {
                             staticClass: "selectExample w-100",
                             attrs: { placeholder: "Chọn họa sĩ" },
+                            on: { change: _vm.syncArtistShopCategory },
                             model: {
                               value: _vm.objData.artist_id,
                               callback: function($$v) {
@@ -362981,7 +363042,13 @@ var render = function() {
                             })
                           ],
                           2
-                        )
+                        ),
+                        _vm._v(" "),
+                        _c("small", { staticClass: "text-muted" }, [
+                          _vm._v(
+                            "Tranh sơn mài sẽ tự chuyển danh mục cấp 2 theo họa sĩ. Danh mục khác chỉ hiện tên họa sĩ."
+                          )
+                        ])
                       ],
                       1
                     ),
@@ -366617,6 +366684,7 @@ var render = function() {
                           {
                             staticClass: "selectExample w-100",
                             attrs: { placeholder: "Chọn họa sĩ" },
+                            on: { change: _vm.syncArtistShopCategory },
                             model: {
                               value: _vm.objData.artist_id,
                               callback: function($$v) {
@@ -366638,7 +366706,13 @@ var render = function() {
                             })
                           ],
                           2
-                        )
+                        ),
+                        _vm._v(" "),
+                        _c("small", { staticClass: "text-muted" }, [
+                          _vm._v(
+                            "Tranh sơn mài sẽ tự chuyển danh mục cấp 2 theo họa sĩ. Danh mục khác chỉ hiện tên họa sĩ."
+                          )
+                        ])
                       ],
                       1
                     ),

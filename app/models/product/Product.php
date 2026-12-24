@@ -85,6 +85,7 @@ class Product extends Model
                     $query->ingredient = $request->ingredient;
                     $query->type_cate = $request->type_cate;
                     $query->artist_id = $this->selectedArtistId($request->artist_id);
+                    $this->applyArtistShopType($query, $cat);
                     $query->qty = $request->qty;
                     // $query->species = json_encode($request->species);
                     $query->origin = $request->origin;
@@ -138,6 +139,7 @@ class Product extends Model
                 $query->ingredient = $request->ingredient;
                 $query->type_cate = $request->type_cate;
                 $query->artist_id = $this->selectedArtistId($request->artist_id);
+                $this->applyArtistShopType($query, $cat);
                 $query->species = json_encode($request->species, $jsonFlags);
                 $query->origin = $request->origin;
                 $query->thickness = $request->thickness;
@@ -177,6 +179,37 @@ class Product extends Model
         }
 
         return Artist::where('id', $artistId)->exists() ? $artistId : null;
+    }
+
+    private function applyArtistShopType($product, $category)
+    {
+        if (!$category || $category->slug !== 'tranh-son-mai' || empty($product->artist_id)) {
+            return;
+        }
+
+        $artist = Artist::where('id', $product->artist_id)
+            ->where('status', 1)
+            ->where('shop_visible', 1)
+            ->first();
+        if (!$artist) {
+            return;
+        }
+
+        $type = $artist->syncShopCategory();
+        if (!$type) {
+            return;
+        }
+
+        if ((int) $product->type_cate !== (int) $type->id) {
+            $product->type_two = 0;
+            $product->type_three = 0;
+            $product->type_two_slug = '';
+            $product->type_three_slug = '';
+        }
+
+        $product->type_cate = $type->id;
+        $product->type_slug = $type->slug;
+        $product->cate_slug = $category->slug;
     }
 
     public function createClient($request)

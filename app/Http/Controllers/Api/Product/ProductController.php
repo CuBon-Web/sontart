@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\Product;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\models\product\Product;
+use App\models\product\TypeProduct;
 use App\models\artist\Artist;
 use App\models\tag\TagCate;
 use App\models\website\Setting;
@@ -15,12 +16,20 @@ class ProductController extends Controller
 {
     public function artists()
     {
+        $shopTypes = TypeProduct::whereNotNull('artist_id')
+            ->where('status', 1)
+            ->pluck('id', 'artist_id');
+
         $data = Artist::orderBy('id', 'DESC')
-            ->get(['id', 'name'])
-            ->map(function ($artist) {
+            ->get(['id', 'name', 'status', 'shop_visible'])
+            ->map(function ($artist) use ($shopTypes) {
+                $visible = (int) $artist->status === 1 && (int) $artist->shop_visible === 1;
+
                 return [
                     'id' => $artist->id,
                     'name' => languageName($artist->name),
+                    'shop_visible' => $visible ? 1 : 0,
+                    'shop_type_id' => $visible ? (int) ($shopTypes[$artist->id] ?? 0) : 0,
                 ];
             })
             ->sortBy('name', SORT_NATURAL | SORT_FLAG_CASE)

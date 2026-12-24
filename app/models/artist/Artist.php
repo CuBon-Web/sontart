@@ -107,19 +107,13 @@ class Artist extends Model
 
     public function profileWorks()
     {
-        if ((int) $this->shop_visible !== 1) {
-            return json_decode($this->works ?: '[]', true) ?: [];
-        }
-
-        $type = TypeProduct::where('artist_id', $this->id)->first();
-        if (!$type) {
-            return [];
-        }
-
-        return Product::where('type_cate', $type->id)
+        $products = Product::where('artist_id', $this->id)
+            ->where('cate_slug', 'tranh-son-mai')
             ->orderBy('id', 'DESC')
-            ->get()
-            ->map(function ($product) {
+            ->get();
+
+        if ($products->count()) {
+            return $products->map(function ($product) {
                 $images = json_decode($product->images ?: '[]', true) ?: [];
 
                 return [
@@ -131,8 +125,14 @@ class Artist extends Model
                         'id' => $product->slug,
                     ]),
                 ];
-            })
-            ->all();
+            })->all();
+        }
+
+        if ((int) $this->shop_visible !== 1) {
+            return json_decode($this->works ?: '[]', true) ?: [];
+        }
+
+        return [];
     }
 
     private function uniqueShopSlug($slug, $ignoreId = null)
