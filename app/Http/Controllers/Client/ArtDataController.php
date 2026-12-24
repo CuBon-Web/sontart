@@ -9,6 +9,7 @@ use App\models\artist\ArtistType;
 use App\models\artist\ArtDocument;
 use App\models\artist\ArtDocumentCategory;
 use App\models\artist\ArtistPost;
+use App\models\product\Product;
 
 class ArtDataController extends Controller
 {
@@ -26,6 +27,27 @@ class ArtDataController extends Controller
             });
         });
 
+        $latestWorks = Product::query()
+            ->where('cate_slug', 'tranh-son-mai')
+            ->where('status', 1)
+            ->orderBy('id', 'DESC')
+            ->limit(12)
+            ->get(['id', 'name', 'slug', 'images', 'cate_slug', 'type_slug', 'artist_id']);
+        $workArtistIds = $latestWorks->pluck('artist_id')->filter()->unique()->values();
+        $workArtists = $workArtistIds->isEmpty()
+            ? collect()
+            : Artist::whereIn('id', $workArtistIds)->where('status', 1)->get(['id', 'name'])->keyBy('id');
+        $latestWorks->each(function ($work) use ($workArtists) {
+            $images = json_decode($work->images ?: '[]', true) ?: [];
+            $work->thumb = $images[0] ?? '';
+            $work->artist_name = optional($workArtists->get($work->artist_id))->name;
+            $work->detail_url = route('detailProduct', [
+                'cate' => $work->cate_slug,
+                'type' => $work->type_slug ?: 'loai',
+                'id' => $work->slug,
+            ]);
+        });
+
         return view('art.index', [
             'categories' => $categories,
             'types' => $types,
@@ -36,6 +58,7 @@ class ArtDataController extends Controller
                 return languageName($artist->country);
             })->filter()->unique()->values(),
             'documents' => ArtDocument::with('cate')->where('status', 1)->orderBy('sort')->orderBy('id', 'DESC')->limit(6)->get(),
+            'latestWorks' => $latestWorks,
         ]);
     }
 

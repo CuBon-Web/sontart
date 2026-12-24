@@ -39,6 +39,7 @@
       window.Laravel = {!! 
           json_encode([
               'csrf_token' => csrf_token(),
+              'logo' => optional($setting)->logo,
           ])
        !!};
       </script>

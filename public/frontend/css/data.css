@@ -87,6 +87,22 @@
   .da-sub span { display: block; }
   .da-row-img { flex: none; width: 31%; aspect-ratio: 2 / 1; display: block; }
   
+  /* Tác phẩm mới nhất */
+  .da-latest { background: #000; color: #fff; padding: clamp(2.4rem, 7vw, 6.5rem) var(--gutter) clamp(2.6rem, 8vw, 7rem); }
+  .da-latest .da-head { align-items: center; }
+  .da-latest .da-head h2 { color: #fff; }
+  .da-latest-tools { display: flex; align-items: center; gap: 1rem; }
+  .da-latest-tools a { color: #fff; font-size: .72rem; white-space: nowrap; }
+  .da-latest-nav button { border-color: #fff; color: #fff; }
+  .da-latest-nav button:hover { background: #fff; color: #111; }
+  .da-latest-nav button:focus-visible { outline-color: #fff; }
+  .da-latest-swiper { overflow: hidden; }
+  .da-latest-swiper .swiper-slide { height: auto; }
+  .da-latest-card { display: flex; flex-direction: column; height: 100%; min-width: 0; color: inherit; }
+  .da-latest-img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center; background: #2a2a2a; margin-bottom: .75rem; }
+  .da-latest-name { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.05rem, 1.5vw, 1.45rem); line-height: 1.2; }
+  .da-latest-artist { display: block; margin-top: .3rem; font-size: .66rem; line-height: 1.4; color: #cfcfcf; }
+
   /* Khối đen */
   .da-dark { background: #000; color: #fff; padding: clamp(1.75rem, 8.2vw, 8rem) var(--gutter) clamp(2rem, 9vw, 8.5rem); }
   .da-dark .grid-4 { align-items: start; }
@@ -247,6 +263,9 @@
     .da-note, .da-lead { max-width: 36rem; }
     .da-intro-left { gap: 1rem; }
     .da-block, .da-stars { padding-top: clamp(2.25rem, 7vw, 4.5rem); }
+    .da-latest { padding: 2.25rem var(--gutter) 2.75rem; }
+    .da-latest-tools { gap: .7rem; }
+    .da-latest-nav button { width: 2.5rem; height: 2.5rem; }
     .da-block-tight { padding-bottom: clamp(2.5rem, 8vw, 4.5rem); }
     .da-split-img, .da-dark-img { width: 100%; aspect-ratio: 16 / 10; }
     .da-head { align-items: center; gap: .75rem; }
@@ -273,6 +292,8 @@
   
   @media (max-width: 575.98px) {
     .da-filters { grid-template-columns: 1fr; row-gap: 0; }
+    .da-latest .da-head { align-items: flex-start; flex-wrap: wrap; }
+    .da-latest-tools { width: 100%; justify-content: space-between; }
     .da-h1 { font-size: clamp(1.75rem, 8vw, 2.35rem); max-width: none; }
     .da-row-img { width: 5.75rem; }
     .ad-top.has-portrait .ad-hero { grid-template-columns: 5.6rem minmax(0, 1fr); column-gap: .85rem; align-items: end; }

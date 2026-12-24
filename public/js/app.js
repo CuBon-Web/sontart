@@ -22030,6 +22030,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vue2_transitions__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! vue2-transitions */ "./node_modules/vue2-transitions/dist/vue2-transitions.m.js");
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 /* harmony import */ var _layouts_dashboard_Extra_SidebarSharePlugin__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../layouts/dashboard/Extra/SidebarSharePlugin */ "./resources/js/components/layouts/dashboard/Extra/SidebarSharePlugin.vue");
+/* harmony import */ var _core_plugins_http__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../core/plugins/http */ "./resources/js/core/plugins/http.js");
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) { symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); } keys.push.apply(keys, symbols); } return keys; }
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
@@ -22117,6 +22118,13 @@ function _initScrollbar(className) {
 
 
 
+
+
+function defaultCrmLogo() {
+  var logo = window.Laravel && window.Laravel.logo ? String(window.Laravel.logo).trim() : "";
+  return logo || "/img/logo.png";
+}
+
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
     ContentFooter: _layouts_dashboard_ContentFooter_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
@@ -22129,6 +22137,7 @@ function _initScrollbar(className) {
       sidebarBackground: "black",
       fixedNavbar: false,
       sidebarMini: false,
+      crmLogo: defaultCrmLogo(),
       objSidebar: [{
         icon: "mdi mdi-crosshairs-gps menu-icon",
         name: "Sản phẩm",
@@ -22455,9 +22464,22 @@ function _initScrollbar(className) {
           message: "Sidebar mini ".concat(text, "...")
         });
       }
+    },
+    loadCrmLogo: function loadCrmLogo() {
+      var _this = this;
+
+      _core_plugins_http__WEBPACK_IMPORTED_MODULE_7__["HTTP"].get("/api/website/crm-logo").then(function (response) {
+        var payload = response && response.data ? response.data.data : null;
+        var logo = payload && payload.logo ? String(payload.logo).trim() : "";
+
+        if (logo) {
+          _this.crmLogo = logo;
+        }
+      })["catch"](function () {});
     }
   },
   mounted: function mounted() {
+    this.loadCrmLogo();
     var docClasses = document.body.classList;
     var isWindows = navigator.platform.startsWith("Win");
 
@@ -22484,7 +22506,7 @@ function _initScrollbar(className) {
       return Boolean(user && (user.role === "super_admin" || Number(user.id) === 1 || Number(user.type) === 1));
     },
     filteredSidebar: function filteredSidebar() {
-      var _this = this;
+      var _this2 = this;
 
       if (this.isRootUser) {
         return this.objSidebar;
@@ -22492,7 +22514,7 @@ function _initScrollbar(className) {
 
       return this.objSidebar.map(function (group) {
         var visibleSub = (group.sub || []).filter(function (item) {
-          return _this.canAccessPath(item.path);
+          return _this2.canAccessPath(item.path);
         });
         return _objectSpread(_objectSpread({}, group), {}, {
           sub: visibleSub
@@ -39656,6 +39678,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -39680,6 +39710,7 @@ var emptyForm = function emptyForm() {
     mission_statement: emptyLang(),
     chip1_image: "",
     chip2_image: "",
+    feature_bg_image: "",
     goal_label: [{
       lang_code: "vi",
       content: "Mục tiêu"
@@ -39831,6 +39862,7 @@ var emptyForm = function emptyForm() {
           purpose_label: _this4.normalizeLangField(data.purpose_label),
           purpose_text_1: _this4.normalizeLangField(data.purpose_text_1),
           purpose_text_2: _this4.normalizeLangField(data.purpose_text_2),
+          feature_bg_image: data.feature_bg_image || "",
           gallery_images: data.gallery_images || [],
           founder_name: _this4.normalizeLangField(data.founder_name),
           founder_title: _this4.normalizeLangField(data.founder_title),
@@ -65986,7 +66018,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-
 
 
 // module
-exports.push([module.i, "\n@media (min-width: 992px) {\n.navbar-search-form-mobile,\r\n  .nav-mobile-menu {\r\n    display: none;\n}\n}\n.sidebar .logo {\r\n  border-bottom: 1px solid rgba(226, 234, 255, 0.2);\n}\r\n", ""]);
+exports.push([module.i, "\n@media (min-width: 992px) {\n.navbar-search-form-mobile,\r\n  .nav-mobile-menu {\r\n    display: none;\n}\n}\n.sidebar .logo {\r\n  border-bottom: 1px solid rgba(226, 234, 255, 0.2);\n}\n.sidebar .logo-image img {\r\n  width: 34px;\r\n  height: 34px;\r\n  -o-object-fit: contain;\r\n     object-fit: contain;\n}\r\n", ""]);
 
 // exports
 
@@ -333155,7 +333187,9 @@ var render = function() {
           },
           [
             _c("div", { staticClass: "logo-image" }, [
-              _c("img", { attrs: { src: _vm.logo } })
+              _c("img", {
+                attrs: { src: _vm.logo || "/img/logo.png", alt: "Logo" }
+              })
             ])
           ]
         ),
@@ -355504,7 +355538,7 @@ var render = function() {
     },
     [
       _c("side-bar", {
-        attrs: { "background-color": _vm.sidebarBackground },
+        attrs: { "background-color": _vm.sidebarBackground, logo: _vm.crmLogo },
         scopedSlots: _vm._u([
           {
             key: "links",
@@ -376157,6 +376191,38 @@ var render = function() {
             "div",
             { staticClass: "card-body" },
             [
+              _c("h5", { staticClass: "mb-3" }, [
+                _vm._v("Ảnh nền khối giới thiệu")
+              ]),
+              _vm._v(" "),
+              _c(
+                "div",
+                { staticClass: "form-group" },
+                [
+                  _c("label", [_vm._v("Ảnh nền")]),
+                  _vm._v(" "),
+                  _c("image-upload", {
+                    attrs: { type: "avatar", title: "about-feature-bg" },
+                    model: {
+                      value: _vm.form.feature_bg_image,
+                      callback: function($$v) {
+                        _vm.$set(_vm.form, "feature_bg_image", $$v)
+                      },
+                      expression: "form.feature_bg_image"
+                    }
+                  }),
+                  _vm._v(" "),
+                  _c("small", { staticClass: "text-muted" }, [
+                    _vm._v(
+                      "Ảnh nền phía sau khung trắng trên trang giới thiệu. Để trống sẽ dùng ảnh mặc định."
+                    )
+                  ])
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c("hr"),
+              _vm._v(" "),
               _c("h5", { staticClass: "mb-3" }, [
                 _vm._v("Tầm nhìn, sứ mệnh & mục tiêu")
               ]),

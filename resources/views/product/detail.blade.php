@@ -212,9 +212,9 @@
                @if ($artistName !== '')
                <p class="product-detail-summary__artist">
                   @if ($artistUrl !== '')
-                  <a href="{{ $artistUrl }}">Họa sĩ: {{ $artistName }}</a>
+                  <a href="{{ $artistUrl }}">Tác giả: {{ $artistName }}</a>
                   @else
-                  Họa sĩ: {{ $artistName }}
+                  Tác giả: {{ $artistName }}
                   @endif
                </p>
                @endif

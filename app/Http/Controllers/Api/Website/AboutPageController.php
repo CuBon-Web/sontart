@@ -26,6 +26,7 @@ class AboutPageController extends Controller
         $row->mission_statement = $this->encodeLang($payload['mission_statement'] ?? null);
         $row->chip1_image = $payload['chip1_image'] ?? '';
         $row->chip2_image = $payload['chip2_image'] ?? '';
+        $row->feature_bg_image = $payload['feature_bg_image'] ?? '';
         $row->goal_label = $this->encodeLang($payload['goal_label'] ?? null);
         $row->goal_big = $this->encodeLang($payload['goal_big'] ?? null);
         $row->goal_text = $this->encodeLang($payload['goal_text'] ?? null);
@@ -118,6 +119,7 @@ class AboutPageController extends Controller
             'mission_statement' => $this->toLangArray($row->mission_statement),
             'chip1_image' => $row->chip1_image,
             'chip2_image' => $row->chip2_image,
+            'feature_bg_image' => $row->feature_bg_image,
             'goal_label' => $this->toLangArray($row->goal_label),
             'goal_big' => $this->toLangArray($row->goal_big),
             'goal_text' => $this->toLangArray($row->goal_text),
@@ -148,6 +150,7 @@ class AboutPageController extends Controller
             'mission_statement' => $empty,
             'chip1_image' => '',
             'chip2_image' => '',
+            'feature_bg_image' => '',
             'goal_label' => [['lang_code' => 'vi', 'content' => 'Mục tiêu']],
             'goal_big' => $empty,
             'goal_text' => $empty,

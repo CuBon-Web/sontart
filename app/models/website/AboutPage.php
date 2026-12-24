@@ -12,6 +12,7 @@ class AboutPage extends Model
         'mission_statement',
         'chip1_image',
         'chip2_image',
+        'feature_bg_image',
         'goal_label',
         'goal_big',
         'goal_text',

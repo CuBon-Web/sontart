@@ -48,8 +48,11 @@
   </section>
 
   <!-- Ảnh nền lớn + khung trắng -->
+  @php
+    $featureBg = trim((string) optional($aboutPage)->feature_bg_image);
+  @endphp
   <section class="about-feature" aria-label="Giới thiệu nghệ thuật sơn mài">
-    <div class="about-feature-bg wow animate__fadeIn" data-wow-duration="1.6s" aria-hidden="true"></div>
+    <div class="about-feature-bg wow animate__fadeIn" data-wow-duration="1.6s" aria-hidden="true"@if ($featureBg !== '') style="--about-img: url('{{ url($featureBg) }}');"@endif></div>
     <div class="about-grid">
       @php
         $aboutRawImg = optional($gioithieu)->image ?? '';

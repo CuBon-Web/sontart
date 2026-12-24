@@ -316,6 +316,7 @@ Route::group(['namespace'=>'Api','middleware'=>'auth:api'],function(){
 		Route::get('list-partner','PartnerController@listPartner')->middleware('rbac.permission:website.view');
 		Route::get('list-prize','PartnerController@listPrize')->middleware('rbac.permission:website.view');
 		Route::get('setting','SettingController@setting')->middleware('rbac.permission:website.view');
+		Route::get('crm-logo','SettingController@crmLogo');
 		Route::post('save-setting','SettingController@postsetting')->middleware('rbac.permission:website.update');
 		Route::post('founder','FounderController@createOrUpdate')->middleware('rbac.permission:website.update');
 		Route::get('list-founder','FounderController@list')->middleware('rbac.permission:website.view');

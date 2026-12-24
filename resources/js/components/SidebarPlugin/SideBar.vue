@@ -3,7 +3,7 @@
     <div class="logo">
       <a href="javascript:;" class="simple-text logo-mini">
         <div class="logo-image">
-          <img :src="logo" />
+          <img :src="logo || '/img/logo.png'" alt="Logo" />
         </div>
       </a>
 
@@ -113,5 +113,11 @@ export default {
 
 .sidebar .logo {
   border-bottom: 1px solid rgba(226, 234, 255, 0.2);
+}
+
+.sidebar .logo-image img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
 }
 </style>

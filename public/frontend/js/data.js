@@ -23,6 +23,28 @@ $(function () {
     });
   }
 
+  var latestRoot = document.querySelector('.da-latest-swiper');
+  if (latestRoot && typeof Swiper !== 'undefined' && latestRoot.querySelector('.swiper-slide')) {
+    new Swiper(latestRoot, {
+      slidesPerView: 1.15,
+      spaceBetween: 16,
+      watchOverflow: true,
+      a11y: {
+        prevSlideMessage: 'Tác phẩm trước',
+        nextSlideMessage: 'Tác phẩm sau',
+      },
+      navigation: {
+        nextEl: '.da-latest-next',
+        prevEl: '.da-latest-prev',
+      },
+      breakpoints: {
+        576: { slidesPerView: 2, spaceBetween: 18 },
+        768: { slidesPerView: 3, spaceBetween: 20 },
+        992: { slidesPerView: 4, spaceBetween: 24 },
+      },
+    });
+  }
+
   function hasToken(raw, value) {
     if (value === 'all') return true;
     return String(raw || '').split('|').indexOf(value) !== -1;

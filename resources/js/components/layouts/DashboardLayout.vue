@@ -1,6 +1,6 @@
 <template>
   <div class="wrapper crm-dashboard-shell" :class="{ 'nav-open': $sidebar.showSidebar }">
-    <side-bar :background-color="sidebarBackground">
+    <side-bar :background-color="sidebarBackground" :logo="crmLogo">
       <template slot-scope="props" slot="links">
         <user-menu></user-menu>
         <sidebar-item
@@ -80,6 +80,12 @@ import UserMenu from "../layouts/dashboard/Extra/UserMenu.vue";
 import { SlideYDownTransition, ZoomCenterTransition } from "vue2-transitions";
 import Vuex from "vuex";
 import SidebarShare from "../layouts/dashboard/Extra/SidebarSharePlugin";
+import { HTTP } from "../../core/plugins/http";
+
+function defaultCrmLogo() {
+  const logo = window.Laravel && window.Laravel.logo ? String(window.Laravel.logo).trim() : "";
+  return logo || "/img/logo.png";
+}
 
 export default {
   components: {
@@ -93,6 +99,7 @@ export default {
       sidebarBackground: "black",
       fixedNavbar: false,
       sidebarMini: false,
+      crmLogo: defaultCrmLogo(),
       objSidebar: [
         {
           icon: "mdi mdi-crosshairs-gps menu-icon",
@@ -496,8 +503,20 @@ export default {
         this.$notify({ type: "info", message: `Sidebar mini ${text}...` });
       }
     },
+    loadCrmLogo() {
+      HTTP.get("/api/website/crm-logo")
+        .then((response) => {
+          const payload = response && response.data ? response.data.data : null;
+          const logo = payload && payload.logo ? String(payload.logo).trim() : "";
+          if (logo) {
+            this.crmLogo = logo;
+          }
+        })
+        .catch(() => {});
+    },
   },
   mounted() {
+    this.loadCrmLogo();
     let docClasses = document.body.classList;
     let isWindows = navigator.platform.startsWith("Win");
     if (isWindows) {

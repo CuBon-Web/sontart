@@ -29,12 +29,12 @@
     @include('partials.seo-page')
 @endsection
 @section('css')
-<link href="/frontend/css/data.css" rel="stylesheet">
+<link href="/frontend/css/data.css?v=latest-works" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 @endsection
 @section('js')
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-<script src="/frontend/js/data.js"></script>
+<script src="/frontend/js/data.js?v=latest-works"></script>
 @endsection
 @section('content')
   @php
@@ -181,17 +181,39 @@
   </section>
   @endforeach
 
-  @if ($featured)
-  <section class="da-dark" data-cat="{{ $featured->category }}" data-type="{{ $featured->type_cate }}" data-country="{{ languageName($featured->country) }}">
-    <div class="grid-4">
-      <div class="da-dark-img ph wow animate__fadeIn" role="img" aria-label="{{ languageName($featured->name) }}"@if ($featured->portrait) style="--img: url('{{ url($featured->portrait) }}');"@endif></div>
-      <div class="da-dark-right">
-        <div class="da-dark-pair">
-          <div class="da-dark-a ph wow animate__fadeIn" data-wow-delay=".1s" role="img" aria-label="Hình 1"@if ($featured->cover) style="--img: url('{{ url($featured->cover) }}');"@endif></div>
-          <div class="da-dark-b ph wow animate__fadeIn" data-wow-delay=".2s" role="img" aria-label="Hình 2"@if ($featured->portrait) style="--img: url('{{ url($featured->portrait) }}');"@endif></div>
+  @if (!empty($latestWorks) && $latestWorks->count())
+  <section class="da-latest">
+    <div class="da-head wow soft-up">
+      <h2>{{ getLanguage('uiLatestWorks') }}</h2>
+      <div class="da-latest-tools">
+        <a href="{{ route('allListProCate', ['danhmuc' => 'tranh-son-mai']) }}">{{ getLanguage('uiAllWorks') }}</a>
+        <div class="da-star-nav da-latest-nav">
+          <button type="button" class="da-latest-prev" aria-label="Tác phẩm trước"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="da-latest-next" aria-label="Tác phẩm sau"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
-        <p class="da-quote wow soft-up" data-wow-delay=".2s">{{ languageName($featured->quote) }}</p>
-        <a href="{{ route('artDataDetail', ['slug' => $featured->slug]) }}" class="da-more wow soft-up" data-wow-delay=".3s">{{ languageName($featured->name) }} &gt;</a>
+      </div>
+    </div>
+    <div class="swiper da-latest-swiper">
+      <div class="swiper-wrapper">
+        @foreach ($latestWorks as $work)
+        @php
+          $workTitle = languageName($work->name);
+          $workArtist = languageName($work->artist_name);
+        @endphp
+        <article class="swiper-slide">
+          <a href="{{ $work->detail_url }}" class="da-latest-card">
+            @if ($work->thumb)
+            <img class="da-latest-img" src="{{ url($work->thumb) }}" alt="{{ $workTitle }}" loading="lazy">
+            @else
+            <span class="ph da-latest-img" role="img" aria-label="{{ $workTitle }}"></span>
+            @endif
+            <span class="da-latest-name">{{ $workTitle }}</span>
+            @if ($workArtist)
+            <span class="da-latest-artist">{{ $workArtist }}</span>
+            @endif
+          </a>
+        </article>
+        @endforeach
       </div>
     </div>
   </section>

@@ -17,6 +17,17 @@ class SettingController extends Controller
     		'data'=> $data
     	],200);
 	}
+	public function crmLogo()
+	{
+		$setting = Setting::first();
+		$logo = $setting && $setting->logo ? $setting->logo : '';
+		return response()->json([
+			'message' => 'get Success',
+			'data' => [
+				'logo' => $logo,
+			],
+		], 200);
+	}
     public function postsetting(Request $request)
     {
     	if (Setting::count() < 1 )

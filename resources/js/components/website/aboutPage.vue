@@ -9,6 +9,14 @@
       <div class="col-md-12 grid-margin stretch-card">
         <div class="card">
           <div class="card-body">
+            <h5 class="mb-3">Ảnh nền khối giới thiệu</h5>
+            <div class="form-group">
+              <label>Ảnh nền</label>
+              <image-upload type="avatar" v-model="form.feature_bg_image" :title="'about-feature-bg'"></image-upload>
+              <small class="text-muted">Ảnh nền phía sau khung trắng trên trang giới thiệu. Để trống sẽ dùng ảnh mặc định.</small>
+            </div>
+
+            <hr />
             <h5 class="mb-3">Tầm nhìn, sứ mệnh &amp; mục tiêu</h5>
             <div class="form-group">
               <label>Câu mở đầu (mission statement)</label>
@@ -362,6 +370,7 @@ const emptyForm = () => ({
   mission_statement: emptyLang(),
   chip1_image: "",
   chip2_image: "",
+  feature_bg_image: "",
   goal_label: [{ lang_code: "vi", content: "Mục tiêu" }],
   goal_big: emptyLang(),
   goal_text: emptyLang(),
@@ -471,6 +480,7 @@ export default {
             purpose_label: this.normalizeLangField(data.purpose_label),
             purpose_text_1: this.normalizeLangField(data.purpose_text_1),
             purpose_text_2: this.normalizeLangField(data.purpose_text_2),
+            feature_bg_image: data.feature_bg_image || "",
             gallery_images: data.gallery_images || [],
             founder_name: this.normalizeLangField(data.founder_name),
             founder_title: this.normalizeLangField(data.founder_title),
