@@ -99,7 +99,8 @@
   .da-latest-swiper { overflow: hidden; }
   .da-latest-swiper .swiper-slide { height: auto; }
   .da-latest-card { display: flex; flex-direction: column; height: 100%; min-width: 0; color: inherit; }
-  .da-latest-img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center; background: #2a2a2a; margin-bottom: .75rem; }
+  .da-latest-img { display: block; width: 100%; height: auto; background: #2a2a2a; margin-bottom: .75rem; }
+  span.da-latest-img { aspect-ratio: 3 / 4; }
   .da-latest-name { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.05rem, 1.5vw, 1.45rem); line-height: 1.2; }
   .da-latest-artist { display: block; margin-top: .3rem; font-size: .66rem; line-height: 1.4; color: #cfcfcf; }
 

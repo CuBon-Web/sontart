@@ -74,11 +74,8 @@
     </div>
 
     <div data-ad-panel="works">
-      @if (count($works))
-      <section class="ad-section">
-        <h2>{{ getLanguage('uiArtistWorks') }}</h2>
-        @include('art.partials.works')
-      </section>
+      @if (!empty($workGroups) && count($workGroups))
+      @include('art.partials.work-groups')
       @endif
     </div>
 

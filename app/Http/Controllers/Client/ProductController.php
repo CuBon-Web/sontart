@@ -408,10 +408,9 @@ class ProductController extends Controller
             return true;
         }
 
-        if (!empty($product->artist_id) && $product->cate_slug === 'tranh-son-mai') {
+        if (!empty($product->artist_id)) {
             $artist = Artist::where('id', $product->artist_id)
                 ->where('status', 1)
-                ->where('shop_visible', 1)
                 ->first(['id']);
             if ($artist) {
                 return true;
@@ -449,6 +448,7 @@ class ProductController extends Controller
             'type' => $type,
             'category' => $category,
             'works' => $artist->profileWorks(),
+            'workGroups' => $artist->profileWorkGroups(getLanguage('uiArtistWorks')),
             'exhibitions' => json_decode($artist->exhibitions ?: '[]', true) ?: [],
             'awards' => json_decode($artist->awards ?: '[]', true) ?: [],
             'posts' => \App\models\artist\ArtistPost::where('artist_id', $artist->id)

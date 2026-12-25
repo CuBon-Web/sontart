@@ -29,7 +29,7 @@
     @include('partials.seo-page')
 @endsection
 @section('css')
-<link href="/frontend/css/data.css?v=latest-works" rel="stylesheet">
+<link href="/frontend/css/data.css?v=latest-natural" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 @endsection
 @section('js')

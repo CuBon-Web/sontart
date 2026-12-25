@@ -128,11 +128,8 @@
       <cite>{{ $name }}</cite>
     </section>
     @endif
-    @if (count($works))
-    <section class="ad-section">
-      <h2>{{ getLanguage('uiSelectedWorks') }}</h2>
-      @include('art.partials.works')
-    </section>
+    @if (!empty($workGroups) && count($workGroups))
+    @include('art.partials.work-groups')
     @endif
 
     @if (count($exhibitions) || count($awards))

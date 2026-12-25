@@ -107,32 +107,92 @@ class Artist extends Model
 
     public function profileWorks()
     {
+        $groups = $this->profileWorkGroups();
+        $works = [];
+        foreach ($groups as $group) {
+            foreach ($group['works'] as $work) {
+                $works[] = $work;
+            }
+        }
+
+        return $works;
+    }
+
+    public function profileWorkGroups($fallbackTitle = '')
+    {
         $products = Product::where('artist_id', $this->id)
-            ->where('cate_slug', 'tranh-son-mai')
             ->orderBy('id', 'DESC')
             ->get();
 
         if ($products->count()) {
-            return $products->map(function ($product) {
-                $images = json_decode($product->images ?: '[]', true) ?: [];
+            $categories = Category::orderBy('sort')->orderBy('id')->get(['id', 'name', 'slug', 'sort']);
+            $grouped = $products->groupBy('cate_slug');
+            $groups = [];
 
-                return [
-                    'title' => $product->name,
-                    'image' => $images[0] ?? '',
-                    'url' => route('detailProduct', [
-                        'cate' => $product->cate_slug,
-                        'type' => $product->type_slug ?: 'loai',
-                        'id' => $product->slug,
-                    ]),
+            foreach ($categories as $category) {
+                $items = $grouped->get($category->slug);
+                if (!$items || !$items->count()) {
+                    continue;
+                }
+                $groups[] = [
+                    'title' => $this->featuredCategoryTitle($category->name),
+                    'works' => $this->mapProductWorks($items),
                 ];
-            })->all();
+                $grouped->forget($category->slug);
+            }
+
+            foreach ($grouped as $slug => $items) {
+                if (!$items->count()) {
+                    continue;
+                }
+                $groups[] = [
+                    'title' => $this->featuredCategoryTitle($slug),
+                    'works' => $this->mapProductWorks($items),
+                ];
+            }
+
+            return $groups;
         }
 
         if ((int) $this->shop_visible !== 1) {
-            return json_decode($this->works ?: '[]', true) ?: [];
+            $manual = json_decode($this->works ?: '[]', true) ?: [];
+            if (count($manual)) {
+                return [[
+                    'title' => $fallbackTitle !== '' ? $fallbackTitle : languageName($this->name),
+                    'works' => $manual,
+                ]];
+            }
         }
 
         return [];
+    }
+
+    private function mapProductWorks($products)
+    {
+        return $products->map(function ($product) {
+            $images = json_decode($product->images ?: '[]', true) ?: [];
+
+            return [
+                'title' => $product->name,
+                'image' => $images[0] ?? '',
+                'url' => route('detailProduct', [
+                    'cate' => $product->cate_slug,
+                    'type' => $product->type_slug ?: 'loai',
+                    'id' => $product->slug,
+                ]),
+            ];
+        })->values()->all();
+    }
+
+    private function featuredCategoryTitle($name)
+    {
+        $label = languageName($name);
+        $locale = session('locale') ?: 'vi';
+        if ($locale !== 'vi') {
+            return 'Featured ' . $label;
+        }
+
+        return $label . ' nổi bật';
     }
 
     private function uniqueShopSlug($slug, $ignoreId = null)

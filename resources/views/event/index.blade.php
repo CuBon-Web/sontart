@@ -39,7 +39,7 @@
 @section('content')
   <section class="ev-top">
     <div class="ev-hero grid-4">
-      <p class="ev-hero-note wow soft-up" data-wow-delay=".2s">Lorem ipsum dolor sit amet, consectetur</p>
+      {{-- <p class="ev-hero-note wow soft-up" data-wow-delay=".2s">Lorem ipsum dolor sit amet, consectetur</p> --}}
       <h1 class="ev-h1 wow soft-up">{{ getLanguage('uiLacquerTraditionLong') }}</h1>
     </div>
 
@@ -60,16 +60,8 @@
     <div class="ev-news grid-4" id="tin-tuc">
       <h2 class="ev-news-title wow soft-up">{{ getLanguage('uiLatestNews') }}</h2>
       <div class="ev-news-text wow soft-up" data-wow-delay=".15s">
-        @php
-          $leadPost = $featured->first();
-          $leadText = $leadPost ? trim(strip_tags(languageName($leadPost->description))) : '';
-        @endphp
-        @if ($leadText !== '')
-        <p>{{ $leadText }}</p>
-        @if ($leadPost)
-        <p><a href="{{ route('eventDetail', ['slug' => $leadPost->slug]) }}">{{ languageName($leadPost->title) }}</a></p>
-        @endif
-        @endif
+        <p>{{ getLanguage('uiEventNewsText') }}</p>
+        <p><a href="{{ route('eventList') }}">{{ getLanguage('uiEventNewsLink') }}</a></p>
       </div>
       @if ($featured->count() > 1)
       <div class="ev-arrows">

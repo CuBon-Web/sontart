@@ -129,6 +129,7 @@ class ArtDataController extends Controller
         return view('art.detail', [
             'artist' => $artist,
             'works' => $artist->profileWorks(),
+            'workGroups' => $artist->profileWorkGroups(getLanguage('uiSelectedWorks')),
             'exhibitions' => json_decode($artist->exhibitions ?: '[]', true) ?: [],
             'awards' => json_decode($artist->awards ?: '[]', true) ?: [],
             'related' => $related,
